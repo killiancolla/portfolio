@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'developpement-saas';
@@ -138,13 +139,11 @@ export default async function DeveloppementSaasPage(
           "@type": "Person",
           "name": "Killian Colla",
           "url": siteUrl,
+          "telephone": BUSINESS_PHONE,
+          "sameAs": BUSINESS_SAME_AS,
         },
-        "areaServed": [
-          { "@type": "City", "name": "Nice" },
-          { "@type": "Country", "name": "France" },
-        ],
+        "areaServed": BUSINESS_AREA_SERVED,
         "url": `${siteUrl}/${locale}/${pageSlug}`,
-        // TODO(killian): ajouter priceRange une fois la grille tarifaire fixée
       },
     ],
   };

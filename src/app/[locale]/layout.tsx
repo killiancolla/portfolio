@@ -9,6 +9,7 @@ import { Poppins } from "next/font/google";
 import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next"
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from "@/lib/seo/business";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "700"] });
 
@@ -96,20 +97,17 @@ export default async function LocaleLayout(props: {
         "url": siteUrl,
         "image": `${siteUrl}/me.webp`,
         "jobTitle": jobTitles[locale] ?? jobTitles['en'],
+        "telephone": BUSINESS_PHONE,
         "sameAs": [
           "https://github.com/killiancolla",
-          "https://www.linkedin.com/in/killian-colla-46b48b207/",
-          "https://x.com/_killiandev",
+          ...BUSINESS_SAME_AS,
         ],
         "worksFor": {
           "@type": "Organization",
           "name": "Killian Colla Freelance",
         },
         "knowsAbout": ["React", "Next.js", "Node.js", "TypeScript", "JavaScript", "SaaS development"],
-        "areaServed": [
-          { "@type": "City", "name": "Nice" },
-          { "@type": "Country", "name": "France" },
-        ],
+        "areaServed": BUSINESS_AREA_SERVED,
       },
       {
         "@type": "ProfessionalService",
@@ -117,29 +115,9 @@ export default async function LocaleLayout(props: {
         "description": descriptions[locale] ?? descriptions['en'],
         "url": `${siteUrl}/${locale}`,
         "image": `${siteUrl}/me.webp`,
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Nice",
-          "addressRegion": "Alpes-Maritimes",
-          "postalCode": "06000",
-          "addressCountry": "FR",
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 43.7102,
-          "longitude": 7.2620,
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Nice" },
-          { "@type": "City", "name": "Cannes" },
-          { "@type": "City", "name": "Antibes" },
-          { "@type": "City", "name": "Grasse" },
-          { "@type": "City", "name": "Menton" },
-          { "@type": "City", "name": "Vence" },
-          { "@type": "City", "name": "Monaco" },
-          { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
-          { "@type": "Country", "name": "France" },
-        ],
+        "telephone": BUSINESS_PHONE,
+        "areaServed": BUSINESS_AREA_SERVED,
+        "sameAs": BUSINESS_SAME_AS,
         "employee": {
           "@type": "Person",
           "@id": `${siteUrl}/#person`,

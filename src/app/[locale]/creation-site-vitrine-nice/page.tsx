@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'creation-site-vitrine-nice';
@@ -67,29 +68,9 @@ export default async function CreationSiteVitrineNicePage(
       : "Showcase website creation in Nice and on the French Riviera for local businesses.",
     "url": `${siteUrl}/${locale}/${pageSlug}`,
     "image": `${siteUrl}/og-image.png`,
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nice",
-      "addressRegion": "Alpes-Maritimes",
-      "postalCode": "06000",
-      "addressCountry": "FR",
-      // TODO(killian): ajouter l'adresse postale complète et le numéro de téléphone
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 43.7102,
-      "longitude": 7.2620,
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Nice" },
-      { "@type": "City", "name": "Cannes" },
-      { "@type": "City", "name": "Antibes" },
-      { "@type": "City", "name": "Monaco" },
-      { "@type": "City", "name": "Menton" },
-      { "@type": "City", "name": "Grasse" },
-      { "@type": "AdministrativeArea", "name": "Côte d'Azur" },
-      { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
-    ],
+    "telephone": BUSINESS_PHONE,
+    "areaServed": BUSINESS_AREA_SERVED,
+    "sameAs": BUSINESS_SAME_AS,
     "priceRange": "€€",
   };
 
