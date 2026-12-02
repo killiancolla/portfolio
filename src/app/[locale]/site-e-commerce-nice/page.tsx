@@ -16,11 +16,11 @@ export async function generateMetadata(
   const isFr = locale === 'fr';
 
   const title = isFr
-    ? 'Création de site e-commerce à Nice — Boutique en ligne Alpes-Maritimes | Killian Colla'
-    : 'E-commerce Website Creation in Nice, France | Killian Colla';
+    ? 'Création de site e-commerce à Nice – Boutique en ligne | Killian Colla'
+    : 'E-commerce Website Developer in Nice, France – Killian Colla';
   const description = isFr
-    ? 'Développeur e-commerce freelance à Nice. Je crée des boutiques en ligne performantes et sécurisées pour les commerçants des Alpes-Maritimes (06). Devis gratuit.'
-    : 'Freelance e-commerce developer in Nice. I build fast, secure online stores for businesses on the French Riviera.';
+    ? "Création de boutique en ligne à Nice. E-commerce sur mesure (Stripe, Shopify) pour commerçants des Alpes-Maritimes. SEO, mobile-first. Devis gratuit sous 24h."
+    : 'E-commerce website creation in Nice. Custom online stores with Stripe or Shopify for businesses across the French Riviera. Free quote within 24h.';
 
   return {
     title,
@@ -58,8 +58,48 @@ export default async function SiteECommerceNicePage(
   const { locale } = await params;
   const isFr = locale === 'fr';
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Killian Colla – Développeur E-commerce Freelance",
+    "description": isFr
+      ? "Création de boutiques en ligne à Nice et sur la Côte d'Azur pour commerçants et créateurs."
+      : "E-commerce website creation in Nice and on the French Riviera for merchants and creators.",
+    "url": `${siteUrl}/${locale}/${pageSlug}`,
+    "image": `${siteUrl}/og-image.png`,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nice",
+      "addressRegion": "Alpes-Maritimes",
+      "postalCode": "06000",
+      "addressCountry": "FR",
+      // TODO(killian): ajouter l'adresse postale complète et le numéro de téléphone
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 43.7102,
+      "longitude": 7.2620,
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Nice" },
+      { "@type": "City", "name": "Cannes" },
+      { "@type": "City", "name": "Antibes" },
+      { "@type": "City", "name": "Monaco" },
+      { "@type": "City", "name": "Menton" },
+      { "@type": "City", "name": "Grasse" },
+      { "@type": "AdministrativeArea", "name": "Côte d'Azur" },
+      { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
+    ],
+    "priceRange": "€€€",
+  };
+
   return (
     <main className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Header */}
       <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
         <div className="absolute inset-0 -z-10">
@@ -76,13 +116,13 @@ export default async function SiteECommerceNicePage(
           </Link>
           <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
             {isFr
-              ? 'Création de site e-commerce à Nice — Vendez en ligne dans les Alpes-Maritimes'
-              : 'E-commerce Website Creation in Nice, French Riviera'}
+              ? 'Création de site e-commerce à Nice'
+              : 'E-commerce Website Creation in Nice'}
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? 'Vous souhaitez vendre vos produits en ligne ? Je crée des boutiques e-commerce performantes, sécurisées et optimisées pour le référencement à Nice et dans tout le département des Alpes-Maritimes.'
-              : 'Looking to sell your products online? I build fast, secure, and SEO-optimized e-commerce stores for businesses across the French Riviera.'}
+              ? 'Vous souhaitez vendre vos produits en ligne ? Je crée des boutiques e-commerce performantes, sécurisées et optimisées pour le référencement à Nice, Cannes, Antibes, Monaco et dans tout le département des Alpes-Maritimes.'
+              : 'Looking to sell your products online? I build fast, secure, and SEO-optimized e-commerce stores for businesses across Nice and the French Riviera.'}
           </p>
         </div>
       </section>
@@ -119,8 +159,7 @@ export default async function SiteECommerceNicePage(
               </p>
               <p>
                 <strong>Panier et tunnel d&apos;achat</strong> — Expérience d&apos;achat
-                fluide et optimisée pour maximiser le taux de conversion. Panier persistant,
-                codes promo, frais de port configurables.
+                fluide et optimisée pour maximiser le taux de conversion.
               </p>
               <p>
                 <strong>Paiement sécurisé</strong> — Intégration Stripe pour les cartes
@@ -138,14 +177,10 @@ export default async function SiteECommerceNicePage(
               </p>
               <p>
                 <strong>Design responsive</strong> — Votre boutique est parfaitement
-                utilisable sur mobile et tablette, car la majorité des achats en ligne se
-                font depuis un smartphone.
+                utilisable sur mobile et tablette.
               </p>
 
               <h2>Quelles technologies pour votre e-commerce ?</h2>
-              <p>
-                Selon votre budget et vos besoins, deux approches :
-              </p>
               <p>
                 <strong>Next.js + Stripe</strong> (recommandé pour les boutiques sur
                 mesure) — Développement entièrement personnalisé, performances maximales,
@@ -157,24 +192,20 @@ export default async function SiteECommerceNicePage(
                 main, gestion simplifiée, centaines d&apos;apps. Idéal pour les boutiques
                 classiques avec un catalogue de produits standard.
               </p>
-              <p>
-                Je vous conseille la solution la plus adaptée à votre situation lors de
-                notre premier appel.
-              </p>
 
               <h2>Pour quel type de boutique ?</h2>
-              <p>Ce service s&apos;adresse aux :</p>
               <ul>
                 <li>
                   Artisans et créateurs vendant des produits faits main (poterie, bijoux,
-                  textile…)
+                  textile…) dans les Alpes-Maritimes
                 </li>
                 <li>
-                  Commerçants de Nice souhaitant digitaliser leur activité
+                  Commerçants de Nice, Cannes, Antibes ou Monaco souhaitant digitaliser
+                  leur activité
                 </li>
                 <li>
-                  Producteurs locaux (vins, huiles, produits régionaux des
-                  Alpes-Maritimes)
+                  Producteurs locaux (vins, huiles, produits régionaux de la Côte
+                  d&apos;Azur)
                 </li>
                 <li>Boutiques de mode, décoration, accessoires</li>
                 <li>
@@ -189,19 +220,33 @@ export default async function SiteECommerceNicePage(
                   partir de 2 000 €
                 </li>
                 <li>
-                  <strong>Boutique avancée</strong> (Shopify personnalisé, intégrations,
-                  SEO approfondi) : à partir de 3 500 €
+                  <strong>Boutique avancée</strong> (Shopify personnalisé, SEO approfondi) :
+                  à partir de 3 500 €
                 </li>
                 <li>
                   <strong>E-commerce sur mesure</strong> (fonctionnalités spécifiques,
-                  abonnements, configurateur) : sur devis
+                  abonnements) : sur devis
                 </li>
               </ul>
+
+              <h2>Services complémentaires</h2>
               <p>
-                Vous êtes commerçant à Nice, Cannes, Antibes, Grasse ou ailleurs dans le 06
-                et souhaitez lancer votre boutique en ligne ? Contactez-moi pour un devis
-                gratuit.
+                Besoin d&apos;autres services web pour votre activité à Nice ?
               </p>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/creation-site-vitrine-nice`} className="text-primary underline hover:opacity-80">
+                    Création de site vitrine à Nice
+                  </Link>{' '}
+                  — pour présenter votre activité sans boutique en ligne
+                </li>
+                <li>
+                  <Link href={`/${locale}/developpement-saas`} className="text-primary underline hover:opacity-80">
+                    Développeur SaaS freelance
+                  </Link>{' '}
+                  — pour créer une plateforme ou un outil métier sur mesure
+                </li>
+              </ul>
             </>
           ) : (
             <>
@@ -235,10 +280,6 @@ export default async function SiteECommerceNicePage(
               <p>
                 <strong>Shopify</strong> for quick launch with standard catalog management.
               </p>
-              <p>
-                I&apos;ll recommend the right solution for your needs during our discovery
-                call.
-              </p>
 
               <h2>Pricing</h2>
               <ul>
@@ -251,6 +292,22 @@ export default async function SiteECommerceNicePage(
                 </li>
               </ul>
               <p>Ready to launch your online store? Let&apos;s talk.</p>
+
+              <h2>Related services</h2>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/creation-site-vitrine-nice`} className="text-primary underline hover:opacity-80">
+                    Showcase website creation in Nice
+                  </Link>{' '}
+                  — to present your business without an online store
+                </li>
+                <li>
+                  <Link href={`/${locale}/developpement-saas`} className="text-primary underline hover:opacity-80">
+                    Freelance SaaS development
+                  </Link>{' '}
+                  — to build a custom web platform or business tool
+                </li>
+              </ul>
             </>
           )}
         </div>
@@ -265,12 +322,12 @@ export default async function SiteECommerceNicePage(
               {isFr ? 'Votre projet' : 'Your project'}
             </p>
             <p className="text-2xl font-bold mb-2">
-              {isFr ? 'Un projet web à Nice ?' : 'A web project in Nice?'}
+              {isFr ? 'Une boutique en ligne à Nice ?' : 'An online store in Nice?'}
             </p>
             <p className="text-muted-foreground text-sm mb-6 max-w-md">
               {isFr
-                ? 'Je suis développeur web freelance basé dans les Alpes-Maritimes. Discutons de votre projet, devis gratuit sous 24h.'
-                : "Freelance web developer based in Nice, France. Let's discuss your project — free quote within 24h."}
+                ? 'Je suis développeur e-commerce freelance basé dans les Alpes-Maritimes. Discutons de votre projet, devis gratuit sous 24h.'
+                : "Freelance e-commerce developer based in Nice, France. Let's discuss your project — free quote within 24h."}
             </p>
             <Link
               href={`/${locale}/contact`}

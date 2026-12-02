@@ -16,11 +16,11 @@ export async function generateMetadata(
   const isFr = locale === 'fr';
 
   const title = isFr
-    ? 'Création de site vitrine à Nice — Alpes-Maritimes (06) | Killian Colla'
-    : 'Showcase Website Creation in Nice, France | Killian Colla';
+    ? 'Création de site vitrine à Nice – Freelance | Killian Colla'
+    : 'Showcase Website Creation in Nice – Freelance | Killian Colla';
   const description = isFr
-    ? 'Développeur freelance à Nice, je crée des sites vitrines modernes et optimisés SEO pour les entreprises des Alpes-Maritimes (06). Design sur mesure, devis gratuit sous 24h.'
-    : 'Freelance web developer in Nice creating modern, SEO-optimized showcase websites for businesses on the French Riviera. Free quote within 24h.';
+    ? "Création de site vitrine à Nice et sur la Côte d'Azur. Sites modernes, rapides et optimisés SEO pour TPE, artisans et professions libérales des Alpes-Maritimes. Devis gratuit sous 24h."
+    : 'Showcase website creation in Nice and on the French Riviera. Modern, fast and SEO-optimized sites for local businesses. Free quote within 24h.';
 
   return {
     title,
@@ -58,8 +58,48 @@ export default async function CreationSiteVitrineNicePage(
   const { locale } = await params;
   const isFr = locale === 'fr';
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Killian Colla – Développeur Web Freelance",
+    "description": isFr
+      ? "Création de site vitrine à Nice et sur la Côte d'Azur pour TPE, artisans et professions libérales."
+      : "Showcase website creation in Nice and on the French Riviera for local businesses.",
+    "url": `${siteUrl}/${locale}/${pageSlug}`,
+    "image": `${siteUrl}/og-image.png`,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nice",
+      "addressRegion": "Alpes-Maritimes",
+      "postalCode": "06000",
+      "addressCountry": "FR",
+      // TODO(killian): ajouter l'adresse postale complète et le numéro de téléphone
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 43.7102,
+      "longitude": 7.2620,
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Nice" },
+      { "@type": "City", "name": "Cannes" },
+      { "@type": "City", "name": "Antibes" },
+      { "@type": "City", "name": "Monaco" },
+      { "@type": "City", "name": "Menton" },
+      { "@type": "City", "name": "Grasse" },
+      { "@type": "AdministrativeArea", "name": "Côte d'Azur" },
+      { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
+    ],
+    "priceRange": "€€",
+  };
+
   return (
     <main className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Header */}
       <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
         <div className="absolute inset-0 -z-10">
@@ -76,12 +116,12 @@ export default async function CreationSiteVitrineNicePage(
           </Link>
           <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
             {isFr
-              ? 'Création de site vitrine à Nice et dans les Alpes-Maritimes'
-              : 'Showcase Website Creation in Nice, French Riviera'}
+              ? 'Création de site vitrine à Nice'
+              : 'Showcase Website Creation in Nice'}
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Vous êtes entrepreneur, artisan, commerçant ou professionnel libéral dans le 06 ? Un site vitrine professionnel est votre meilleure carte de visite en ligne. Découvrez comment je conçois des sites vitrines modernes, rapides et optimisés pour le référencement local à Nice et dans toutes les Alpes-Maritimes."
+              ? "Vous êtes entrepreneur, artisan, commerçant ou professionnel libéral dans le 06 ? Un site vitrine professionnel est votre meilleure carte de visite en ligne. Découvrez comment je conçois des sites vitrines modernes, rapides et optimisés pour le référencement local à Nice, Cannes, Antibes, Monaco et toute la Côte d'Azur."
               : "Are you a business owner or freelancer on the French Riviera? A professional showcase website is your best online business card. Here's how I create modern, fast, and SEO-optimized showcase websites in Nice and across the Côte d'Azur."}
           </p>
         </div>
@@ -189,7 +229,7 @@ export default async function CreationSiteVitrineNicePage(
                   Boutiques locales souhaitant une présence en ligne sans e-commerce
                 </li>
                 <li>
-                  Consultants et freelances basés à Nice ou sur la Côte d&apos;Azur
+                  Consultants et freelances basés à Nice, Cannes, Antibes ou Monaco
                 </li>
               </ul>
 
@@ -213,9 +253,29 @@ export default async function CreationSiteVitrineNicePage(
                 </li>
               </ol>
               <p>
-                Vous êtes basé à Nice, Cannes, Antibes, Monaco, Menton, Grasse, Vence ou
-                ailleurs dans le 06 ? Discutons de votre projet.
+                Vous êtes basé à Nice, Cannes, Antibes, Monaco, Menton, Grasse ou ailleurs
+                dans les Alpes-Maritimes ? Discutons de votre projet.
               </p>
+
+              <h2>Services complémentaires</h2>
+              <p>
+                Votre activité nécessite plus qu&apos;un simple site vitrine ? Découvrez mes
+                autres services :
+              </p>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
+                    Création de site e-commerce à Nice
+                  </Link>{' '}
+                  — pour vendre vos produits en ligne
+                </li>
+                <li>
+                  <Link href={`/${locale}/developpement-saas`} className="text-primary underline hover:opacity-80">
+                    Développement SaaS freelance
+                  </Link>{' '}
+                  — pour créer une plateforme web ou un outil métier sur mesure
+                </li>
+              </ul>
             </>
           ) : (
             <>
@@ -234,7 +294,7 @@ export default async function CreationSiteVitrineNicePage(
                 </li>
                 <li>
                   <strong>Local SEO optimization</strong> targeting relevant keywords for
-                  your area
+                  your area (Nice, Côte d&apos;Azur, Alpes-Maritimes)
                 </li>
                 <li>
                   <strong>Mobile-first</strong> development for optimal performance on all
@@ -262,6 +322,22 @@ export default async function CreationSiteVitrineNicePage(
                 a simple showcase site.
               </p>
               <p>Ready to build your showcase website? Let&apos;s discuss your project.</p>
+
+              <h2>Related services</h2>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
+                    E-commerce website creation in Nice
+                  </Link>{' '}
+                  — to sell your products online
+                </li>
+                <li>
+                  <Link href={`/${locale}/developpement-saas`} className="text-primary underline hover:opacity-80">
+                    Freelance SaaS development
+                  </Link>{' '}
+                  — to build a custom web platform or business tool
+                </li>
+              </ul>
             </>
           )}
         </div>
@@ -276,7 +352,7 @@ export default async function CreationSiteVitrineNicePage(
               {isFr ? 'Votre projet' : 'Your project'}
             </p>
             <p className="text-2xl font-bold mb-2">
-              {isFr ? 'Un projet web à Nice ?' : 'A web project in Nice?'}
+              {isFr ? 'Un site vitrine à Nice ?' : 'A showcase website in Nice?'}
             </p>
             <p className="text-muted-foreground text-sm mb-6 max-w-md">
               {isFr
