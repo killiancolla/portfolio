@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { Cloud, Code, MessageCircle, Monitor, Phone, Settings, ShoppingCart } from "lucide-react";
+import { Cloud, LayoutTemplate, MessageCircle, Monitor, Phone, Settings, ShoppingCart } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { motion } from 'framer-motion';
 import { Button } from './ui/button';
@@ -13,29 +13,23 @@ export default function Services() {
 
     const services = [
         {
+            icon: <LayoutTemplate className="h-8 w-8 mb-3 text-primary" />,
+            title: t('landing.title'),
+            description: t('landing.description'),
+            featured: true,
+            href: `/${locale}/creation-landing-page-nice`,
+        },
+        {
             icon: <Monitor className="h-8 w-8 mb-3 text-primary" />,
             title: t('showcase.title'),
             description: t('showcase.description'),
-            featured: true,
             href: `/${locale}/creation-site-vitrine-nice`,
-        },
-        {
-            icon: <Cloud className="h-8 w-8 mb-3 text-primary" />,
-            title: t('saas.title'),
-            description: t('saas.description'),
-            href: `/${locale}/developpement-saas`,
         },
         {
             icon: <ShoppingCart className="h-8 w-8 mb-3 text-primary" />,
             title: t('ecommerce.title'),
             description: t('ecommerce.description'),
             href: `/${locale}/site-e-commerce-nice`,
-        },
-        {
-            icon: <Code className="h-8 w-8 mb-3 text-primary" />,
-            title: t('customapps.title'),
-            description: t('customapps.description'),
-            href: `/${locale}/application-web-sur-mesure`,
         },
         {
             icon: <Settings className="h-8 w-8 mb-3 text-primary" />,
@@ -48,6 +42,12 @@ export default function Services() {
             title: t('consulting.title'),
             description: t('consulting.description'),
             href: `/${locale}/conseil-accompagnement-digital`,
+        },
+        {
+            icon: <Cloud className="h-8 w-8 mb-3 text-primary" />,
+            title: t('saas.title'),
+            description: t('saas.description'),
+            href: `/${locale}/developpement-saas`,
         },
     ];
 

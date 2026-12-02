@@ -1,9 +1,9 @@
 {
     "HomePage": {
         "hello": "Bonjour, je suis Killian",
-        "title": "Développeur SaaS & Web Freelance",
-        "intro": "Je suis Killian Colla, développeur SaaS & web freelance basé à Nice. Je conçois des plateformes SaaS, sites web et applications sur mesure pour startups et entrepreneurs, de la maquette à la mise en production.",
-        "saas_link": "En savoir plus sur le développement SaaS →",
+        "title": "Développeur web freelance à Nice",
+        "intro": "Je crée des landing pages, sites vitrines et boutiques en ligne optimisés SEO pour les TPE et indépendants à Nice et en Alpes-Maritimes. Et des applications SaaS sur mesure.",
+        "saas_link": "Applications SaaS sur mesure →",
         "contact": "Contactez-moi",
         "question": "Vous avez un projet ?",
         "stat_years": "ans d’expérience",
@@ -25,29 +25,33 @@
         "subtitle": "Des solutions",
         "heading": "adaptées",
         "call": "Reserver un appel",
-        "saas": {
-            "title": "Développement SaaS",
-            "description": "Vos idées, transformées en plateformes SaaS performantes. Création de solutions sur mesure pour automatiser et simplifier votre activité."
+        "landing": {
+            "title": "Création de landing page à Nice",
+            "description": "Landing pages haute conversion pour vos campagnes Google Ads, Meta Ads et génération de leads. Design, SEO, mobile et tracking GA4 inclus."
         },
         "showcase": {
-            "title": "Sites vitrines",
-            "description": "Mettez votre activité en lumière. Des sites modernes pour restaurants, cafés ou boutiques, optimisés pour votre visibilité locale."
+            "title": "Création de site vitrine à Nice",
+            "description": "Sites vitrines modernes pour restaurants, artisans et boutiques. Optimisés pour votre visibilité locale en Alpes-Maritimes."
         },
         "ecommerce": {
-            "title": "E-commerce",
-            "description": "Lancez votre boutique en ligne en toute simplicité. Des solutions e-commerce rapides, sécurisées et prêtes à vendre."
+            "title": "Création de site e-commerce à Nice",
+            "description": "Boutiques en ligne sécurisées avec Stripe ou Shopify. Prêtes à vendre pour les commerçants des Alpes-Maritimes."
         },
         "customapps": {
             "title": "Applications web personnalisées",
             "description": "Des outils web conçus pour votre métier. Applications intuitives et performantes pour répondre à vos besoins spécifiques."
         },
         "optimization": {
-            "title": "Optimisation et maintenance",
-            "description": "Gardez votre site rapide et sécurisé. Audit, optimisation et maintenance pour des performances optimales."
+            "title": "Refonte & optimisation SEO",
+            "description": "Audit, refonte et optimisation de votre site existant. Améliorez vos performances et votre référencement local."
         },
         "consulting": {
             "title": "Conseil et accompagnement",
             "description": "Avancez avec confiance dans le monde digital. Des conseils techniques et un accompagnement sur mesure pour vos projets."
+        },
+        "saas": {
+            "title": "Développement SaaS sur mesure",
+            "description": "Applications SaaS et outils métier sur mesure pour startups et entrepreneurs. De la maquette à la mise en production."
         }
     },
     "Footer": {

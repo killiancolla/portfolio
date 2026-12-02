@@ -1,9 +1,9 @@
 {
     "HomePage": {
         "hello": "Hello, I'm Killian",
-        "title": "Freelance SaaS & Web Developer",
-        "intro": "I'm Killian Colla, a freelance SaaS & web developer based in Nice, France. I build SaaS platforms, websites and custom web applications for startups and entrepreneurs, from wireframe to production.",
-        "saas_link": "Learn more about my SaaS development services →",
+        "title": "Freelance Web Developer in Nice",
+        "intro": "I build landing pages, showcase websites and e-commerce stores optimized for local SEO — for businesses in Nice and across the French Riviera. Custom SaaS development too.",
+        "saas_link": "Custom SaaS development →",
         "contact": "Contact me",
         "question": "Do you have a project?",
         "stat_years": "years of experience",
@@ -103,29 +103,33 @@
         "subtitle": "Services offered",
         "heading": "provided",
         "call": "Book a call",
-        "saas": {
-            "title": "SaaS Development",
-            "description": "Transform your ideas into powerful SaaS platforms. Custom solutions to automate and simplify your business operations."
+        "landing": {
+            "title": "Landing Page Creation in Nice",
+            "description": "High-converting landing pages for Google Ads, Meta Ads and lead generation campaigns. Mobile-optimized, SEO-ready and connected to GA4."
         },
         "showcase": {
-            "title": "Showcase Websites",
-            "description": "Showcase your business. Modern websites for restaurants, cafes, or shops, optimized for local visibility."
+            "title": "Showcase Website in Nice",
+            "description": "Modern showcase websites for local businesses. Optimized for visibility in Nice and across the French Riviera."
         },
         "ecommerce": {
-            "title": "E-commerce",
-            "description": "Launch your online store with ease. Fast, secure, and ready-to-sell e-commerce solutions."
+            "title": "E-commerce Website in Nice",
+            "description": "Secure online stores with Stripe or Shopify. Ready to sell for businesses across the Alpes-Maritimes."
         },
         "customapps": {
             "title": "Custom Web Applications",
             "description": "Web tools designed for your business. Intuitive and efficient applications to meet your specific needs."
         },
         "optimization": {
-            "title": "Optimization and Maintenance",
-            "description": "Keep your site fast and secure. Audits, optimization, and maintenance for optimal performance."
+            "title": "Website Redesign & SEO",
+            "description": "Audit, redesign and optimization of your existing site. Improve your performance and local search rankings."
         },
         "consulting": {
             "title": "Consulting and Support",
             "description": "Advance confidently in the digital world. Expert advice and tailored support for your projects."
+        },
+        "saas": {
+            "title": "Custom SaaS Development",
+            "description": "SaaS platforms and custom web apps for startups and entrepreneurs. From wireframe to production."
         }
     },
     "Contact": {

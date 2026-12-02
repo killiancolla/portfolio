@@ -16,14 +16,14 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "700"] });
 const siteUrl = 'https://www.killian-colla.com';
 
 const titles: Record<string, string> = {
-  fr: "Killian Colla – Développeur SaaS & Web Freelance à Nice",
-  en: "Killian Colla – Freelance SaaS & Web Developer in Nice",
+  fr: "Développeur web freelance Nice – Sites & SEO | Killian Colla",
+  en: "Freelance Web Developer Nice – Websites & SEO | Killian Colla",
   ja: "Killian Colla - フリーランスSaaS・ウェブ開発者 | ニース",
 };
 
 const descriptions: Record<string, string> = {
-  fr: "Développeur SaaS & web freelance à Nice. Plateformes SaaS, sites web et applications sur mesure pour startups et entrepreneurs. Devis gratuit sous 24h.",
-  en: "Freelance SaaS & web developer in Nice, France. SaaS platforms, websites and custom web apps for startups and entrepreneurs. Free quote in 24h.",
+  fr: "Développeur web freelance à Nice : landing pages, sites vitrines et e-commerce optimisés SEO pour TPE et indépendants. Devis gratuit sous 24h.",
+  en: "Freelance web developer in Nice, France — landing pages, showcase sites and e-commerce optimized for local SEO. Free quote within 24h.",
   ja: "フランス・ニース在住のKillianです。SaaSプラットフォーム、ウェブサイト、カスタムアプリを開発するフリーランス開発者です。",
 };
 
@@ -132,12 +132,12 @@ export default async function LocaleLayout(props: {
           "@type": "OfferCatalog",
           "name": jobTitles[locale] ?? jobTitles['en'],
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Développement SaaS" : "SaaS Development", "url": `${siteUrl}/${locale}/developpement-saas` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de landing page" : "Landing Page Creation", "url": `${siteUrl}/${locale}/creation-landing-page-nice` } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de site vitrine" : "Showcase Website", "url": `${siteUrl}/${locale}/creation-site-vitrine-nice` } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de site e-commerce" : "E-commerce Website", "url": `${siteUrl}/${locale}/site-e-commerce-nice` } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Application web sur mesure" : "Custom Web Application", "url": `${siteUrl}/${locale}/application-web-sur-mesure` } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Refonte et optimisation de site web" : "Website Redesign & Optimization", "url": `${siteUrl}/${locale}/refonte-optimisation-site-web` } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Conseil et accompagnement digital" : "Digital Consulting & Advisory", "url": `${siteUrl}/${locale}/conseil-accompagnement-digital` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Développement SaaS" : "SaaS Development", "url": `${siteUrl}/${locale}/developpement-saas` } },
           ],
         },
       },
