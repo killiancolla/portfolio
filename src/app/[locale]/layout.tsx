@@ -17,7 +17,7 @@ const siteUrl = 'https://www.killian-colla.com';
 
 const titles: Record<string, string> = {
   fr: "Développeur web freelance Nice – Sites & SEO | Killian Colla",
-  en: "Freelance Web Developer Nice – Websites & SEO | Killian Colla",
+  en: "Freelance Web Developer Nice – Sites & SEO | Killian Colla",
   ja: "Killian Colla - フリーランスSaaS・ウェブ開発者 | ニース",
 };
 

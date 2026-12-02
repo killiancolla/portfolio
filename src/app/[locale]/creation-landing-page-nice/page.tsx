@@ -20,8 +20,8 @@ export async function generateMetadata(
     ? 'Création de landing page à Nice – Freelance | Killian Colla'
     : 'Landing Page Creation in Nice – Freelance | Killian Colla';
   const description = isFr
-    ? 'Création de landing page à Nice. Pages haute conversion pour Google Ads, Meta Ads et génération de leads. Design, SEO et tracking GA4 inclus. Devis sous 24h.'
-    : 'Landing page creation in Nice. High-converting pages for Google Ads, Meta Ads and lead generation campaigns. Design, SEO and GA4 tracking included. Free quote within 24h.';
+    ? 'Création de landing page à Nice. Pages haute conversion pour Google Ads, Meta Ads et génération de leads. Design, SEO et tracking GA4. Devis sous 24h.'
+    : 'Landing page creation in Nice. High-converting pages for Google Ads and Meta Ads campaigns. Design, SEO and GA4 tracking included. Free quote within 24h.';
 
   return {
     title,
