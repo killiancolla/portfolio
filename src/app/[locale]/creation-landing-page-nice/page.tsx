@@ -72,6 +72,15 @@ export default async function CreationLandingPageNicePage(
     "areaServed": BUSINESS_AREA_SERVED,
     "sameAs": BUSINESS_SAME_AS,
     "priceRange": "€€",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EUR",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 690,
+        "priceCurrency": "EUR",
+      },
+    },
   };
 
   return (
@@ -222,7 +231,49 @@ export default async function CreationLandingPageNicePage(
                 </li>
               </ol>
 
-              {/* TODO(killian): prix landing page */}
+              <h2>Tarifs – Création de landing page à Nice</h2>
+              <p>Deux formules adaptées à votre objectif et à votre budget :</p>
+
+              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
+                {/* Card 1 */}
+                <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Landing page essentielle</p>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">690 €</span></p>
+                  <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Design sur mesure responsive</li>
+                    <li>✓ Intégration et mise en ligne</li>
+                    <li>✓ Optimisation vitesse + SEO de base</li>
+                    <li>✓ Formulaire ou bouton de prise de contact</li>
+                    <li>✓ Suivi GA4 des conversions</li>
+                  </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Livraison : 7 à 10 jours</p>
+                </div>
+
+                {/* Card 2 */}
+                <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Landing page performance</p>
+                    <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Le plus complet</span>
+                  </div>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">1 200 €</span></p>
+                  <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Tout ce qui est inclus dans Essentielle</li>
+                    <li>✓ Copywriting complet (accroches, arguments, CTA)</li>
+                    <li>✓ Pixels et événements Google Ads / Meta Ads</li>
+                    <li>✓ 1 round d&apos;optimisation après 30 jours de campagne</li>
+                  </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Livraison : 7 à 10 jours</p>
+                </div>
+              </div>
+
+              <p className="not-prose text-sm text-muted-foreground">
+                Devis gratuit sous 24h —{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">me contacter</Link>
+                {' '}ou{' '}
+                <Link href={`/${locale}/booking`} className="text-primary underline hover:opacity-80">réserver un appel</Link>.
+              </p>
 
               <h2>FAQ – Création de landing page à Nice</h2>
 
@@ -384,7 +435,49 @@ export default async function CreationLandingPageNicePage(
                 </li>
               </ol>
 
-              {/* TODO(killian): prix landing page */}
+              <h2>Pricing – Landing page creation in Nice</h2>
+              <p>Two packages tailored to your goal and budget:</p>
+
+              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
+                {/* Card 1 */}
+                <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Essential landing page</p>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€690</span></p>
+                  <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Custom responsive design</li>
+                    <li>✓ Integration and deployment</li>
+                    <li>✓ Speed optimisation + basic SEO</li>
+                    <li>✓ Contact form or action button</li>
+                    <li>✓ GA4 conversion tracking</li>
+                  </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Delivery: 7 to 10 days</p>
+                </div>
+
+                {/* Card 2 */}
+                <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Performance landing page</p>
+                    <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Most complete</span>
+                  </div>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€1,200</span></p>
+                  <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Everything in Essential</li>
+                    <li>✓ Full copywriting (headlines, arguments, CTAs)</li>
+                    <li>✓ Google Ads / Meta Ads pixels and events</li>
+                    <li>✓ 1 optimisation round after 30 days of campaign</li>
+                  </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Delivery: 7 to 10 days</p>
+                </div>
+              </div>
+
+              <p className="not-prose text-sm text-muted-foreground">
+                Free quote within 24h —{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">contact me</Link>
+                {' '}or{' '}
+                <Link href={`/${locale}/booking`} className="text-primary underline hover:opacity-80">book a call</Link>.
+              </p>
 
               <h2>FAQ – Landing page creation in Nice</h2>
 
