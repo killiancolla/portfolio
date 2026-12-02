@@ -19,7 +19,7 @@ export async function generateMetadata(
     ? 'Développement d\'Application Web Sur Mesure | Killian Colla'
     : 'Custom Web Application Development | Killian Colla';
   const description = isFr
-    ? "Développeur freelance spécialisé en applications web sur mesure. Outils internes, espaces clients, plateformes métier. Stack React, Next.js, Node.js. Devis gratuit."
+    ? "Développeur freelance spécialisé en apps web sur mesure. Outils internes, espaces clients, plateformes métier. React, Next.js, Node.js. Devis gratuit."
     : 'Freelance developer building custom web applications: internal tools, client portals, business platforms. React, Next.js, Node.js.';
 
   return {

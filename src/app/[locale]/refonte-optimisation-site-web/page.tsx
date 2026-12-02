@@ -19,7 +19,7 @@ export async function generateMetadata(
     ? 'Refonte et Optimisation de Site Web à Nice | Killian Colla'
     : 'Website Redesign & Optimization in Nice | Killian Colla';
   const description = isFr
-    ? "Refonte de site internet, audit SEO et optimisation des performances web à Nice et dans les Alpes-Maritimes. Améliorez votre référencement et votre expérience utilisateur."
+    ? "Refonte de site internet, audit SEO et optimisation des performances web à Nice. Améliorez votre référencement et votre expérience utilisateur."
     : 'Website redesign, SEO audit, and performance optimization services. Improve your search rankings and user experience.';
 
   return {

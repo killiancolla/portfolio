@@ -20,7 +20,7 @@ export async function generateMetadata(
     ? 'Création de site vitrine à Nice – Freelance | Killian Colla'
     : 'Showcase Website Creation in Nice | Killian Colla';
   const description = isFr
-    ? "Création de site vitrine à Nice et sur la Côte d'Azur. Sites modernes, rapides et optimisés SEO pour TPE, artisans et professions libérales des Alpes-Maritimes. Devis gratuit sous 24h."
+    ? "Création de site vitrine à Nice. Sites modernes, rapides et optimisés SEO pour TPE, artisans et indépendants des Alpes-Maritimes. Devis gratuit sous 24h."
     : 'Showcase website creation in Nice and on the French Riviera. Modern, fast and SEO-optimized sites for local businesses. Free quote within 24h.';
 
   return {

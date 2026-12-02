@@ -19,7 +19,7 @@ export async function generateMetadata(
     ? 'Conseil et Accompagnement Digital à Nice | Killian Colla'
     : 'Digital Consulting & Technical Advisory | Killian Colla';
   const description = isFr
-    ? "Développeur freelance à Nice proposant conseil technique, audit digital et accompagnement sur mesure pour vos projets web. Cadrage, architecture, choix technologiques."
+    ? "Développeur freelance à Nice : conseil technique, audit digital et accompagnement sur mesure pour vos projets web. Cadrage, architecture, choix techno."
     : 'Freelance technical consultant based in Nice. Strategy, architecture consulting, technology choices, and project support for web projects.';
 
   return {

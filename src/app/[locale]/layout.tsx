@@ -22,8 +22,8 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
-  fr: "Développeur SaaS & web freelance basé à Nice. Je crée des plateformes SaaS, sites web et applications sur mesure pour startups et entrepreneurs. Devis gratuit sous 24h.",
-  en: "Freelance SaaS & web developer based in Nice, France. I build SaaS platforms, websites and custom web applications for startups and entrepreneurs. Free quote in 24h.",
+  fr: "Développeur SaaS & web freelance à Nice. Plateformes SaaS, sites web et applications sur mesure pour startups et entrepreneurs. Devis gratuit sous 24h.",
+  en: "Freelance SaaS & web developer in Nice, France. SaaS platforms, websites and custom web apps for startups and entrepreneurs. Free quote in 24h.",
   ja: "フランス・ニース在住のKillianです。SaaSプラットフォーム、ウェブサイト、カスタムアプリを開発するフリーランス開発者です。",
 };
 

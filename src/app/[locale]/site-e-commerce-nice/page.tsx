@@ -20,7 +20,7 @@ export async function generateMetadata(
     ? 'Création de site e-commerce à Nice | Killian Colla'
     : 'E-commerce Website Developer in Nice – Killian Colla';
   const description = isFr
-    ? "Création de boutique en ligne à Nice. E-commerce sur mesure (Stripe, Shopify) pour commerçants des Alpes-Maritimes. SEO, mobile-first. Devis gratuit sous 24h."
+    ? "Création de boutique en ligne à Nice. E-commerce sur mesure (Stripe, Shopify) pour commerçants des Alpes-Maritimes. Devis gratuit sous 24h."
     : 'E-commerce website creation in Nice. Custom online stores with Stripe or Shopify for businesses across the French Riviera. Free quote within 24h.';
 
   return {
