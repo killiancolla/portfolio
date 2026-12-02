@@ -16,11 +16,11 @@ export async function generateMetadata(
   const isFr = locale === 'fr';
 
   const title = isFr
-    ? 'Développement SaaS Freelance — Créez votre plateforme sur mesure | Killian Colla'
-    : 'Freelance SaaS Development — Build Your Custom Platform | Killian Colla';
+    ? 'Développeur SaaS Freelance à Nice – Killian Colla'
+    : 'Freelance SaaS Developer in Nice, France – Killian Colla';
   const description = isFr
-    ? "Développeur freelance spécialisé en SaaS. Je crée des plateformes web performantes, des outils d'automatisation et des applications SaaS sur mesure. Basé à Nice."
-    : 'Freelance developer specialized in SaaS platforms. I build high-performance web applications, automation tools, and custom SaaS products.';
+    ? 'Développeur SaaS freelance à Nice. MVP, plateformes B2B/B2C, tableaux de bord et intégrations API pour founders et startups. Devis gratuit sous 24h.'
+    : 'Freelance SaaS developer in Nice. I build MVPs, B2B/B2C platforms, dashboards and API integrations for founders and startups. Free quote within 24h.';
 
   return {
     title,
@@ -58,8 +58,104 @@ export default async function DeveloppementSaasPage(
   const { locale } = await params;
   const isFr = locale === 'fr';
 
+  const faqFr = [
+    {
+      question: "Quelle est la différence entre un développeur SaaS freelance et une agence ?",
+      answer: "Un développeur SaaS freelance travaille directement avec vous, sans intermédiaire. Vous bénéficiez d'une communication directe, d'une meilleure réactivité et de tarifs généralement 30 à 50 % inférieurs à une agence, pour une qualité identique ou supérieure.",
+    },
+    {
+      question: "Combien coûte le développement d'un MVP SaaS freelance ?",
+      answer: "Le coût dépend de la complexité. Un MVP SaaS fonctionnel (authentification, paiements Stripe, 3 à 5 fonctionnalités core) est généralement compris entre 3 000 € et 10 000 €. Contactez-moi pour un devis précis selon votre projet.",
+    },
+    {
+      question: "Combien de temps faut-il pour développer un SaaS ?",
+      answer: "Un MVP peut être développé en 4 à 12 semaines selon la complexité. Je travaille en sprints courts avec des démos régulières pour garder le projet sur les rails et permettre vos retours à chaque étape.",
+    },
+    {
+      question: "Pouvez-vous reprendre un projet SaaS existant ?",
+      answer: "Oui, je peux auditer, refactoriser ou faire évoluer un projet existant. Je réalise généralement un audit technique initial pour évaluer l'état du code avant de m'engager sur un périmètre.",
+    },
+    {
+      question: "Proposez-vous de la maintenance et des évolutions après le lancement ?",
+      answer: "Oui. Je propose des contrats de maintenance mensuelle et des forfaits d'évolutions pour les projets nécessitant un accompagnement continu après la mise en production.",
+    },
+    {
+      question: "Êtes-vous basé à Nice ? Peut-on se rencontrer ?",
+      answer: "Oui, je suis basé à Nice, dans les Alpes-Maritimes. Je travaille avec des clients de toute la France, à distance ou en présentiel selon vos préférences.",
+    },
+  ];
+
+  const faqEn = [
+    {
+      question: "What's the difference between a freelance SaaS developer and an agency?",
+      answer: "A freelance SaaS developer works directly with you, without intermediaries. You get direct communication, faster response times, and rates typically 30–50% lower than an agency, with equal or better quality.",
+    },
+    {
+      question: "How much does freelance SaaS development cost?",
+      answer: "Cost depends on complexity. A functional SaaS MVP (authentication, Stripe payments, 3–5 core features) typically falls between €3,000 and €10,000. Contact me for an accurate quote based on your specific project.",
+    },
+    {
+      question: "How long does it take to build a SaaS?",
+      answer: "An MVP can typically be delivered in 4–12 weeks depending on complexity. I work in short sprints with regular demos to keep the project on track and incorporate your feedback at each step.",
+    },
+    {
+      question: "Can you take over an existing SaaS project?",
+      answer: "Yes, I can audit, refactor, or extend an existing project. I typically start with a technical audit to assess the codebase before committing to a scope.",
+    },
+    {
+      question: "Do you offer maintenance and updates after launch?",
+      answer: "Yes. I offer monthly maintenance contracts and feature development packages for projects requiring ongoing support after launch.",
+    },
+    {
+      question: "Are you based in Nice? Can we meet in person?",
+      answer: "Yes, I'm based in Nice, in the South of France. I work with clients across France, either remotely or in person depending on your preference.",
+    },
+  ];
+
+  const faq = isFr ? faqFr : faqEn;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": faq.map(({ question, answer }) => ({
+          "@type": "Question",
+          "name": question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": answer,
+          },
+        })),
+      },
+      {
+        "@type": "Service",
+        "name": isFr ? "Développement SaaS Freelance" : "Freelance SaaS Development",
+        "description": isFr
+          ? "Conception et développement de plateformes SaaS sur mesure : MVPs, plateformes B2B/B2C, tableaux de bord et intégrations API."
+          : "Design and development of custom SaaS platforms: MVPs, B2B/B2C platforms, dashboards and API integrations.",
+        "provider": {
+          "@type": "Person",
+          "name": "Killian Colla",
+          "url": siteUrl,
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Nice" },
+          { "@type": "Country", "name": "France" },
+        ],
+        "url": `${siteUrl}/${locale}/${pageSlug}`,
+        // TODO(killian): ajouter priceRange une fois la grille tarifaire fixée
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Header */}
       <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
         <div className="absolute inset-0 -z-10">
@@ -76,13 +172,13 @@ export default async function DeveloppementSaasPage(
           </Link>
           <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
             {isFr
-              ? 'Développement SaaS freelance — Transformez votre idée en plateforme'
-              : 'Freelance SaaS Development — Turn Your Idea Into a Product'}
+              ? 'Développeur SaaS freelance à Nice'
+              : 'Freelance SaaS Developer in Nice'}
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Vous avez une idée de produit SaaS, un outil d'automatisation ou une plateforme web à créer ? Je suis développeur freelance spécialisé dans la conception et le développement de solutions SaaS, de la maquette à la mise en production."
-              : "Have an idea for a SaaS product, automation tool, or web platform? I'm a freelance developer specialized in building SaaS solutions from concept to production."}
+              ? "Je suis Killian Colla, développeur SaaS freelance basé à Nice. Je conçois et développe des plateformes SaaS sur mesure pour des founders, startups et PME : MVPs, plateformes B2B/B2C, tableaux de bord et intégrations API. De la maquette à la mise en production, je m'occupe de l'intégralité du cycle de développement."
+              : "I'm Killian Colla, a freelance SaaS developer based in Nice, France. I design and build custom SaaS platforms for founders, startups and SMEs: MVPs, B2B/B2C platforms, dashboards and API integrations. From wireframe to production, I handle the full development cycle."}
           </p>
         </div>
       </section>
@@ -92,83 +188,74 @@ export default async function DeveloppementSaasPage(
         <div className="prose-blog">
           {isFr ? (
             <>
-              <h2>Qu&apos;est-ce qu&apos;un SaaS et pourquoi en développer un ?</h2>
+              <h2>Ce que je développe en tant que développeur SaaS freelance</h2>
               <p>
-                Un <strong>SaaS</strong> (Software as a Service) est une application web
-                accessible depuis un navigateur, sans installation — pensez à Notion, Slack,
-                Stripe ou Figma. C&apos;est le modèle dominant du logiciel moderne :
-                abonnement mensuel, mises à jour automatiques, accessibilité depuis
-                n&apos;importe quel appareil.
+                En tant que <strong>développeur SaaS freelance</strong>, je couvre l&apos;ensemble
+                des besoins d&apos;un produit web moderne :
               </p>
-              <p>Développer un SaaS permet de :</p>
               <ul>
-                <li>Créer une source de revenus récurrents (MRR)</li>
-                <li>Automatiser des processus métier coûteux en temps</li>
                 <li>
-                  Proposer un outil différenciateur à vos clients ou collaborateurs
+                  <strong>MVP SaaS</strong> — Première version fonctionnelle de votre produit,
+                  mise en production rapidement pour valider votre marché. Authentification,
+                  paiements Stripe, fonctionnalités core.
                 </li>
                 <li>
-                  Scaler votre activité sans multiplier les coûts linéairement
+                  <strong>Plateformes B2B et B2C</strong> — Outils métier, espaces clients,
+                  portails fournisseurs, applications de gestion. Développées avec React et
+                  Next.js pour des performances maximales.
+                </li>
+                <li>
+                  <strong>Tableaux de bord et analytics</strong> — Interfaces de suivi des
+                  données en temps réel, reportings interactifs, visualisations de KPIs.
+                </li>
+                <li>
+                  <strong>Intégrations API</strong> — Connexion à des services tiers (CRM,
+                  emailing, webhooks, APIs REST). J&apos;automatise les processus répétitifs
+                  pour vous faire gagner du temps.
+                </li>
+                <li>
+                  <strong>IA intégrée</strong> — Intégration d&apos;OpenAI, Anthropic ou
+                  modèles open-source pour enrichir vos fonctionnalités : génération de
+                  contenu, analyse de données, chatbots, recommandations personnalisées.
                 </li>
               </ul>
 
-              <h2>Ce que je développe</h2>
-              <p>
-                <strong>Plateformes SaaS B2B et B2C</strong> — Outils métier, espaces
-                clients, tableaux de bord analytiques, plateformes de gestion. Développés
-                avec React, Next.js et Node.js pour des performances maximales.
-              </p>
-              <p>
-                <strong>Systèmes d&apos;authentification et de paiement</strong> —
-                Intégration de Stripe pour les abonnements, gestion des rôles utilisateurs,
-                portails clients sécurisés.
-              </p>
-              <p>
-                <strong>Automatisations et intégrations API</strong> — Connexion à des
-                services tiers (CRM, emailing, webhooks, APIs REST). J&apos;automatise les
-                processus répétitifs pour vous faire gagner du temps.
-              </p>
-              <p>
-                <strong>Tableaux de bord et analytics</strong> — Interfaces de suivi des
-                données, reportings en temps réel, visualisations interactives.
-              </p>
-              <p>
-                <strong>Intelligence artificielle intégrée</strong> — Intégration
-                d&apos;IA (OpenAI, Anthropic) pour enrichir vos fonctionnalités : génération
-                de contenu, analyse de données, chatbots, recommandations.
-              </p>
-
-              <h2>Mon approche du développement SaaS</h2>
+              <h2>Ma méthode de développement SaaS</h2>
               <p>
                 Je travaille en mode <strong>MVP-first</strong> : on définit le périmètre
-                minimal viable, on le développe rapidement, on le met en production — et on
-                itère en fonction des retours utilisateurs. Cette approche réduit les risques
-                et accélère le time-to-market.
+                minimal viable, on le développe rapidement, on le met en production — puis
+                on itère en fonction des retours utilisateurs. Cette approche réduit les
+                risques, accélère le time-to-market et préserve votre budget.
               </p>
-              <p>Chaque projet suit ces étapes :</p>
+              <p>Chaque projet suit ces cinq étapes :</p>
               <ol>
                 <li>
-                  <strong>Cadrage</strong> — définition des fonctionnalités, des user
-                  stories, de l&apos;architecture technique
+                  <strong>Cadrage</strong> — définition des user stories, de l&apos;architecture
+                  technique et du périmètre MVP
                 </li>
                 <li>
-                  <strong>Design UI/UX</strong> — prototypage des interfaces principales
+                  <strong>Design UI/UX</strong> — prototypage des interfaces et validation
+                  avec vous avant le développement
                 </li>
                 <li>
-                  <strong>Développement</strong> — itérations en sprints avec démos
-                  régulières
+                  <strong>Développement</strong> — sprints courts avec démos régulières et
+                  intégration de vos retours à chaque itération
                 </li>
                 <li>
                   <strong>Déploiement</strong> — mise en production sur Vercel, Railway ou
-                  votre infrastructure
+                  votre infrastructure existante
                 </li>
                 <li>
-                  <strong>Suivi</strong> — maintenance, évolutions et support post-lancement
+                  <strong>Suivi</strong> — maintenance, nouvelles fonctionnalités et support
+                  post-lancement
                 </li>
               </ol>
 
               <h2>Stack technique</h2>
-              <p>Pour les projets SaaS, j&apos;utilise :</p>
+              <p>
+                Je choisis les technologies les plus adaptées à vos besoins, pas nécessairement
+                les plus à la mode. Pour les projets SaaS, j&apos;utilise :
+              </p>
               <ul>
                 <li>
                   <strong>Frontend</strong> : Next.js, React, TypeScript, Tailwind CSS
@@ -193,43 +280,127 @@ export default async function DeveloppementSaasPage(
                 </li>
               </ul>
 
-              <h2>Exemples de projets réalisés</h2>
+              <h2>Réalisations</h2>
               <p>
-                <strong>YouBotBuster</strong> — SaaS de détection de bots YouTube.
-                Interface client, abonnements Stripe, API YouTube, tableau de bord
-                analytique. Développé avec 2 personnes en 2024.
+                Voici deux projets développés en freelance qui illustrent mon savoir-faire :
               </p>
               <p>
-                <strong>MeetSponsors</strong> — Plateforme d&apos;algorithme IA pour
-                matcher sponsors et événements. Python, machine learning, interface React.
+                <strong>
+                  <Link href={`/${locale}/meetsponsors`} className="text-primary underline hover:opacity-80">
+                    MeetSponsors — Algorithme IA de mise en relation sponsors / créateurs
+                  </Link>
+                </strong>{' '}
+                — Plateforme qui connecte créateurs de contenu et sponsors grâce à un
+                algorithme de recommandation inspiré du fil « For You » des réseaux sociaux.
+                L&apos;algorithme analyse les profils, audiences et niches pour proposer des
+                correspondances pertinentes entre créateurs et marques. Développé en Python
+                avec machine learning et une interface React.
               </p>
               <p>
-                <strong>Qovery AI DevOps Copilot</strong> — Copilote IA pour les équipes
-                DevOps. TypeScript, React, intégration LLM.
-              </p>
-              <p>
-                Ces projets illustrent ma capacité à livrer des produits SaaS complets, de
-                l&apos;idée initiale à la mise en production.
+                <strong>
+                  <Link href={`/${locale}/justdubaiconciergerie`} className="text-primary underline hover:opacity-80">
+                    Just Dubai Conciergerie — Site web sur mesure Next.js + Sanity
+                  </Link>
+                </strong>{' '}
+                — Site vitrine développé pour une agence de conciergerie de luxe à Dubaï.
+                Présentation d&apos;une flotte de voitures et yachts de luxe, prise de contact
+                client, et backoffice Sanity permettant à l&apos;équipe de gérer le catalogue
+                en toute autonomie. Développé avec Next.js et Sanity CMS.
               </p>
 
-              <h2>Tarifs</h2>
+              <h2>Tarifs et modalités d&apos;engagement</h2>
               <p>
-                Le développement SaaS est facturé selon la complexité du projet. Pour un MVP
-                fonctionnel (authentification, paiement Stripe, 3-5 fonctionnalités core),
-                comptez généralement entre 3 000 € et 10 000 €.
+                {/* TODO(killian): confirmer la grille tarifaire exacte */}
+                Je propose deux modes d&apos;engagement selon votre besoin :
               </p>
+              <ul>
+                <li>
+                  <strong>Forfait projet</strong> — pour les MVPs et projets à périmètre
+                  défini. Devis fixe après cadrage. Un MVP fonctionnel (auth, Stripe, 3–5
+                  fonctionnalités) est généralement compris entre 3 000 € et 10 000 €.
+                </li>
+                <li>
+                  <strong>Régie (TJM)</strong> — pour les projets évolutifs ou les startups
+                  qui ont besoin d&apos;un développeur régulier sur le long terme.
+                  {/* TODO(killian): ajouter le TJM exact */}
+                </li>
+              </ul>
               <p>
-                Je propose également un accompagnement en régie (taux journalier) pour les
-                projets en cours nécessitant des évolutions régulières.
+                Devis gratuit sous 24h.{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">
+                  Contactez-moi pour discuter de votre projet.
+                </Link>
               </p>
+
+              <h2>Questions fréquentes sur le développement SaaS freelance</h2>
+              {faqFr.map(({ question, answer }, i) => (
+                <div key={i}>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              ))}
             </>
           ) : (
             <>
-              <h2>What I build</h2>
+              <h2>What I build as a freelance SaaS developer</h2>
               <p>
-                I specialize in building complete SaaS products: B2B/B2C platforms, client
-                portals, automation tools, dashboards, and AI-powered applications.
+                As a <strong>freelance SaaS developer</strong>, I cover the full range of
+                modern web product needs:
               </p>
+              <ul>
+                <li>
+                  <strong>SaaS MVPs</strong> — First functional version of your product,
+                  shipped quickly to validate your market. Authentication, Stripe payments,
+                  core features.
+                </li>
+                <li>
+                  <strong>B2B and B2C platforms</strong> — Business tools, client portals,
+                  supplier portals, management applications. Built with React and Next.js for
+                  maximum performance.
+                </li>
+                <li>
+                  <strong>Dashboards and analytics</strong> — Real-time data tracking
+                  interfaces, interactive reporting, KPI visualizations.
+                </li>
+                <li>
+                  <strong>API integrations</strong> — Connections to third-party services
+                  (CRMs, email platforms, webhooks, REST APIs). I automate repetitive
+                  processes to save you time.
+                </li>
+                <li>
+                  <strong>AI-powered features</strong> — Integration of OpenAI, Anthropic or
+                  open-source models to enhance your product: content generation, data
+                  analysis, chatbots, personalized recommendations.
+                </li>
+              </ul>
+
+              <h2>My SaaS development process</h2>
+              <p>
+                I work <strong>MVP-first</strong>: define the minimal viable scope, build it
+                fast, ship it, then iterate based on user feedback. This approach reduces
+                risk, accelerates time-to-market, and preserves your budget.
+              </p>
+              <ol>
+                <li>
+                  <strong>Scoping</strong> — user stories, technical architecture, MVP scope
+                </li>
+                <li>
+                  <strong>UI/UX design</strong> — interface prototyping and validation before
+                  development
+                </li>
+                <li>
+                  <strong>Development</strong> — short sprints with regular demos and
+                  feedback loops
+                </li>
+                <li>
+                  <strong>Deployment</strong> — production launch on Vercel, Railway or your
+                  own infrastructure
+                </li>
+                <li>
+                  <strong>Post-launch</strong> — maintenance, new features and ongoing
+                  support
+                </li>
+              </ol>
 
               <h2>Tech stack</h2>
               <ul>
@@ -256,27 +427,61 @@ export default async function DeveloppementSaasPage(
                 </li>
               </ul>
 
-              <h2>My approach</h2>
+              <h2>Case studies</h2>
               <p>
-                I work MVP-first: define the minimal scope, build it fast, ship it, then
-                iterate based on user feedback. This reduces risk and accelerates
-                time-to-market.
+                <strong>
+                  <Link href={`/${locale}/meetsponsors`} className="text-primary underline hover:opacity-80">
+                    MeetSponsors — AI-powered sponsor matching platform
+                  </Link>
+                </strong>{' '}
+                — Platform connecting content creators and sponsors through a recommendation
+                algorithm inspired by social media "For You" feeds. The algorithm analyzes
+                profiles, audiences and niches to suggest optimal creator–brand matches.
+                Built with Python, machine learning, and a React interface.
+              </p>
+              <p>
+                <strong>
+                  <Link href={`/${locale}/justdubaiconciergerie`} className="text-primary underline hover:opacity-80">
+                    Just Dubai Conciergerie — Custom Next.js + Sanity website
+                  </Link>
+                </strong>{' '}
+                — Showcase website for a luxury concierge agency in Dubai, featuring a fleet
+                of premium rental cars and yachts. Clients can browse the catalog and get in
+                touch for bookings. The Sanity backoffice lets the team manage content
+                independently. Built with Next.js and Sanity CMS.
               </p>
 
-              <h2>Previous SaaS projects</h2>
+              <h2>Pricing and engagement</h2>
               <p>
-                <strong>YouBotBuster</strong> — YouTube bot detection SaaS with Stripe
-                subscriptions and analytics dashboard.
+                {/* TODO(killian): confirm exact pricing grid */}
+                I offer two engagement modes depending on your needs:
               </p>
+              <ul>
+                <li>
+                  <strong>Fixed-price project</strong> — for MVPs and well-defined scope.
+                  Fixed quote after scoping. A functional MVP (auth, Stripe, 3–5 features)
+                  typically falls between €3,000 and €10,000.
+                </li>
+                <li>
+                  <strong>Time and materials (daily rate)</strong> — for evolving projects or
+                  startups needing a regular developer long-term.
+                  {/* TODO(killian): add exact daily rate */}
+                </li>
+              </ul>
               <p>
-                <strong>MeetSponsors</strong> — AI-powered platform matching sponsors and
-                events.
+                Free quote within 24h.{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">
+                  Contact me to discuss your project.
+                </Link>
               </p>
-              <p>
-                <strong>Qovery AI Copilot</strong> — AI assistant for DevOps teams built
-                with TypeScript and React.
-              </p>
-              <p>Interested in building your SaaS? Let&apos;s discuss your idea.</p>
+
+              <h2>Frequently asked questions about freelance SaaS development</h2>
+              {faqEn.map(({ question, answer }, i) => (
+                <div key={i}>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              ))}
             </>
           )}
         </div>
@@ -288,15 +493,17 @@ export default async function DeveloppementSaasPage(
           <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 blur-3xl rounded-full -z-0" />
           <div className="relative">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
-              {isFr ? 'Votre projet' : 'Your project'}
+              {isFr ? 'Votre projet SaaS' : 'Your SaaS project'}
             </p>
             <p className="text-2xl font-bold mb-2">
-              {isFr ? 'Un projet web à Nice ?' : 'A web project in Nice?'}
+              {isFr
+                ? 'Vous avez une idée de SaaS ?'
+                : 'Have a SaaS idea?'}
             </p>
             <p className="text-muted-foreground text-sm mb-6 max-w-md">
               {isFr
-                ? 'Je suis développeur web freelance basé dans les Alpes-Maritimes. Discutons de votre projet, devis gratuit sous 24h.'
-                : "Freelance web developer based in Nice, France. Let's discuss your project — free quote within 24h."}
+                ? 'Je suis développeur SaaS freelance basé à Nice. Discutons de votre projet, devis gratuit sous 24h.'
+                : 'Freelance SaaS developer based in Nice, France. Let\'s discuss your project — free quote within 24h.'}
             </p>
             <Link
               href={`/${locale}/contact`}
