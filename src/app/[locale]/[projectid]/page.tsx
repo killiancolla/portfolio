@@ -19,7 +19,7 @@ export async function generateMetadata(
   const descKey = project.code + '_desc';
   const description = t(descKey);
 
-  const title = `${project.title} | Portfolio - Killian Colla`;
+  const title = project.seoTitles?.[locale as 'fr' | 'en'] ?? `${project.title} | Portfolio – Killian Colla`;
   const imageUrl = project.media?.[0]?.src?.startsWith('http')
     ? project.media[0].src
     : `${siteUrl}/${project.media?.[0]?.src ?? 'og-image.png'}`;

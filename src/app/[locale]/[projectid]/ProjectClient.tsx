@@ -87,6 +87,34 @@ export default function ProjectClient() {
                             </div>
                         </div>
 
+                        {/* Top CTA */}
+                        <div className="border border-primary/20 rounded-sm bg-primary/5 p-4">
+                          <p className="text-sm font-semibold mb-1">
+                            {locale === 'fr'
+                              ? 'Vous avez un projet similaire ?'
+                              : 'Have a similar project?'}
+                          </p>
+                          <p className="text-xs text-muted-foreground mb-3">
+                            {locale === 'fr'
+                              ? 'Je développe des plateformes SaaS, sites web et applications sur mesure.'
+                              : 'I build SaaS platforms, websites and custom web applications.'}
+                          </p>
+                          <div className="flex gap-2 flex-wrap">
+                            {project.serviceSlug && (
+                              <Link href={`/${locale}/${project.serviceSlug}`}>
+                                <Button variant="outline" size="sm">
+                                  {locale === 'fr' ? 'Voir ce service' : 'View this service'}
+                                </Button>
+                              </Link>
+                            )}
+                            <Link href={`/${locale}/contact`}>
+                              <Button size="sm">
+                                {locale === 'fr' ? 'Discutons de votre projet →' : "Let's discuss your project →"}
+                              </Button>
+                            </Link>
+                          </div>
+                        </div>
+
                         <div>
                             <h2 className="text-2xl font-semibold mb-4">{project.title} — Description</h2>
                             <p className="text-lg leading-relaxed">{t.has(project.code + '_fullDesc') ? t(project.code + '_fullDesc') : t(project.code + '_desc')}</p>
@@ -129,6 +157,28 @@ export default function ProjectClient() {
                                 </Link>
                             </div>
                         )}
+
+                        {/* Bottom CTA */}
+                        <div className="border border-primary/20 rounded-sm bg-gradient-to-br from-primary/10 via-card to-violet-500/5 p-6">
+                          <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+                            {locale === 'fr' ? 'Votre projet' : 'Your project'}
+                          </p>
+                          <p className="font-bold mb-1">
+                            {locale === 'fr'
+                              ? 'Vous avez un projet similaire ?'
+                              : 'Have a similar project?'}
+                          </p>
+                          <p className="text-sm text-muted-foreground mb-4">
+                            {locale === 'fr'
+                              ? 'Parlons-en. Devis gratuit sous 24h.'
+                              : 'Let\'s talk. Free quote within 24h.'}
+                          </p>
+                          <Link href={`/${locale}/contact`}>
+                            <Button className="w-full sm:w-auto">
+                              {locale === 'fr' ? 'Me contacter' : 'Contact me'}
+                            </Button>
+                          </Link>
+                        </div>
                     </div>
 
                     <div className="lg:sticky lg:top-12">
