@@ -1,8 +1,9 @@
 {
     "HomePage": {
         "hello": "Hello, I'm Killian",
-        "title": "Web Developer",
-        "intro": "I'm Killian, a web developer passionate about creating innovative online experiences. Explore my portfolio to see how I merge technology and creativity.",
+        "title": "Freelance SaaS & Web Developer",
+        "intro": "I'm Killian Colla, a freelance SaaS & web developer based in Nice, France. I build SaaS platforms, websites and custom web applications for startups and entrepreneurs, from wireframe to production.",
+        "saas_link": "Learn more about my SaaS development services →",
         "contact": "Contact me",
         "question": "Do you have a project?",
         "stat_years": "years of experience",

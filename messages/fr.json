@@ -1,8 +1,9 @@
 {
     "HomePage": {
         "hello": "Bonjour, je suis Killian",
-        "title": "Développeur Web",
-        "intro": "Je suis Killian Colla, développeur web freelance, spécialisé dans la création de sites internet modernes et performants. J’accompagne entreprises et indépendants pour concevoir des sites web sur mesure, optimisés pour le référencement (SEO) et l’expérience utilisateur.",
+        "title": "Développeur SaaS & Web Freelance",
+        "intro": "Je suis Killian Colla, développeur SaaS & web freelance basé à Nice. Je conçois des plateformes SaaS, sites web et applications sur mesure pour startups et entrepreneurs, de la maquette à la mise en production.",
+        "saas_link": "En savoir plus sur le développement SaaS →",
         "contact": "Contactez-moi",
         "question": "Vous avez un projet ?",
         "stat_years": "ans d’expérience",

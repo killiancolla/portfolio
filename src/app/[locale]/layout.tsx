@@ -15,15 +15,15 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "700"] });
 const siteUrl = 'https://www.killian-colla.com';
 
 const titles: Record<string, string> = {
-  fr: "Killian Colla - Développeur Web Freelance | Nice, Alpes-Maritimes (06)",
-  en: "Killian Colla - Freelance Web Developer | Nice, France",
-  ja: "Killian Colla - フリーランスウェブ開発者 | ニース",
+  fr: "Killian Colla – Développeur SaaS & Web Freelance à Nice",
+  en: "Killian Colla – Freelance SaaS & Web Developer in Nice",
+  ja: "Killian Colla - フリーランスSaaS・ウェブ開発者 | ニース",
 };
 
 const descriptions: Record<string, string> = {
-  fr: "Développeur web freelance basé à Nice (06), spécialisé en ReactJS, NextJS et NodeJS. Création de sites vitrine, SaaS et applications web sur mesure pour les Alpes-Maritimes et au-delà.",
-  en: "Freelance web developer based in Nice, France, specialized in ReactJS, NextJS and NodeJS. I build modern, high-performance and SEO-optimized websites.",
-  ja: "フランス・ニース在住のKillianです。ReactJS、NextJS、NodeJSを専門とするフリーランスのウェブ開発者です。",
+  fr: "Développeur SaaS & web freelance basé à Nice. Je crée des plateformes SaaS, sites web et applications sur mesure pour startups et entrepreneurs. Devis gratuit sous 24h.",
+  en: "Freelance SaaS & web developer based in Nice, France. I build SaaS platforms, websites and custom web applications for startups and entrepreneurs. Free quote in 24h.",
+  ja: "フランス・ニース在住のKillianです。SaaSプラットフォーム、ウェブサイト、カスタムアプリを開発するフリーランス開発者です。",
 };
 
 export async function generateMetadata(
@@ -72,9 +72,9 @@ export async function generateMetadata(
 }
 
 const jobTitles: Record<string, string> = {
-  fr: "Développeur Web Freelance",
-  en: "Freelance Web Developer",
-  ja: "フリーランスウェブ開発者",
+  fr: "Développeur SaaS & Web Freelance",
+  en: "Freelance SaaS & Web Developer",
+  ja: "フリーランスSaaS・ウェブ開発者",
 };
 
 export default async function LocaleLayout(props: {
@@ -88,69 +88,82 @@ export default async function LocaleLayout(props: {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Killian Colla",
-    "description": descriptions[locale] ?? descriptions['en'],
-    "url": `${siteUrl}/${locale}`,
-    "image": `${siteUrl}/me.webp`,
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nice",
-      "addressRegion": "Alpes-Maritimes",
-      "postalCode": "06000",
-      "addressCountry": "FR",
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 43.7102,
-      "longitude": 7.2620,
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Nice" },
-      { "@type": "City", "name": "Cannes" },
-      { "@type": "City", "name": "Antibes" },
-      { "@type": "City", "name": "Grasse" },
-      { "@type": "City", "name": "Menton" },
-      { "@type": "City", "name": "Vence" },
-      { "@type": "City", "name": "Monaco" },
-      { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
-      { "@type": "Country", "name": "France" },
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        "name": "Killian Colla",
+        "url": siteUrl,
+        "image": `${siteUrl}/me.webp`,
+        "jobTitle": jobTitles[locale] ?? jobTitles['en'],
+        "sameAs": [
+          "https://github.com/killiancolla",
+          "https://www.linkedin.com/in/killian-colla-46b48b207/",
+          "https://x.com/_killiandev",
+        ],
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Killian Colla Freelance",
+        },
+        "knowsAbout": ["React", "Next.js", "Node.js", "TypeScript", "JavaScript", "SaaS development"],
+        "areaServed": [
+          { "@type": "City", "name": "Nice" },
+          { "@type": "Country", "name": "France" },
+        ],
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "Killian Colla",
+        "description": descriptions[locale] ?? descriptions['en'],
+        "url": `${siteUrl}/${locale}`,
+        "image": `${siteUrl}/me.webp`,
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nice",
+          "addressRegion": "Alpes-Maritimes",
+          "postalCode": "06000",
+          "addressCountry": "FR",
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 43.7102,
+          "longitude": 7.2620,
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Nice" },
+          { "@type": "City", "name": "Cannes" },
+          { "@type": "City", "name": "Antibes" },
+          { "@type": "City", "name": "Grasse" },
+          { "@type": "City", "name": "Menton" },
+          { "@type": "City", "name": "Vence" },
+          { "@type": "City", "name": "Monaco" },
+          { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
+          { "@type": "Country", "name": "France" },
+        ],
+        "employee": {
+          "@type": "Person",
+          "@id": `${siteUrl}/#person`,
+          "name": "Killian Colla",
+        },
+        "founder": {
+          "@type": "Person",
+          "@id": `${siteUrl}/#person`,
+          "name": "Killian Colla",
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": jobTitles[locale] ?? jobTitles['en'],
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Développement SaaS" : "SaaS Development", "url": `${siteUrl}/${locale}/developpement-saas` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de site vitrine" : "Showcase Website", "url": `${siteUrl}/${locale}/creation-site-vitrine-nice` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de site e-commerce" : "E-commerce Website", "url": `${siteUrl}/${locale}/site-e-commerce-nice` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Application web sur mesure" : "Custom Web Application", "url": `${siteUrl}/${locale}/application-web-sur-mesure` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Refonte et optimisation de site web" : "Website Redesign & Optimization", "url": `${siteUrl}/${locale}/refonte-optimisation-site-web` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Conseil et accompagnement digital" : "Digital Consulting & Advisory", "url": `${siteUrl}/${locale}/conseil-accompagnement-digital` } },
+          ],
+        },
+      },
     ],
-    "employee": {
-      "@type": "Person",
-      "name": "Killian Colla",
-      "jobTitle": jobTitles[locale] ?? jobTitles['en'],
-      "image": `${siteUrl}/me.webp`,
-      "sameAs": [
-        "https://github.com/killiancolla",
-        "https://www.linkedin.com/in/killian-colla-46b48b207/",
-        "https://x.com/_killiandev",
-      ],
-      "knowsAbout": ["React", "Next.js", "Node.js", "TypeScript", "JavaScript"],
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": jobTitles[locale] ?? jobTitles['en'],
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de site vitrine" : "Showcase Website", "url": `${siteUrl}/${locale}/creation-site-vitrine-nice` } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Développement SaaS" : "SaaS Development", "url": `${siteUrl}/${locale}/developpement-saas` } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Création de site e-commerce" : "E-commerce Website", "url": `${siteUrl}/${locale}/site-e-commerce-nice` } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Application web sur mesure" : "Custom Web Application", "url": `${siteUrl}/${locale}/application-web-sur-mesure` } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Refonte et optimisation de site web" : "Website Redesign & Optimization", "url": `${siteUrl}/${locale}/refonte-optimisation-site-web` } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": locale === 'fr' ? "Conseil et accompagnement digital" : "Digital Consulting & Advisory", "url": `${siteUrl}/${locale}/conseil-accompagnement-digital` } },
-      ],
-    },
-    "founder": {
-      "@type": "Person",
-      "name": "Killian Colla",
-      "jobTitle": jobTitles[locale] ?? jobTitles['en'],
-      "image": `${siteUrl}/me.webp`,
-      "sameAs": [
-        "https://github.com/killiancolla",
-        "https://www.linkedin.com/in/killian-colla-46b48b207/",
-        "https://x.com/_killiandev",
-      ],
-    },
   };
 
   return (
