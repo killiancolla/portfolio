@@ -341,6 +341,14 @@ export default async function DeveloppementSaasPage(
                 </Link>
               </p>
 
+              <p>
+                Voir aussi :{' '}
+                <Link href={`/${locale}/application-web-sur-mesure`} className="text-primary underline hover:opacity-80">
+                  application web sur mesure
+                </Link>{' '}
+                (outils internes, espaces clients).
+              </p>
+
               <h2>Questions fréquentes sur le développement SaaS freelance</h2>
               {faqFr.map(({ question, answer }, i) => (
                 <div key={i}>
@@ -482,6 +490,14 @@ export default async function DeveloppementSaasPage(
                 <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">
                   Contact me to discuss your project.
                 </Link>
+              </p>
+
+              <p>
+                See also:{' '}
+                <Link href={`/${locale}/application-web-sur-mesure`} className="text-primary underline hover:opacity-80">
+                  custom web applications
+                </Link>{' '}
+                (internal tools, client portals).
               </p>
 
               <h2>Frequently asked questions about freelance SaaS development</h2>

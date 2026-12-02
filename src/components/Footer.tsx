@@ -96,6 +96,12 @@ export default function Footer({ className }: { className?: string }) {
                             >
                                 {locale === 'fr' ? 'E-commerce Nice' : 'E-commerce Nice'}
                             </Link>
+                            <Link
+                                href={`/${locale}/application-web-sur-mesure`}
+                                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                                {locale === 'fr' ? 'Application web sur mesure' : 'Custom Web Application'}
+                            </Link>
                         </div>
                     </div>
 
