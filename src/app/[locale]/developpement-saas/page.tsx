@@ -144,6 +144,16 @@ export default async function DeveloppementSaasPage(
         },
         "areaServed": BUSINESS_AREA_SERVED,
         "url": `${siteUrl}/${locale}/${pageSlug}`,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 3000,
+            "maxPrice": 10000,
+            "priceCurrency": "EUR",
+          },
+        },
       },
     ],
   };
