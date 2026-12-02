@@ -72,6 +72,15 @@ export default async function CreationSiteVitrineNicePage(
     "areaServed": BUSINESS_AREA_SERVED,
     "sameAs": BUSINESS_SAME_AS,
     "priceRange": "€€",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EUR",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 1200,
+        "priceCurrency": "EUR",
+      },
+    },
   };
 
   return (
@@ -198,19 +207,45 @@ export default async function CreationSiteVitrineNicePage(
                 supérieure — car vous travaillez directement avec le développeur, sans
                 intermédiaire.
               </p>
-              <p>Fourchettes indicatives :</p>
-              <ul>
-                <li>
-                  <strong>Site vitrine simple</strong> (5-10 pages) : à partir de 800 €
-                </li>
-                <li>
-                  <strong>Site vitrine avec blog SEO</strong> : à partir de 1 500 €
-                </li>
-                <li>
-                  <strong>Site vitrine avec fonctionnalités avancées</strong> (réservation
-                  en ligne, galerie, multilingue) : sur devis
-                </li>
-              </ul>
+
+              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
+                {/* Card 1 */}
+                <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Site vitrine essentiel</p>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">1 200 €</span></p>
+                  <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Jusqu&apos;à 5 pages</li>
+                    <li>✓ Design sur mesure responsive</li>
+                    <li>✓ SEO local de base</li>
+                    <li>✓ Formulaire de contact</li>
+                    <li>✓ Suivi GA4</li>
+                  </ul>
+                </div>
+
+                {/* Card 2 */}
+                <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Site vitrine complet</p>
+                    <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Le plus complet</span>
+                  </div>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">2 000 €</span></p>
+                  <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Jusqu&apos;à 10 pages</li>
+                    <li>✓ Aide à la rédaction des contenus</li>
+                    <li>✓ Blog intégré</li>
+                    <li>✓ SEO avancé</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p className="not-prose text-sm text-muted-foreground">
+                Site avec fonctionnalités avancées (réservation en ligne, galerie, multilingue) : sur devis. Devis gratuit sous 24h —{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">me contacter</Link>
+                {' '}ou{' '}
+                <Link href={`/${locale}/booking`} className="text-primary underline hover:opacity-80">réserver un appel</Link>.
+              </p>
 
               <h2>Pour qui ?</h2>
               <p>Ce service s&apos;adresse aux :</p>
@@ -321,10 +356,47 @@ export default async function CreationSiteVitrineNicePage(
               <h2>Pricing</h2>
               <p>
                 Working with a freelance developer is typically 30–50% more cost-effective
-                than an agency, with the same or better quality. Prices start from €800 for
-                a simple showcase site.
+                than an agency, with the same or better quality.
               </p>
-              <p>Ready to build your showcase website? Let&apos;s discuss your project.</p>
+
+              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
+                {/* Card 1 */}
+                <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Essential showcase site</p>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€1,200</span></p>
+                  <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Up to 5 pages</li>
+                    <li>✓ Custom responsive design</li>
+                    <li>✓ Local SEO basics</li>
+                    <li>✓ Contact form</li>
+                    <li>✓ GA4 tracking</li>
+                  </ul>
+                </div>
+
+                {/* Card 2 */}
+                <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Complete showcase site</p>
+                    <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Most complete</span>
+                  </div>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€2,000</span></p>
+                  <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Up to 10 pages</li>
+                    <li>✓ Copywriting help</li>
+                    <li>✓ Integrated blog</li>
+                    <li>✓ Advanced SEO</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p className="not-prose text-sm text-muted-foreground">
+                Sites with advanced features (online booking, gallery, multilingual): on request. Free quote within 24h —{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">contact me</Link>
+                {' '}or{' '}
+                <Link href={`/${locale}/booking`} className="text-primary underline hover:opacity-80">book a call</Link>.
+              </p>
 
               <h2>Related services</h2>
               <ul>
