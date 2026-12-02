@@ -16,7 +16,7 @@ export async function generateMetadata(
   const isFr = locale === 'fr';
 
   const title = isFr
-    ? 'Conseil et Accompagnement Digital Freelance | Killian Colla — Nice'
+    ? 'Conseil et Accompagnement Digital à Nice | Killian Colla'
     : 'Digital Consulting & Technical Advisory | Killian Colla';
   const description = isFr
     ? "Développeur freelance à Nice proposant conseil technique, audit digital et accompagnement sur mesure pour vos projets web. Cadrage, architecture, choix technologiques."
