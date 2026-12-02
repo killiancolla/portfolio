@@ -29,7 +29,7 @@ export async function generateMetadata(
     alternates: {
       canonical: `${siteUrl}/${locale}/contact`,
       languages: {
-        'x-default': `${siteUrl}/en/contact`,
+        'x-default': `${siteUrl}/fr/contact`,
         'fr': `${siteUrl}/fr/contact`,
         'en': `${siteUrl}/en/contact`,
         'ja': `${siteUrl}/ja/contact`,

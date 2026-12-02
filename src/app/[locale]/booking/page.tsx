@@ -32,7 +32,7 @@ export async function generateMetadata(
         alternates: {
             canonical: `${siteUrl}/${locale}/booking`,
             languages: {
-                'x-default': `${siteUrl}/en/booking`,
+                'x-default': `${siteUrl}/fr/booking`,
                 'fr': `${siteUrl}/fr/booking`,
                 'en': `${siteUrl}/en/booking`,
                 'ja': `${siteUrl}/ja/booking`,
