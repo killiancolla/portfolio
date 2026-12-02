@@ -3,7 +3,7 @@ import { getRequestConfig } from 'next-intl/server';
 import { headers } from 'next/headers';
 
 // Liste des langues supportées
-const locales = ['en', 'fr', 'ja'];
+const locales = ['en', 'fr'];
 
 export default getRequestConfig(async () => {
     // Attendre les headers

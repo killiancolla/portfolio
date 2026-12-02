@@ -7,6 +7,12 @@ const isDev = process.env.NODE_ENV === 'development';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    async redirects() {
+        return [
+            { source: '/ja', destination: '/en', permanent: true },
+            { source: '/ja/:path*', destination: '/en/:path*', permanent: true },
+        ];
+    },
     async headers() {
         return [
             {

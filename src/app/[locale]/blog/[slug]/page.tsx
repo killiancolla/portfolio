@@ -8,7 +8,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 const siteUrl = 'https://www.killian-colla.com';
 
 export async function generateStaticParams() {
-  const locales = ['fr', 'en', 'ja'];
+  const locales = ['fr', 'en'];
   return locales.flatMap(locale =>
     getBlogPosts(locale).map(post => ({ locale, slug: post.slug }))
   );
@@ -30,7 +30,6 @@ export async function generateMetadata(
         'x-default': `${siteUrl}/fr/blog/${slug}`,
         'fr': `${siteUrl}/fr/blog/${slug}`,
         'en': `${siteUrl}/en/blog/${slug}`,
-        'ja': `${siteUrl}/ja/blog/${slug}`,
       },
     },
     openGraph: {

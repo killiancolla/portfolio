@@ -9,13 +9,11 @@ const siteUrl = 'https://www.killian-colla.com';
 const titles: Record<string, string> = {
   fr: "Blog - Développeur Web Freelance Nice | Killian Colla",
   en: "Blog - Freelance Web Developer Nice | Killian Colla",
-  ja: "ブログ - Killian Colla",
 };
 
 const descriptions: Record<string, string> = {
   fr: "Articles et conseils sur la création de site internet à Nice et dans les Alpes-Maritimes. Développeur web freelance, SEO, tarifs et conseils pour votre projet web.",
   en: "Articles and tips on web development, SEO and digital presence. Freelance web developer based in Nice, France.",
-  ja: "ウェブ開発に関する記事とヒント。",
 };
 
 export async function generateMetadata(
@@ -34,7 +32,6 @@ export async function generateMetadata(
         'x-default': `${siteUrl}/fr/blog`,
         'fr': `${siteUrl}/fr/blog`,
         'en': `${siteUrl}/en/blog`,
-        'ja': `${siteUrl}/ja/blog`,
       },
     },
     openGraph: {
@@ -75,8 +72,6 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           <h1 className="text-5xl font-bold mb-4 leading-tight">
             {locale === 'fr' ? (
               <>Conseils & <span className="inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:200%_100%] bg-clip-text text-transparent">ressources web</span></>
-            ) : locale === 'ja' ? (
-              <>ウェブ <span className="inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:200%_100%] bg-clip-text text-transparent">開発ブログ</span></>
             ) : (
               <>Web <span className="inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:200%_100%] bg-clip-text text-transparent">dev & tips</span></>
             )}

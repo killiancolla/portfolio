@@ -7,7 +7,7 @@ const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'site-e-commerce-nice';
 
 export async function generateStaticParams() {
-  return [{ locale: 'fr' }, { locale: 'en' }, { locale: 'ja' }];
+  return [{ locale: 'fr' }, { locale: 'en' }];
 }
 
 export async function generateMetadata(

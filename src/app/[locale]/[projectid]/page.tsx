@@ -33,7 +33,6 @@ export async function generateMetadata(
         'x-default': `${siteUrl}/fr/${projectid}`,
         'fr': `${siteUrl}/fr/${projectid}`,
         'en': `${siteUrl}/en/${projectid}`,
-        'ja': `${siteUrl}/ja/${projectid}`,
       },
     },
     openGraph: {

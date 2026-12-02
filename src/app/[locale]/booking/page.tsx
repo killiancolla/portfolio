@@ -6,19 +6,16 @@ const siteUrl = 'https://www.killian-colla.com';
 const titles: Record<string, string> = {
     fr: "Réserver un appel - Killian Colla | Développeur Web Freelance",
     en: "Book a call - Killian Colla | Freelance Web Developer",
-    ja: "通話を予約 - Killian Colla | フリーランスウェブ開発者",
 };
 
 const descriptions: Record<string, string> = {
     fr: "Réservez un appel gratuit de 30 minutes avec Killian Colla, développeur web freelance. Discutons de votre projet.",
     en: "Book a free 30-minute call with Killian Colla, freelance web developer. Let's talk about your project.",
-    ja: "Killian Collaとの無料30分通話を予約しましょう。",
 };
 
 const headings: Record<string, { title: string; subtitle: string }> = {
     fr: { title: "Réservez un appel gratuit", subtitle: "30 minutes pour parler de votre projet — sans engagement." },
     en: { title: "Book a free call", subtitle: "30 minutes to talk about your project — no commitment." },
-    ja: { title: "無料通話を予約", subtitle: "プロジェクトについて話す30分 — コミットメントなし。" },
 };
 
 export async function generateMetadata(
@@ -35,7 +32,6 @@ export async function generateMetadata(
                 'x-default': `${siteUrl}/fr/booking`,
                 'fr': `${siteUrl}/fr/booking`,
                 'en': `${siteUrl}/en/booking`,
-                'ja': `${siteUrl}/ja/booking`,
             },
         },
     };

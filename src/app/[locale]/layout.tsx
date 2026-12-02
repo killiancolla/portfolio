@@ -18,13 +18,11 @@ const siteUrl = 'https://www.killian-colla.com';
 const titles: Record<string, string> = {
   fr: "Développeur web freelance Nice – Sites & SEO | Killian Colla",
   en: "Freelance Web Developer Nice – Sites & SEO | Killian Colla",
-  ja: "Killian Colla - フリーランスSaaS・ウェブ開発者 | ニース",
 };
 
 const descriptions: Record<string, string> = {
   fr: "Développeur web freelance à Nice : landing pages, sites vitrines et e-commerce optimisés SEO pour TPE et indépendants. Devis gratuit sous 24h.",
   en: "Freelance web developer in Nice, France — landing pages, showcase sites and e-commerce optimized for local SEO. Free quote within 24h.",
-  ja: "フランス・ニース在住のKillianです。SaaSプラットフォーム、ウェブサイト、カスタムアプリを開発するフリーランス開発者です。",
 };
 
 export async function generateMetadata(
@@ -43,7 +41,6 @@ export async function generateMetadata(
         'x-default': `${siteUrl}/fr`,
         'fr': `${siteUrl}/fr`,
         'en': `${siteUrl}/en`,
-        'ja': `${siteUrl}/ja`,
       },
     },
     openGraph: {
@@ -75,7 +72,6 @@ export async function generateMetadata(
 const jobTitles: Record<string, string> = {
   fr: "Développeur SaaS & Web Freelance",
   en: "Freelance SaaS & Web Developer",
-  ja: "フリーランスSaaS・ウェブ開発者",
 };
 
 export default async function LocaleLayout(props: {

@@ -3,7 +3,7 @@ import { projects } from '../../data/projects';
 import { getBlogPosts } from '../lib/blog';
 
 const siteUrl = 'https://www.killian-colla.com';
-const locales = ['fr', 'en', 'ja'];
+const locales = ['fr', 'en'];
 
 const serviceSlugs = [
   'creation-landing-page-nice',

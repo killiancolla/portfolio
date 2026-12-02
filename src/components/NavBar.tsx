@@ -115,7 +115,6 @@ export default function NavBar() {
                             <DropdownMenuContent align="center" className="mt-2">
                                 <DropdownMenuItem onClick={() => router.push('/fr/' + currentPath)}>🇫🇷 Français</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => router.push('/en/' + currentPath)}>🇬🇧 English</DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => router.push('/ja/' + currentPath)}>🇯🇵 日本語</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </DockIcon>
@@ -194,7 +193,6 @@ export default function NavBar() {
                                     {[
                                         { code: 'fr', flag: '🇫🇷', label: 'FR' },
                                         { code: 'en', flag: '🇬🇧', label: 'EN' },
-                                        { code: 'ja', flag: '🇯🇵', label: 'JA' },
                                     ].map(({ code, flag, label }) => (
                                         <button
                                             key={code}

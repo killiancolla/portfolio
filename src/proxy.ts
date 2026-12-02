@@ -2,7 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 
 const intlMiddleware = createMiddleware({
-    locales: ['en', 'fr', 'ja'],
+    locales: ['en', 'fr'],
     defaultLocale: 'en',
     alternateLinks: false
 });
