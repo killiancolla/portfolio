@@ -79,6 +79,12 @@ export default function Footer({ className }: { className?: string }) {
                                 {locale === 'fr' ? 'Développement SaaS' : 'SaaS Development'}
                             </Link>
                             <Link
+                                href={`/${locale}/creation-landing-page-nice`}
+                                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                                {locale === 'fr' ? 'Landing page Nice' : 'Landing Page Nice'}
+                            </Link>
+                            <Link
                                 href={`/${locale}/creation-site-vitrine-nice`}
                                 className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                             >

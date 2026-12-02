@@ -6,6 +6,7 @@ const siteUrl = 'https://www.killian-colla.com';
 const locales = ['fr', 'en', 'ja'];
 
 const serviceSlugs = [
+  'creation-landing-page-nice',
   'creation-site-vitrine-nice',
   'developpement-saas',
   'site-e-commerce-nice',

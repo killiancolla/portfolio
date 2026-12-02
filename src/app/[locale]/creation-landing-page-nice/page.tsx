@@ -1,0 +1,500 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, ArrowLeft, Calendar } from 'lucide-react';
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
+
+const siteUrl = 'https://www.killian-colla.com';
+const pageSlug = 'creation-landing-page-nice';
+
+export async function generateStaticParams() {
+  return [{ locale: 'fr' }, { locale: 'en' }, { locale: 'ja' }];
+}
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ locale: string }> }
+): Promise<Metadata> {
+  const { locale } = await params;
+  const isFr = locale === 'fr';
+
+  const title = isFr
+    ? 'Création de landing page à Nice – Freelance | Killian Colla'
+    : 'Landing Page Creation in Nice – Freelance | Killian Colla';
+  const description = isFr
+    ? 'Création de landing page à Nice. Pages haute conversion pour Google Ads, Meta Ads et génération de leads. Design, SEO et tracking GA4 inclus. Devis sous 24h.'
+    : 'Landing page creation in Nice. High-converting pages for Google Ads, Meta Ads and lead generation campaigns. Design, SEO and GA4 tracking included. Free quote within 24h.';
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${siteUrl}/${locale}/${pageSlug}`,
+      languages: {
+        'x-default': `${siteUrl}/fr/${pageSlug}`,
+        fr: `${siteUrl}/fr/${pageSlug}`,
+        en: `${siteUrl}/en/${pageSlug}`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${siteUrl}/${locale}/${pageSlug}`,
+      siteName: 'Killian Colla',
+      images: [{ url: `${siteUrl}/og-image.png`, width: 1200, height: 630, alt: title }],
+      locale,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      creator: '@_killiandev',
+      images: [`${siteUrl}/og-image.png`],
+    },
+  };
+}
+
+export default async function CreationLandingPageNicePage(
+  { params }: { params: Promise<{ locale: string }> }
+) {
+  const { locale } = await params;
+  const isFr = locale === 'fr';
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Killian Colla – Développeur Web Freelance",
+    "description": isFr
+      ? "Création de landing pages à Nice et sur la Côte d'Azur pour TPE, artisans, coaches et indépendants. Pages haute conversion pour campagnes publicitaires et génération de leads."
+      : "Landing page creation in Nice and on the French Riviera for local businesses and freelancers. High-converting pages for ad campaigns and lead generation.",
+    "url": `${siteUrl}/${locale}/${pageSlug}`,
+    "image": `${siteUrl}/og-image.png`,
+    "telephone": BUSINESS_PHONE,
+    "areaServed": BUSINESS_AREA_SERVED,
+    "sameAs": BUSINESS_SAME_AS,
+    "priceRange": "€€",
+  };
+
+  return (
+    <main className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Header */}
+      <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 left-1/4 w-[500px] h-[250px] bg-primary/8 blur-[120px] rounded-full" />
+          <div className="absolute bottom-0 right-1/4 w-[300px] h-[150px] bg-violet-500/5 blur-[80px] rounded-full" />
+        </div>
+        <div className="max-w-3xl mx-auto">
+          <Link
+            href={`/${locale}`}
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-8 transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            {isFr ? "Retour à l'accueil" : 'Back to home'}
+          </Link>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
+            {isFr
+              ? 'Création de landing page à Nice'
+              : 'Landing Page Creation in Nice'}
+          </h1>
+          <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
+            {isFr
+              ? "Vous lancez une campagne Google Ads, Meta Ads ou souhaitez générer des leads pour votre activité à Nice ? Une landing page professionnelle, optimisée pour la conversion, est l'outil le plus efficace pour transformer vos clics en clients. Artisans, coaches, TPE et indépendants en Alpes-Maritimes — voyons ensemble comment maximiser vos résultats."
+              : "Running a Google Ads or Meta Ads campaign? Looking to generate leads for your business in Nice? A professional, conversion-optimized landing page is the most effective tool to turn clicks into customers. Serving artisans, coaches, and independent businesses across the Alpes-Maritimes."}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/${locale}/contact`}
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              {isFr ? 'Devis gratuit sous 24h' : 'Free quote within 24h'}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`/${locale}/booking`}
+              className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+            >
+              <Calendar className="w-4 h-4" />
+              {isFr ? 'Réserver un appel' : 'Book a call'}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Content */}
+      <section className="max-w-3xl mx-auto px-6 py-12">
+        <div className="prose-blog">
+          {isFr ? (
+            <>
+              <h2>Pour qui est une landing page ?</h2>
+              <p>
+                Une landing page est taillée pour toute activité locale qui a besoin de
+                convertir un visiteur en prospect ou en client. Elle est particulièrement
+                efficace pour :
+              </p>
+              <ul>
+                <li>
+                  <strong>Les campagnes publicitaires</strong> — Google Ads, Meta Ads,
+                  LinkedIn Ads : votre page d&apos;atterrissage doit être en phase avec
+                  votre annonce et pousser à l&apos;action
+                </li>
+                <li>
+                  <strong>La génération de leads</strong> — artisans (plombiers,
+                  électriciens, peintres) à Nice, Antibes, Cannes, Cagnes-sur-Mer ou
+                  Saint-Laurent-du-Var qui veulent recevoir des demandes de devis
+                </li>
+                <li>
+                  <strong>Les coaches et thérapeutes</strong> — pour promouvoir une
+                  formation, un programme ou un rendez-vous de découverte
+                </li>
+                <li>
+                  <strong>Les TPE et indépendants</strong> — pour le lancement d&apos;un
+                  nouveau service, une offre promotionnelle ou un événement
+                </li>
+                <li>
+                  <strong>Les agences et consultants de Monaco, Menton, Grasse</strong> —
+                  pour des offres spécifiques nécessitant une page dédiée
+                </li>
+              </ul>
+
+              <h2>Ce qu&apos;inclut votre landing page</h2>
+              <p>
+                <strong>Copywriting et structure</strong> — Je vous accompagne dans la
+                rédaction des textes : accroche, proposition de valeur, arguments, preuves
+                sociales et appel à l&apos;action. La structure suit les meilleures
+                pratiques de conversion (AIDA, Problem-Agitate-Solve).
+              </p>
+              <p>
+                <strong>Design sur mesure</strong> — Interface épurée, cohérente avec votre
+                identité visuelle, pensée pour guider l&apos;œil vers le formulaire ou le
+                bouton d&apos;action.
+              </p>
+              <p>
+                <strong>Optimisation mobile</strong> — Plus de 70% des clics sur les
+                annonces locales viennent de smartphones. Votre page sera parfaitement
+                lisible et rapide sur tous les appareils.
+              </p>
+              <p>
+                <strong>Performance et vitesse</strong> — Score Google PageSpeed supérieur
+                à 90/100. Une page lente coûte des conversions — et de l&apos;argent en
+                budget publicitaire gaspillé.
+              </p>
+              <p>
+                <strong>SEO de base</strong> — Balises title, meta description, structure
+                H1/H2, URL propre et données structurées Schema.org pour une éventuelle
+                indexation organique.
+              </p>
+              <p>
+                <strong>Tracking GA4 et événements de conversion</strong> — Configuration
+                de Google Analytics 4, suivi des formulaires soumis, des clics sur les
+                boutons d&apos;appel et des micro-conversions. Vous saurez exactement ce qui
+                génère vos leads.
+              </p>
+              <p>
+                <strong>Formulaire de contact ou formulaire de devis</strong> — Les
+                demandes arrivent directement dans votre boîte mail en temps réel.
+              </p>
+
+              <h2>Processus et délais</h2>
+              <ol>
+                <li>
+                  <strong>Appel découverte (30 min)</strong> — On définit votre cible, votre
+                  offre, les mots-clés de votre campagne et les objectifs de conversion
+                </li>
+                <li>
+                  <strong>Devis sous 24h</strong> — Proposition détaillée avec périmètre et
+                  tarif
+                </li>
+                <li>
+                  <strong>Design et développement (3–7 jours)</strong> — Conception de la
+                  page avec vos retours à chaque étape
+                </li>
+                <li>
+                  <strong>Mise en ligne et tracking</strong> — Installation du pixel Meta ou
+                  du tag Google Ads, configuration GA4 et événements de conversion
+                </li>
+                <li>
+                  <strong>Test et optimisation</strong> — Vérification sur tous les
+                  appareils, test des formulaires, validation du tracking
+                </li>
+              </ol>
+
+              {/* TODO(killian): prix landing page */}
+
+              <h2>FAQ – Création de landing page à Nice</h2>
+
+              <h3>Quelle est la différence entre une landing page et un site vitrine ?</h3>
+              <p>
+                Un site vitrine présente l&apos;ensemble de votre activité (plusieurs pages :
+                accueil, services, à propos, contact). Une landing page est une page unique
+                avec un seul objectif : convertir le visiteur. Pas de menu de navigation,
+                pas de liens parasites — juste votre offre et un appel à l&apos;action.
+              </p>
+
+              <h3>Peut-on connecter la landing page à une campagne Google Ads ?</h3>
+              <p>
+                Oui, c&apos;est l&apos;usage principal. Je configure le tag Google Ads et
+                les événements de conversion pour que chaque formulaire soumis ou appel
+                téléphonique remonte dans votre compte Google Ads. Vous pouvez ainsi
+                calculer votre coût par lead et optimiser vos enchères.
+              </p>
+
+              <h3>Est-ce qu&apos;une landing page est indexée sur Google ?</h3>
+              <p>
+                Une landing page peut être indexée si elle répond à une intention de
+                recherche. Je l&apos;optimise avec les balises SEO de base. Si votre
+                objectif est uniquement publicitaire, vous pouvez aussi choisir de
+                la désindexer (noindex) pour ne pas diluer votre budget.
+              </p>
+
+              <h3>Combien de temps faut-il pour créer une landing page ?</h3>
+              <p>
+                En général 3 à 7 jours ouvrés après validation du devis, selon la
+                complexité du design et la disponibilité des contenus (textes, photos).
+                Pour les projets urgents (campagne à lancer rapidement), contactez-moi
+                directement.
+              </p>
+
+              <h3>Peut-on faire des tests A/B sur la landing page ?</h3>
+              <p>
+                Oui. Sur demande, je peux créer deux versions de votre page (variante A et
+                variante B) avec des accroches ou des CTA différents, puis configurer un
+                test A/B via Google Optimize ou une solution équivalente pour identifier la
+                version la plus performante.
+              </p>
+
+              <h3>La landing page est-elle hébergée par vous ou livrable ?</h3>
+              <p>
+                Les deux options sont possibles. Je peux héberger la page sur mon
+                infrastructure (Vercel) avec votre domaine ou sous-domaine, ou vous livrer
+                le code source pour l&apos;intégrer dans votre environnement existant.
+              </p>
+
+              <h2>Services associés</h2>
+              <p>Votre projet nécessite plus qu&apos;une landing page ?</p>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/creation-site-vitrine-nice`} className="text-primary underline hover:opacity-80">
+                    Création de site vitrine à Nice
+                  </Link>{' '}
+                  — pour présenter l&apos;ensemble de votre activité en ligne
+                </li>
+                <li>
+                  <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
+                    Création de site e-commerce à Nice
+                  </Link>{' '}
+                  — pour vendre vos produits directement en ligne
+                </li>
+                <li>
+                  <Link href={`/${locale}/refonte-optimisation-site-web`} className="text-primary underline hover:opacity-80">
+                    Refonte & optimisation SEO
+                  </Link>{' '}
+                  — pour améliorer un site existant et son référencement
+                </li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <h2>Who is a landing page for?</h2>
+              <p>
+                A landing page is designed for any local business that needs to convert
+                visitors into leads or customers. It is especially effective for:
+              </p>
+              <ul>
+                <li>
+                  <strong>Ad campaigns</strong> — Google Ads, Meta Ads, LinkedIn Ads: your
+                  landing page must match your ad and drive action
+                </li>
+                <li>
+                  <strong>Lead generation</strong> — tradespeople (plumbers, electricians,
+                  painters) in Nice, Antibes, Cannes, Cagnes-sur-Mer or
+                  Saint-Laurent-du-Var looking to receive quote requests
+                </li>
+                <li>
+                  <strong>Coaches and therapists</strong> — to promote a programme,
+                  training course or discovery session
+                </li>
+                <li>
+                  <strong>Small businesses and freelancers</strong> — for new service
+                  launches, promotional offers or events
+                </li>
+                <li>
+                  <strong>Agencies and consultants in Monaco, Menton, Grasse</strong> —
+                  for specific offers requiring a dedicated page
+                </li>
+              </ul>
+
+              <h2>What&apos;s included in your landing page</h2>
+              <p>
+                <strong>Copywriting and structure</strong> — I help you write the copy:
+                headline, value proposition, arguments, social proof and call to action.
+                The structure follows conversion best practices (AIDA, PAS).
+              </p>
+              <p>
+                <strong>Custom design</strong> — Clean interface, aligned with your brand,
+                designed to guide the eye toward the form or action button.
+              </p>
+              <p>
+                <strong>Mobile optimization</strong> — Over 70% of local ad clicks come
+                from smartphones. Your page will be fast and perfectly readable on all
+                devices.
+              </p>
+              <p>
+                <strong>Performance and speed</strong> — Google PageSpeed score above
+                90/100. A slow page costs conversions — and wasted ad budget.
+              </p>
+              <p>
+                <strong>Basic SEO</strong> — Title tag, meta description, H1/H2 structure,
+                clean URL and Schema.org structured data for potential organic indexing.
+              </p>
+              <p>
+                <strong>GA4 tracking and conversion events</strong> — Google Analytics 4
+                setup, form submission tracking, call button clicks and
+                micro-conversions. You&apos;ll know exactly what generates your leads.
+              </p>
+              <p>
+                <strong>Contact or quote form</strong> — Requests arrive directly in your
+                inbox in real time.
+              </p>
+
+              <h2>Process and timeline</h2>
+              <ol>
+                <li>
+                  <strong>Discovery call (30 min)</strong> — We define your target
+                  audience, offer, campaign keywords and conversion goals
+                </li>
+                <li>
+                  <strong>Quote within 24h</strong> — Detailed proposal with scope and
+                  pricing
+                </li>
+                <li>
+                  <strong>Design and development (3–7 days)</strong> — Page built with
+                  your feedback at each step
+                </li>
+                <li>
+                  <strong>Go live and tracking setup</strong> — Meta pixel or Google Ads
+                  tag installation, GA4 and conversion events configured
+                </li>
+                <li>
+                  <strong>Testing and optimization</strong> — Cross-device testing, form
+                  validation, tracking verification
+                </li>
+              </ol>
+
+              {/* TODO(killian): prix landing page */}
+
+              <h2>FAQ – Landing page creation in Nice</h2>
+
+              <h3>What is the difference between a landing page and a showcase website?</h3>
+              <p>
+                A showcase website presents your entire business across multiple pages
+                (home, services, about, contact). A landing page is a single page with one
+                goal: converting the visitor. No navigation menu, no distracting links —
+                just your offer and a call to action.
+              </p>
+
+              <h3>Can the landing page be connected to a Google Ads campaign?</h3>
+              <p>
+                Yes, that&apos;s the primary use case. I configure the Google Ads tag and
+                conversion events so every form submission or phone call is tracked in your
+                Google Ads account. This lets you calculate your cost per lead and optimize
+                your bids.
+              </p>
+
+              <h3>Will the landing page be indexed by Google?</h3>
+              <p>
+                A landing page can be indexed if it targets a relevant search intent. I
+                optimize it with basic SEO tags. If your goal is purely paid advertising,
+                you can also choose to noindex it to keep your budget focused.
+              </p>
+
+              <h3>How long does it take to build a landing page?</h3>
+              <p>
+                Generally 3 to 7 business days after quote approval, depending on design
+                complexity and content availability. For urgent projects (campaign launching
+                soon), contact me directly.
+              </p>
+
+              <h3>Can we run A/B tests on the landing page?</h3>
+              <p>
+                Yes. On request, I can create two versions of your page (variant A and
+                variant B) with different headlines or CTAs, then configure an A/B test via
+                Google Optimize or an equivalent tool to identify the best-performing
+                version.
+              </p>
+
+              <h3>Is the landing page hosted by you or delivered as code?</h3>
+              <p>
+                Both options are available. I can host the page on my infrastructure
+                (Vercel) with your domain or subdomain, or deliver the source code for you
+                to integrate into your existing environment.
+              </p>
+
+              <h2>Related services</h2>
+              <p>Your project needs more than a landing page?</p>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/creation-site-vitrine-nice`} className="text-primary underline hover:opacity-80">
+                    Showcase website creation in Nice
+                  </Link>{' '}
+                  — to present your full business online
+                </li>
+                <li>
+                  <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
+                    E-commerce website creation in Nice
+                  </Link>{' '}
+                  — to sell your products directly online
+                </li>
+                <li>
+                  <Link href={`/${locale}/refonte-optimisation-site-web`} className="text-primary underline hover:opacity-80">
+                    Website redesign & SEO optimization
+                  </Link>{' '}
+                  — to improve an existing site and its rankings
+                </li>
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-3xl mx-auto px-6 pb-24">
+        <div className="relative overflow-hidden rounded-sm border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-violet-500/5 p-8">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 blur-3xl rounded-full -z-0" />
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+              {isFr ? 'Votre projet' : 'Your project'}
+            </p>
+            <p className="text-2xl font-bold mb-2">
+              {isFr ? 'Une landing page à Nice ?' : 'A landing page in Nice?'}
+            </p>
+            <p className="text-muted-foreground text-sm mb-6 max-w-md">
+              {isFr
+                ? 'Je suis développeur web freelance basé dans les Alpes-Maritimes. Devis gratuit sous 24h, page livrée en 3 à 7 jours.'
+                : 'Freelance web developer based in Nice. Free quote within 24h, page delivered in 3 to 7 days.'}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={`/${locale}/contact`}
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
+              >
+                {isFr ? 'Discutons de votre projet' : "Let's discuss your project"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={`/${locale}/booking`}
+                className="inline-flex items-center gap-2 border border-primary/40 text-primary px-6 py-2.5 rounded-sm text-sm font-semibold hover:bg-primary/5 transition-colors"
+              >
+                <Calendar className="w-4 h-4" />
+                {isFr ? 'Réserver un appel' : 'Book a call'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
