@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Calendar } from 'lucide-react';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'refonte-optimisation-site-web';
@@ -84,6 +84,22 @@ export default async function RefonteOptimisationSiteWebPage(
               ? "Votre site existe déjà mais il est lent, mal référencé ou visuellement dépassé ? Une refonte ou une optimisation ciblée peut transformer vos performances sans repartir de zéro. J'audite, je diagnostique et j'améliore les sites web des entreprises à Nice et dans les Alpes-Maritimes."
               : "Your site already exists but it's slow, poorly ranked, or visually outdated? A redesign or targeted optimization can transform your performance without starting from scratch. I audit, diagnose, and improve websites."}
           </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/${locale}/contact`}
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              {isFr ? 'Diagnostic gratuit' : 'Free diagnostic'}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`/${locale}/booking`}
+              className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+            >
+              <Calendar className="w-4 h-4" />
+              {isFr ? 'Réserver un appel' : 'Book a call'}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -219,6 +235,31 @@ export default async function RefonteOptimisationSiteWebPage(
                 </Link>
                 .
               </p>
+
+              <h2>Services associés</h2>
+              <p>
+                Vous souhaitez créer un nouveau site plutôt que de refondre l&apos;existant ?
+              </p>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/creation-landing-page-nice`} className="text-primary underline hover:opacity-80">
+                    Création de landing page à Nice
+                  </Link>{' '}
+                  — pour des campagnes Google Ads et la génération de leads
+                </li>
+                <li>
+                  <Link href={`/${locale}/creation-site-vitrine-nice`} className="text-primary underline hover:opacity-80">
+                    Création de site vitrine à Nice
+                  </Link>{' '}
+                  — pour présenter votre activité avec un site moderne
+                </li>
+                <li>
+                  <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
+                    Création de site e-commerce à Nice
+                  </Link>{' '}
+                  — pour vendre vos produits en ligne
+                </li>
+              </ul>
             </>
           ) : (
             <>
@@ -268,6 +309,29 @@ export default async function RefonteOptimisationSiteWebPage(
               <p>
                 Have a site that needs improvement? Let&apos;s start with a free diagnostic.
               </p>
+
+              <h2>Related services</h2>
+              <p>Looking to build a new site rather than redesign an existing one?</p>
+              <ul>
+                <li>
+                  <Link href={`/${locale}/creation-landing-page-nice`} className="text-primary underline hover:opacity-80">
+                    Landing page creation in Nice
+                  </Link>{' '}
+                  — for Google Ads campaigns and lead generation
+                </li>
+                <li>
+                  <Link href={`/${locale}/creation-site-vitrine-nice`} className="text-primary underline hover:opacity-80">
+                    Showcase website creation in Nice
+                  </Link>{' '}
+                  — to present your business with a modern website
+                </li>
+                <li>
+                  <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
+                    E-commerce website creation in Nice
+                  </Link>{' '}
+                  — to sell your products online
+                </li>
+              </ul>
             </>
           )}
         </div>

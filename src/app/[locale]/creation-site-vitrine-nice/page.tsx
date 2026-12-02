@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Calendar } from 'lucide-react';
 import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
 
 const siteUrl = 'https://www.killian-colla.com';
@@ -105,6 +105,22 @@ export default async function CreationSiteVitrineNicePage(
               ? "Vous êtes entrepreneur, artisan, commerçant ou professionnel libéral dans le 06 ? Un site vitrine professionnel est votre meilleure carte de visite en ligne. Découvrez comment je conçois des sites vitrines modernes, rapides et optimisés pour le référencement local à Nice, Cannes, Antibes, Monaco et toute la Côte d'Azur."
               : "Are you a business owner or freelancer on the French Riviera? A professional showcase website is your best online business card. Here's how I create modern, fast, and SEO-optimized showcase websites in Nice and across the Côte d'Azur."}
           </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/${locale}/contact`}
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              {isFr ? 'Devis gratuit sous 24h' : 'Free quote within 24h'}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`/${locale}/booking`}
+              className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+            >
+              <Calendar className="w-4 h-4" />
+              {isFr ? 'Réserver un appel' : 'Book a call'}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -238,12 +254,18 @@ export default async function CreationSiteVitrineNicePage(
                 dans les Alpes-Maritimes ? Discutons de votre projet.
               </p>
 
-              <h2>Services complémentaires</h2>
+              <h2>Services associés</h2>
               <p>
-                Votre activité nécessite plus qu&apos;un simple site vitrine ? Découvrez mes
-                autres services :
+                Votre activité nécessite un autre type de présence en ligne ? Découvrez mes
+                autres services à Nice et en Alpes-Maritimes :
               </p>
               <ul>
+                <li>
+                  <Link href={`/${locale}/creation-landing-page-nice`} className="text-primary underline hover:opacity-80">
+                    Création de landing page à Nice
+                  </Link>{' '}
+                  — pour convertir vos campagnes Google Ads ou Meta Ads en leads
+                </li>
                 <li>
                   <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
                     Création de site e-commerce à Nice
@@ -251,10 +273,10 @@ export default async function CreationSiteVitrineNicePage(
                   — pour vendre vos produits en ligne
                 </li>
                 <li>
-                  <Link href={`/${locale}/developpement-saas`} className="text-primary underline hover:opacity-80">
-                    Développement SaaS freelance
+                  <Link href={`/${locale}/refonte-optimisation-site-web`} className="text-primary underline hover:opacity-80">
+                    Refonte & optimisation SEO
                   </Link>{' '}
-                  — pour créer une plateforme web ou un outil métier sur mesure
+                  — pour améliorer un site existant et son référencement local
                 </li>
               </ul>
             </>
@@ -307,16 +329,22 @@ export default async function CreationSiteVitrineNicePage(
               <h2>Related services</h2>
               <ul>
                 <li>
+                  <Link href={`/${locale}/creation-landing-page-nice`} className="text-primary underline hover:opacity-80">
+                    Landing page creation in Nice
+                  </Link>{' '}
+                  — to convert your Google Ads or Meta Ads campaigns into leads
+                </li>
+                <li>
                   <Link href={`/${locale}/site-e-commerce-nice`} className="text-primary underline hover:opacity-80">
                     E-commerce website creation in Nice
                   </Link>{' '}
                   — to sell your products online
                 </li>
                 <li>
-                  <Link href={`/${locale}/developpement-saas`} className="text-primary underline hover:opacity-80">
-                    Freelance SaaS development
+                  <Link href={`/${locale}/refonte-optimisation-site-web`} className="text-primary underline hover:opacity-80">
+                    Website redesign & SEO optimization
                   </Link>{' '}
-                  — to build a custom web platform or business tool
+                  — to improve an existing site and its local rankings
                 </li>
               </ul>
             </>
