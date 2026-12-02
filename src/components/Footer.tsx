@@ -72,6 +72,24 @@ export default function Footer({ className }: { className?: string }) {
                             >
                                 {blogLabel}
                             </Link>
+                            <Link
+                                href={`/${locale}/developpement-saas`}
+                                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                                {locale === 'fr' ? 'Développement SaaS' : 'SaaS Development'}
+                            </Link>
+                            <Link
+                                href={`/${locale}/creation-site-vitrine-nice`}
+                                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                                {locale === 'fr' ? 'Site vitrine Nice' : 'Showcase Website Nice'}
+                            </Link>
+                            <Link
+                                href={`/${locale}/site-e-commerce-nice`}
+                                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                                {locale === 'fr' ? 'E-commerce Nice' : 'E-commerce Nice'}
+                            </Link>
                         </div>
                     </div>
 
