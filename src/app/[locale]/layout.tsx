@@ -11,7 +11,12 @@ import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next"
 import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from "@/lib/seo/business";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "700"] });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  display: "swap",
+  adjustFontFallback: true,
+});
 
 const siteUrl = 'https://www.killian-colla.com';
 
