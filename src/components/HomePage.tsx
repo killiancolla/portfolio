@@ -43,12 +43,12 @@ export default function HomePage() {
         <p className="sm:w-1/2 max-sm:w-5/6 text-center text-muted-foreground leading-7">
           {t("intro")}
         </p>
-        <p className="text-sm text-center mt-2">
+        <p className="text-sm text-center mt-2 text-muted-foreground">
           <Link
-            href={`${pathName}/developpement-saas`}
-            className="text-primary hover:underline transition-colors"
+            href={`${pathName}/creation-landing-page-nice`}
+            className="hover:underline transition-colors"
           >
-            {t("saas_link")}
+            {t("landing_link")}
           </Link>
         </p>
       </div>
