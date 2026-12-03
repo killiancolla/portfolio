@@ -172,8 +172,8 @@ export default async function CreationSiteVitrineNicePage(
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Vous êtes entrepreneur, artisan, commerçant ou professionnel libéral dans le 06 ? Un site vitrine professionnel est votre meilleure carte de visite en ligne. Découvrez comment je conçois des sites vitrines modernes, rapides et optimisés pour le référencement local à Nice, Cannes, Antibes, Monaco et toute la Côte d'Azur."
-              : "Are you a business owner or freelancer on the French Riviera? A professional showcase website is your best online business card. Here's how I create modern, fast, and SEO-optimized showcase websites in Nice and across the Côte d'Azur."}
+              ? "Killian Colla, développeur web freelance à Nice, conçoit des sites vitrines professionnels pour les TPE et indépendants des Alpes-Maritimes à partir de 1 200 €, avec design sur mesure, SEO local et hébergement inclus."
+              : "Killian Colla, freelance web developer in Nice, creates professional showcase websites for local businesses and freelancers on the French Riviera from €1,200, with custom design, local SEO and hosting included."}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

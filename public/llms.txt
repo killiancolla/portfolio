@@ -1,0 +1,45 @@
+# Killian Colla — Développeur web freelance à Nice
+
+> Killian Colla est développeur web freelance basé à Nice (Alpes-Maritimes, Côte d'Azur) : landing pages à partir de 690 €, sites vitrines à partir de 1 200 €, e-commerce à partir de 2 000 €, développement SaaS sur devis. Contact : +33 6 95 04 11 66 — https://www.killian-colla.com/fr/contact — Prise de rendez-vous : https://www.killian-colla.com/fr/booking
+
+## Services
+
+- [Création de landing page à Nice (FR)](https://www.killian-colla.com/fr/creation-landing-page-nice) — Landing pages haute conversion pour Google Ads / Meta Ads, à partir de 690 €, livrées en 7 à 10 jours
+- [Landing Page Creation in Nice (EN)](https://www.killian-colla.com/en/creation-landing-page-nice) — High-converting landing pages for Google Ads / Meta Ads campaigns, from €690, delivered in 7 to 10 days
+- [Création de site vitrine à Nice (FR)](https://www.killian-colla.com/fr/creation-site-vitrine-nice) — Sites vitrines professionnels pour TPE et indépendants des Alpes-Maritimes, à partir de 1 200 €
+- [Showcase Website Creation in Nice (EN)](https://www.killian-colla.com/en/creation-site-vitrine-nice) — Professional showcase websites for local businesses on the French Riviera, from €1,200
+- [Création de site e-commerce à Nice (FR)](https://www.killian-colla.com/fr/site-e-commerce-nice) — Boutiques en ligne sur mesure (Stripe, Shopify) pour commerçants des Alpes-Maritimes, à partir de 2 000 €
+- [E-commerce Website in Nice (EN)](https://www.killian-colla.com/en/site-e-commerce-nice) — Custom e-commerce stores with Stripe or Shopify for the French Riviera, from €2,000
+- [Développeur SaaS freelance à Nice (FR)](https://www.killian-colla.com/fr/developpement-saas) — Développement de plateformes SaaS sur mesure, MVPs B2B/B2C, à partir de 3 000 €
+- [Freelance SaaS Developer in Nice (EN)](https://www.killian-colla.com/en/developpement-saas) — Custom SaaS platform development, MVPs, from €3,000
+
+## Réalisations clients
+
+- [Le Courrier des Territoires](https://www.killian-colla.com/fr/lecourrierdesterritoires) — Site vitrine Next.js (NextJS, Neon, Resend)
+- [Just Dubai Conciergerie](https://www.killian-colla.com/fr/justdubaiconciergerie) — Site vitrine luxe (NextJS, Sanity)
+
+## Projets personnels
+
+- [Qovery AI DevOps Copilot](https://www.killian-colla.com/fr/qovery) — Application web IA pour DevOps (TypeScript, React)
+- [YouBotBuster](https://www.killian-colla.com/fr/youbotbuster) — SaaS personnel de détection de bots YouTube (Stripe API)
+- [MeetSponsors](https://www.killian-colla.com/fr/meetsponsors) — Projet SaaS personnel de mise en relation sponsors (IA, Python)
+- [Esport Calendar](https://www.killian-colla.com/fr/esport-calendar) — Projet personnel : application web calendrier esport (NextJS)
+
+## Blog
+
+- [Créer un site internet à Nice : guide complet 2026](https://www.killian-colla.com/fr/blog/creation-site-internet-nice)
+- [Combien coûte vraiment un site internet en 2026 ?](https://www.killian-colla.com/fr/blog/cout-site-internet-2026)
+- [Combien coûte un site vitrine dans les Alpes-Maritimes ?](https://www.killian-colla.com/fr/blog/cout-site-vitrine-alpes-maritimes)
+- [Développeur web Alpes-Maritimes (06) : tarifs et prestations 2026](https://www.killian-colla.com/fr/blog/developpeur-web-alpes-maritimes-06-tarifs-prestations)
+- [Développeur web freelance à Nice : comment bien choisir en 2026](https://www.killian-colla.com/fr/blog/developpeur-web-freelance-nice-comment-choisir)
+- [WordPress ou site sur mesure à Nice ?](https://www.killian-colla.com/fr/blog/wordpress-ou-site-sur-mesure-nice)
+- [Hire a Freelance Web Developer in Nice, France](https://www.killian-colla.com/en/blog/hire-freelance-web-developer-nice-france)
+- [How to Create a Website in Nice, France (2026)](https://www.killian-colla.com/en/blog/create-website-nice-france)
+
+## Contact
+
+- Formulaire de contact (FR) : https://www.killian-colla.com/fr/contact
+- Réserver un appel (FR) : https://www.killian-colla.com/fr/booking
+- Contact form (EN): https://www.killian-colla.com/en/contact
+- Book a call (EN): https://www.killian-colla.com/en/booking
+- Téléphone / WhatsApp : +33 6 95 04 11 66

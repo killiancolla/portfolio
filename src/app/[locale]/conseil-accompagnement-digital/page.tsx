@@ -180,8 +180,8 @@ export default async function ConseilAccompagnementDigitalPage(
               </p>
               <p>
                 <strong>Mission en régie</strong> — Intégration dans votre équipe à temps
-                partiel ou plein pour la durée d&apos;un projet. TJM selon profil et
-                complexité.
+                partiel ou plein pour la durée d&apos;un projet. Sur devis, à la
+                demi-journée ou à la journée.
               </p>
               <p>
                 Vous avez un projet à cadrer, une architecture à valider, ou une équipe à
@@ -241,7 +241,7 @@ export default async function ConseilAccompagnementDigitalPage(
                 </li>
                 <li>
                   <strong>Staff augmentation</strong> — Part-time or full-time integration
-                  in your team for a project duration.
+                  in your team for a project duration. Billed on request, per half-day or day.
                 </li>
               </ul>
               <p>

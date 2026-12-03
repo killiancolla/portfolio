@@ -30,4 +30,6 @@ export const BUSINESS_SAME_AS = [
   'https://www.linkedin.com/in/killian-colla-46b48b207/',
   'https://x.com/_killiandev',
   'https://maps.google.com/?cid=9231679485473355594',
+  'https://www.pagesjaunes.fr/pros/65692844',
+  'https://www.codeur.com/-killian_colla',
 ];

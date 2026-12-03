@@ -112,8 +112,8 @@ export default async function SiteECommerceNicePage(
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? 'Vous souhaitez vendre vos produits en ligne ? Je crée des boutiques e-commerce performantes, sécurisées et optimisées pour le référencement à Nice, Cannes, Antibes, Monaco et dans tout le département des Alpes-Maritimes.'
-              : 'Looking to sell your products online? I build fast, secure, and SEO-optimized e-commerce stores for businesses across Nice and the French Riviera.'}
+              ? "Killian Colla, développeur web freelance à Nice, crée des boutiques en ligne sur mesure et sécurisées pour les commerçants et créateurs des Alpes-Maritimes à partir de 2 000 €, avec intégration Stripe, design responsive et SEO e-commerce inclus."
+              : "Killian Colla, freelance web developer in Nice, builds custom, secure e-commerce stores for businesses and creators across the Alpes-Maritimes from €2,000, with Stripe integration, responsive design and e-commerce SEO included."}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

@@ -62,6 +62,34 @@ export default async function CreationLandingPageNicePage(
   const { locale } = await params;
   const isFr = locale === 'fr';
 
+  const faqItems = isFr
+    ? [
+        { q: "Quelle est la différence entre une landing page et un site vitrine ?", a: "Un site vitrine présente l'ensemble de votre activité (plusieurs pages : accueil, services, à propos, contact). Une landing page est une page unique avec un seul objectif : convertir le visiteur. Pas de menu de navigation, pas de liens parasites — juste votre offre et un appel à l'action." },
+        { q: "Peut-on connecter la landing page à une campagne Google Ads ?", a: "Oui, c'est l'usage principal. Je configure le tag Google Ads et les événements de conversion pour que chaque formulaire soumis ou appel téléphonique remonte dans votre compte Google Ads. Vous pouvez ainsi calculer votre coût par lead et optimiser vos enchères." },
+        { q: "Est-ce qu'une landing page est indexée sur Google ?", a: "Une landing page peut être indexée si elle répond à une intention de recherche. Je l'optimise avec les balises SEO de base. Si votre objectif est uniquement publicitaire, vous pouvez aussi choisir de la désindexer (noindex) pour ne pas diluer votre budget." },
+        { q: "Combien de temps faut-il pour créer une landing page ?", a: "En général 3 à 7 jours ouvrés après validation du devis, selon la complexité du design et la disponibilité des contenus (textes, photos). Pour les projets urgents (campagne à lancer rapidement), contactez-moi directement." },
+        { q: "Peut-on faire des tests A/B sur la landing page ?", a: "Oui. Sur demande, je peux créer deux versions de votre page (variante A et variante B) avec des accroches ou des CTA différents, puis configurer un test A/B via Google Optimize ou une solution équivalente pour identifier la version la plus performante." },
+        { q: "La landing page est-elle hébergée par vous ou livrable ?", a: "Les deux options sont possibles. Je peux héberger la page sur mon infrastructure (Vercel) avec votre domaine ou sous-domaine, ou vous livrer le code source pour l'intégrer dans votre environnement existant." },
+      ]
+    : [
+        { q: "What is the difference between a landing page and a showcase website?", a: "A showcase website presents your entire business across multiple pages (home, services, about, contact). A landing page is a single page with one goal: converting the visitor. No navigation menu, no distracting links — just your offer and a call to action." },
+        { q: "Can the landing page be connected to a Google Ads campaign?", a: "Yes, that's the primary use case. I configure the Google Ads tag and conversion events so every form submission or phone call is tracked in your Google Ads account. This lets you calculate your cost per lead and optimize your bids." },
+        { q: "Will the landing page be indexed by Google?", a: "A landing page can be indexed if it targets a relevant search intent. I optimize it with basic SEO tags. If your goal is purely paid advertising, you can also choose to noindex it to keep your budget focused." },
+        { q: "How long does it take to build a landing page?", a: "Generally 3 to 7 business days after quote approval, depending on design complexity and content availability. For urgent projects (campaign launching soon), contact me directly." },
+        { q: "Can we run A/B tests on the landing page?", a: "Yes. On request, I can create two versions of your page (variant A and variant B) with different headlines or CTAs, then configure an A/B test via Google Optimize or an equivalent tool to identify the best-performing version." },
+        { q: "Is the landing page hosted by you or delivered as code?", a: "Both options are available. I can host the page on my infrastructure (Vercel) with your domain or subdomain, or deliver the source code for you to integrate into your existing environment." },
+      ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqItems.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a },
+    })),
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -92,6 +120,10 @@ export default async function CreationLandingPageNicePage(
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       {/* Header */}
       <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
@@ -114,8 +146,8 @@ export default async function CreationLandingPageNicePage(
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Vous lancez une campagne Google Ads, Meta Ads ou souhaitez générer des leads pour votre activité à Nice ? Une landing page professionnelle, optimisée pour la conversion, est l'outil le plus efficace pour transformer vos clics en clients. Artisans, coaches, TPE et indépendants en Alpes-Maritimes — voyons ensemble comment maximiser vos résultats."
-              : "Running a Google Ads or Meta Ads campaign? Looking to generate leads for your business in Nice? A professional, conversion-optimized landing page is the most effective tool to turn clicks into customers. Serving artisans, coaches, and independent businesses across the Alpes-Maritimes."}
+              ? "Killian Colla, développeur web freelance à Nice, crée des landing pages optimisées pour la conversion à partir de 690 €, livrées en 7 à 10 jours, pour les artisans, coaches et TPE des Alpes-Maritimes souhaitant convertir leurs campagnes Google Ads ou Meta Ads en leads qualifiés."
+              : "Killian Colla, freelance web developer in Nice, builds conversion-optimised landing pages from €690, delivered in 7 to 10 days, for local businesses and independent professionals across the Alpes-Maritimes looking to turn their Google Ads or Meta Ads campaigns into qualified leads."}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link

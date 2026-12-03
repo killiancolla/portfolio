@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { projects } from '../../../../data/projects';
 import ProjectClient from "./ProjectClient";
@@ -11,9 +12,7 @@ export async function generateMetadata(
   const { locale, projectid } = await params;
   const project = projects.find(p => p.code === projectid);
 
-  if (!project) {
-    return { title: 'Projet non trouvé - Killian Colla' };
-  }
+  if (!project) notFound();
 
   const t = await getTranslations({ locale, namespace: 'Projects' });
   const descKey = project.code + '_desc';
@@ -61,6 +60,10 @@ export async function generateMetadata(
   };
 }
 
-export default function ProjectPage() {
+export default async function ProjectPage(
+  { params }: { params: Promise<{ locale: string; projectid: string }> }
+) {
+  const { projectid } = await params;
+  if (!projects.find(p => p.code === projectid)) notFound();
   return <ProjectClient />;
 }

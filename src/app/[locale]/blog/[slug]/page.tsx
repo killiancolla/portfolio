@@ -67,6 +67,7 @@ export default async function BlogPostPage(
     "headline": post.title,
     "description": post.description,
     "datePublished": post.date,
+    ...(post.dateModified ? { "dateModified": post.dateModified } : {}),
     "author": {
       "@type": "Person",
       "name": "Killian Colla",
@@ -114,15 +115,31 @@ export default async function BlogPostPage(
           <div className="flex items-center gap-3 flex-wrap">
             <span className="flex items-center gap-1.5 text-sm text-muted-foreground bg-muted px-3 py-1.5 rounded-full">
               <Calendar className="w-3.5 h-3.5 text-primary" />
-              {new Date(post.date).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
+              <span>
+                {locale === 'fr' ? 'Publié le ' : 'Published '}
+                <time dateTime={post.date}>
+                  {new Date(post.date).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                {post.dateModified && (
+                  <>
+                    {' · '}{locale === 'fr' ? 'Mis à jour le ' : 'Updated '}
+                    <time dateTime={post.dateModified}>
+                      {new Date(post.dateModified).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
+                    </time>
+                  </>
+                )}
+              </span>
             </span>
             <span className="flex items-center gap-1.5 text-sm text-muted-foreground bg-muted px-3 py-1.5 rounded-full">
               <Clock className="w-3.5 h-3.5 text-primary" />
               {post.readTime}
             </span>
-            <span className="text-sm text-muted-foreground bg-primary/10 text-primary px-3 py-1.5 rounded-full font-medium border border-primary/20">
+            <Link
+              href={`/${locale}#about`}
+              className="text-sm text-muted-foreground bg-primary/10 text-primary px-3 py-1.5 rounded-full font-medium border border-primary/20 hover:opacity-80 transition-opacity"
+            >
               Killian Colla
-            </span>
+            </Link>
           </div>
         </div>
       </section>

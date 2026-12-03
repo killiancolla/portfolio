@@ -186,8 +186,8 @@ export default async function DeveloppementSaasPage(
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Je suis Killian Colla, développeur SaaS freelance basé à Nice. Je conçois et développe des plateformes SaaS sur mesure pour des founders, startups et PME : MVPs, plateformes B2B/B2C, tableaux de bord et intégrations API. De la maquette à la mise en production, je m'occupe de l'intégralité du cycle de développement."
-              : "I'm Killian Colla, a freelance SaaS developer based in Nice, France. I design and build custom SaaS platforms for founders, startups and SMEs: MVPs, B2B/B2C platforms, dashboards and API integrations. From wireframe to production, I handle the full development cycle."}
+              ? "Killian Colla, développeur SaaS freelance basé à Nice, conçoit et développe des plateformes SaaS sur mesure — MVPs, plateformes B2B/B2C, tableaux de bord — à partir de 3 000 €, avec un premier MVP livrable en 4 à 12 semaines selon la complexité."
+              : "Killian Colla, freelance SaaS developer based in Nice, designs and builds custom SaaS platforms — MVPs, B2B/B2C platforms, dashboards — from €3,000, with a first MVP deliverable in 4 to 12 weeks depending on complexity."}
           </p>
         </div>
       </section>
@@ -319,21 +319,10 @@ export default async function DeveloppementSaasPage(
 
               <h2>Tarifs et modalités d&apos;engagement</h2>
               <p>
-                {/* TODO(killian): confirmer la grille tarifaire exacte */}
-                Je propose deux modes d&apos;engagement selon votre besoin :
+                Je travaille au forfait après un appel de cadrage gratuit. Un MVP fonctionnel
+                (auth, Stripe, 3–5 fonctionnalités) est généralement compris entre 3 000 € et
+                10 000 € selon la complexité.
               </p>
-              <ul>
-                <li>
-                  <strong>Forfait projet</strong> — pour les MVPs et projets à périmètre
-                  défini. Devis fixe après cadrage. Un MVP fonctionnel (auth, Stripe, 3–5
-                  fonctionnalités) est généralement compris entre 3 000 € et 10 000 €.
-                </li>
-                <li>
-                  <strong>Régie (TJM)</strong> — pour les projets évolutifs ou les startups
-                  qui ont besoin d&apos;un développeur régulier sur le long terme.
-                  {/* TODO(killian): ajouter le TJM exact */}
-                </li>
-              </ul>
               <p>
                 Devis gratuit sous 24h.{' '}
                 <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">
@@ -470,21 +459,10 @@ export default async function DeveloppementSaasPage(
 
               <h2>Pricing and engagement</h2>
               <p>
-                {/* TODO(killian): confirm exact pricing grid */}
-                I offer two engagement modes depending on your needs:
+                I work on a fixed-price basis after a free scoping call. A functional MVP
+                (auth, Stripe, 3–5 features) typically falls between €3,000 and €10,000
+                depending on complexity.
               </p>
-              <ul>
-                <li>
-                  <strong>Fixed-price project</strong> — for MVPs and well-defined scope.
-                  Fixed quote after scoping. A functional MVP (auth, Stripe, 3–5 features)
-                  typically falls between €3,000 and €10,000.
-                </li>
-                <li>
-                  <strong>Time and materials (daily rate)</strong> — for evolving projects or
-                  startups needing a regular developer long-term.
-                  {/* TODO(killian): add exact daily rate */}
-                </li>
-              </ul>
               <p>
                 Free quote within 24h.{' '}
                 <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">

@@ -7,6 +7,7 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string;
+  dateModified?: string;
   readTime: string;
 }
 
@@ -32,6 +33,7 @@ export function getBlogPosts(locale: string): BlogPost[] {
         title: data.title as string,
         description: data.description as string,
         date: data.date as string,
+        dateModified: data.dateModified as string | undefined,
         readTime: (data.readTime as string) ?? '5 min',
       };
     })
@@ -50,6 +52,7 @@ export function getBlogPost(locale: string, slug: string): BlogPostWithContent |
     title: data.title as string,
     description: data.description as string,
     date: data.date as string,
+    dateModified: data.dateModified as string | undefined,
     readTime: (data.readTime as string) ?? '5 min',
     content,
   };
