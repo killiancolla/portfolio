@@ -72,6 +72,15 @@ export default async function SiteECommerceNicePage(
     "areaServed": BUSINESS_AREA_SERVED,
     "sameAs": BUSINESS_SAME_AS,
     "priceRange": "€€€",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EUR",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 2000,
+        "priceCurrency": "EUR",
+      },
+    },
   };
 
   return (
@@ -211,20 +220,43 @@ export default async function SiteECommerceNicePage(
               </ul>
 
               <h2>Tarifs e-commerce</h2>
-              <ul>
-                <li>
-                  <strong>Boutique simple</strong> (moins de 50 produits, Stripe) : à
-                  partir de 2 000 €
-                </li>
-                <li>
-                  <strong>Boutique avancée</strong> (Shopify personnalisé, SEO approfondi) :
-                  à partir de 3 500 €
-                </li>
-                <li>
-                  <strong>E-commerce sur mesure</strong> (fonctionnalités spécifiques,
-                  abonnements) : sur devis
-                </li>
-              </ul>
+
+              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
+                <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Boutique simple</p>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">2 000 €</span></p>
+                  <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Moins de 50 produits</li>
+                    <li>✓ Paiement Stripe (CB, Apple Pay, Google Pay)</li>
+                    <li>✓ Design responsive sur mesure</li>
+                    <li>✓ SEO produits de base</li>
+                    <li>✓ Tableau de bord commandes</li>
+                  </ul>
+                </div>
+
+                <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Boutique avancée</p>
+                    <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Le plus complet</span>
+                  </div>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">3 500 €</span></p>
+                  <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Shopify personnalisé ou catalogue étendu</li>
+                    <li>✓ SEO approfondi (catégories, maillage)</li>
+                    <li>✓ Intégrations avancées</li>
+                    <li>✓ GA4 e-commerce + suivi des conversions</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p className="not-prose text-sm text-muted-foreground">
+                E-commerce sur mesure (abonnements, configurateurs) : sur devis. Devis gratuit sous 24h —{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">me contacter</Link>
+                {' '}ou{' '}
+                <Link href={`/${locale}/booking`} className="text-primary underline hover:opacity-80">réserver un appel</Link>.
+              </p>
 
               <h2>Services associés</h2>
               <p>
@@ -285,16 +317,43 @@ export default async function SiteECommerceNicePage(
               </p>
 
               <h2>Pricing</h2>
-              <ul>
-                <li>Simple store (under 50 products): from €2,000</li>
-                <li>
-                  Advanced store (custom integrations, deep SEO): from €3,500
-                </li>
-                <li>
-                  Custom e-commerce (subscriptions, configurators): quote on request
-                </li>
-              </ul>
-              <p>Ready to launch your online store? Let&apos;s talk.</p>
+
+              <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
+                <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Simple store</p>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€2,000</span></p>
+                  <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Under 50 products</li>
+                    <li>✓ Stripe payments (cards, Apple Pay, Google Pay)</li>
+                    <li>✓ Custom responsive design</li>
+                    <li>✓ Basic product SEO</li>
+                    <li>✓ Order management dashboard</li>
+                  </ul>
+                </div>
+
+                <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Advanced store</p>
+                    <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Most complete</span>
+                  </div>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€3,500</span></p>
+                  <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 mt-2">
+                    <li>✓ Custom Shopify or extended catalog</li>
+                    <li>✓ Deep SEO (categories, internal linking)</li>
+                    <li>✓ Advanced integrations</li>
+                    <li>✓ GA4 e-commerce + conversion tracking</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p className="not-prose text-sm text-muted-foreground">
+                Custom e-commerce (subscriptions, configurators): quote on request. Free quote within 24h —{' '}
+                <Link href={`/${locale}/contact`} className="text-primary underline hover:opacity-80">contact me</Link>
+                {' '}or{' '}
+                <Link href={`/${locale}/booking`} className="text-primary underline hover:opacity-80">book a call</Link>.
+              </p>
 
               <h2>Related services</h2>
               <ul>
