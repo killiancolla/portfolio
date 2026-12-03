@@ -37,8 +37,9 @@ export default function HomePage() {
           {t("hello")}
         </span>
 
-        <h1 className="font-bold sm:text-6xl max-sm:text-3xl text-center leading-tight">
-          {t("title")}
+        <h1 className="font-bold text-center leading-tight">
+          <span className="block sm:text-3xl max-sm:text-xl text-muted-foreground font-semibold mb-1">{t("name")}</span>
+          <span className="block sm:text-6xl max-sm:text-3xl">{t("title")}</span>
         </h1>
 
         <p className="sm:w-1/2 max-sm:w-5/6 text-center text-muted-foreground leading-7">

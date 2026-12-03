@@ -58,6 +58,30 @@ export async function generateMetadata(
   };
 }
 
-export default function ContactPage() {
-  return <ContactClient />;
+export default async function ContactPage(
+  { params }: { params: Promise<{ locale: string }> }
+) {
+  const { locale } = await params;
+  const isFr = locale === 'fr';
+
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteUrl}/${locale}/contact#webpage`,
+    "url": `${siteUrl}/${locale}/contact`,
+    "name": isFr ? "Contact – Killian Colla" : "Contact – Killian Colla",
+    "dateModified": "2026-12-03",
+    "author": { "@id": `${siteUrl}/#person` },
+    "inLanguage": isFr ? 'fr-FR' : 'en-US',
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
+      <ContactClient />
+    </>
+  );
 }

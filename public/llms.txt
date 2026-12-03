@@ -18,15 +18,20 @@
 - [Le Courrier des Territoires](https://www.killian-colla.com/fr/lecourrierdesterritoires) — Site vitrine Next.js (NextJS, Neon, Resend)
 - [Just Dubai Conciergerie](https://www.killian-colla.com/fr/justdubaiconciergerie) — Site vitrine luxe (NextJS, Sanity)
 
+## Projet réalisé chez Qovery (employeur)
+
+- [Qovery AI DevOps Copilot](https://www.killian-colla.com/fr/qovery) — Projet réalisé chez Qovery (employeur) : agent IA agentique pour automatiser les opérations cloud (TypeScript, React)
+
 ## Projets personnels
 
-- [Qovery AI DevOps Copilot](https://www.killian-colla.com/fr/qovery) — Application web IA pour DevOps (TypeScript, React)
 - [YouBotBuster](https://www.killian-colla.com/fr/youbotbuster) — SaaS personnel de détection de bots YouTube (Stripe API)
 - [MeetSponsors](https://www.killian-colla.com/fr/meetsponsors) — Projet SaaS personnel de mise en relation sponsors (IA, Python)
 - [Esport Calendar](https://www.killian-colla.com/fr/esport-calendar) — Projet personnel : application web calendrier esport (NextJS)
 
 ## Blog
 
+- Flux RSS (FR) : https://www.killian-colla.com/fr/rss.xml
+- RSS feed (EN): https://www.killian-colla.com/en/rss.xml
 - [Créer un site internet à Nice : guide complet 2026](https://www.killian-colla.com/fr/blog/creation-site-internet-nice)
 - [Combien coûte vraiment un site internet en 2026 ?](https://www.killian-colla.com/fr/blog/cout-site-internet-2026)
 - [Combien coûte un site vitrine dans les Alpes-Maritimes ?](https://www.killian-colla.com/fr/blog/cout-site-vitrine-alpes-maritimes)

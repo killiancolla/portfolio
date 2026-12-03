@@ -113,11 +113,30 @@ export default async function Home({
         { n: '04', title: 'Launch + local SEO', desc: 'Your site goes live, optimized for Google and ready to convert visitors.' },
       ];
 
+  const siteUrl = 'https://www.killian-colla.com';
+
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteUrl}/${locale}#webpage`,
+    "url": `${siteUrl}/${locale}`,
+    "name": isFr
+      ? "Killian Colla — Développeur web freelance à Nice"
+      : "Killian Colla — Freelance web developer in Nice",
+    "dateModified": "2026-12-03",
+    "author": { "@id": `${siteUrl}/#person` },
+    "inLanguage": locale === 'fr' ? 'fr-FR' : 'en-US',
+  };
+
   return (
     <div className="flex flex-col justify-center items-center max-w-screen-2xl m-auto w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
       />
 
       <HomePage />

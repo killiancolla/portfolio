@@ -124,6 +124,19 @@ export default async function CreationLandingPageNicePage(
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${siteUrl}/${locale}/${pageSlug}#webpage`,
+          "url": `${siteUrl}/${locale}/${pageSlug}`,
+          "name": isFr ? "Création de landing page à Nice" : "Landing Page Creation in Nice",
+          "dateModified": "2026-12-03",
+          "author": { "@id": `${siteUrl}/#person` },
+          "inLanguage": locale === 'fr' ? 'fr-FR' : 'en-US',
+        }) }}
+      />
 
       {/* Header */}
       <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
