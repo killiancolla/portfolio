@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowLeft, Calendar } from 'lucide-react';
-import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
+import { ArrowRight, ArrowLeft, Calendar, Phone } from 'lucide-react';
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
+import GoogleReviews from '@/components/GoogleReviews';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'site-e-commerce-nice';
@@ -219,6 +220,9 @@ export default async function SiteECommerceNicePage(
                 </li>
               </ul>
 
+              <div className="not-prose mb-4">
+                <GoogleReviews locale={locale} />
+              </div>
               <h2>Tarifs e-commerce</h2>
 
               <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
@@ -316,6 +320,9 @@ export default async function SiteECommerceNicePage(
                 <strong>Shopify</strong> for quick launch with standard catalog management.
               </p>
 
+              <div className="not-prose mb-4">
+                <GoogleReviews locale={locale} />
+              </div>
               <h2>Pricing</h2>
 
               <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">
@@ -397,13 +404,29 @@ export default async function SiteECommerceNicePage(
                 ? 'Je suis développeur e-commerce freelance basé dans les Alpes-Maritimes. Discutons de votre projet, devis gratuit sous 24h.'
                 : "Freelance e-commerce developer based in Nice, France. Let's discuss your project — free quote within 24h."}
             </p>
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
-            >
-              {isFr ? 'Discutons de votre projet' : "Let's discuss your project"}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={`/${locale}/contact`}
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
+              >
+                {isFr ? 'Discutons de votre projet' : "Let's discuss your project"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={`/${locale}/booking`}
+                className="inline-flex items-center gap-2 border border-primary/40 text-primary px-6 py-2.5 rounded-sm text-sm font-semibold hover:bg-primary/5 transition-colors"
+              >
+                <Calendar className="w-4 h-4" />
+                {isFr ? 'Réserver un appel' : 'Book a call'}
+              </Link>
+              <a
+                href={BUSINESS_PHONE_HREF}
+                className="inline-flex items-center gap-2 border border-border px-6 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                {BUSINESS_PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowLeft, Calendar } from 'lucide-react';
-import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
+import { ArrowRight, ArrowLeft, Calendar, Phone } from 'lucide-react';
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
+import GoogleReviews from '@/components/GoogleReviews';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'creation-site-vitrine-nice';
@@ -59,6 +60,62 @@ export default async function CreationSiteVitrineNicePage(
   const { locale } = await params;
   const isFr = locale === 'fr';
 
+  const faqItems = isFr
+    ? [
+        {
+          q: "Quel est le prix d'un site vitrine à Nice ?",
+          a: "Un site vitrine essentiel (jusqu'à 5 pages) est à partir de 1 200 €. La formule complète (jusqu'à 10 pages, avec aide à la rédaction et blog intégré) est à partir de 2 000 €. TVA non applicable, art. 293 B du CGI.",
+        },
+        {
+          q: "Comment mon site vitrine sera-t-il référencé sur Google ?",
+          a: "Chaque site inclut un SEO local optimisé : intégration de vos mots-clés cibles (votre métier + Nice, votre métier + 06), balises meta, structure H1/H2, URL propres et données structurées Schema.org. Les sites sont développés avec Next.js, ce qui garantit des scores PageSpeed proches de 100/100.",
+        },
+        {
+          q: "Que se passe-t-il pour la maintenance après la livraison ?",
+          a: "La maintenance et les mises à jour ne sont pas incluses dans les formules de base, mais peuvent faire l'objet d'un contrat séparé. Je reste disponible pour toute évolution de votre site sur devis.",
+        },
+        {
+          q: "Pouvez-vous m'aider à rédiger le contenu du site ?",
+          a: "Oui, la formule complète inclut une aide à la rédaction des contenus (textes de pages, descriptions de services). Pour la formule essentielle, vous fournissez vos textes et je les intègre.",
+        },
+        {
+          q: "Peut-on ajouter un blog ou un système de réservation en ligne ?",
+          a: "Oui. Un blog intégré est inclus dans la formule complète (à partir de 2 000 €). La réservation en ligne, la galerie ou le multilingue sont disponibles sur devis selon les besoins.",
+        },
+      ]
+    : [
+        {
+          q: "How much does a showcase website cost in Nice?",
+          a: "An essential showcase site (up to 5 pages) starts from €1,200. The complete package (up to 10 pages, with copywriting help and integrated blog) starts from €2,000. VAT not applicable (French micro-enterprise).",
+        },
+        {
+          q: "How will my showcase website rank on Google?",
+          a: "Every site includes optimized local SEO: targeted keywords (your trade + Nice, your trade + Alpes-Maritimes), meta tags, H1/H2 structure, clean URLs and Schema.org structured data. Sites built with Next.js achieve near-perfect PageSpeed scores.",
+        },
+        {
+          q: "What happens with maintenance after delivery?",
+          a: "Maintenance and updates are not included in the base packages but can be arranged as a separate agreement. I remain available for any site updates on a quote basis.",
+        },
+        {
+          q: "Can you help write the website content?",
+          a: "Yes, the complete package includes copywriting help (page texts, service descriptions). For the essential package, you provide your content and I integrate it.",
+        },
+        {
+          q: "Can I add a blog or online booking system?",
+          a: "Yes. An integrated blog is included in the complete package (from €2,000). Online booking, gallery or multilingual features are available on request depending on your needs.",
+        },
+      ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -88,6 +145,10 @@ export default async function CreationSiteVitrineNicePage(
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       {/* Header */}
@@ -200,6 +261,9 @@ export default async function CreationSiteVitrineNicePage(
                 quasi-instantané, et un avantage concurrentiel réel sur le référencement.
               </p>
 
+              <div className="not-prose mb-4">
+                <GoogleReviews locale={locale} />
+              </div>
               <h2>Tarifs pour un site vitrine à Nice</h2>
               <p>
                 Travailler avec un développeur freelance local est généralement 30 à 50%
@@ -353,6 +417,9 @@ export default async function CreationSiteVitrineNicePage(
                 engine visibility.
               </p>
 
+              <div className="not-prose mb-4">
+                <GoogleReviews locale={locale} />
+              </div>
               <h2>Pricing</h2>
               <p>
                 Working with a freelance developer is typically 30–50% more cost-effective
@@ -424,6 +491,24 @@ export default async function CreationSiteVitrineNicePage(
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="max-w-3xl mx-auto px-6 pb-12">
+        <h2 className="text-xl font-bold mb-6">
+          {isFr ? 'FAQ – Création de site vitrine à Nice' : 'FAQ – Showcase website creation in Nice'}
+        </h2>
+        <div className="flex flex-col gap-3">
+          {faqItems.map((item, i) => (
+            <details key={i} className="border border-border rounded-sm bg-card p-6 open:border-primary/40">
+              <summary className="font-semibold cursor-pointer list-none flex justify-between items-center gap-4">
+                <span>{item.q}</span>
+                <span className="text-primary shrink-0 text-lg leading-none">+</span>
+              </summary>
+              <p className="mt-3 text-sm text-muted-foreground leading-7">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="max-w-3xl mx-auto px-6 pb-24">
         <div className="relative overflow-hidden rounded-sm border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-violet-500/5 p-8">
@@ -440,13 +525,29 @@ export default async function CreationSiteVitrineNicePage(
                 ? 'Je suis développeur web freelance basé dans les Alpes-Maritimes. Discutons de votre projet, devis gratuit sous 24h.'
                 : "Freelance web developer based in Nice, France. Let's discuss your project — free quote within 24h."}
             </p>
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
-            >
-              {isFr ? 'Discutons de votre projet' : "Let's discuss your project"}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={`/${locale}/contact`}
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-semibold hover:opacity-90 transition-opacity"
+              >
+                {isFr ? 'Discutons de votre projet' : "Let's discuss your project"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={`/${locale}/booking`}
+                className="inline-flex items-center gap-2 border border-primary/40 text-primary px-6 py-2.5 rounded-sm text-sm font-semibold hover:bg-primary/5 transition-colors"
+              >
+                <Calendar className="w-4 h-4" />
+                {isFr ? 'Réserver un appel' : 'Book a call'}
+              </Link>
+              <a
+                href={BUSINESS_PHONE_HREF}
+                className="inline-flex items-center gap-2 border border-border px-6 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                {BUSINESS_PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
         </div>
       </section>

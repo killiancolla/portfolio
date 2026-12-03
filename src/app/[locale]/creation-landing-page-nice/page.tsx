@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowLeft, Calendar } from 'lucide-react';
-import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from '@/lib/seo/business';
+import Image from 'next/image';
+import { ArrowRight, ArrowLeft, Calendar, Phone } from 'lucide-react';
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
+import GoogleReviews from '@/components/GoogleReviews';
+import { projects } from '../../../../data/projects';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'creation-landing-page-nice';
@@ -231,6 +234,9 @@ export default async function CreationLandingPageNicePage(
                 </li>
               </ol>
 
+              <div className="not-prose mb-4">
+                <GoogleReviews locale={locale} />
+              </div>
               <h2>Tarifs – Création de landing page à Nice</h2>
               <p>Deux formules adaptées à votre objectif et à votre budget :</p>
 
@@ -435,6 +441,9 @@ export default async function CreationLandingPageNicePage(
                 </li>
               </ol>
 
+              <div className="not-prose mb-4">
+                <GoogleReviews locale={locale} />
+              </div>
               <h2>Pricing – Landing page creation in Nice</h2>
               <p>Two packages tailored to your goal and budget:</p>
 
@@ -553,6 +562,45 @@ export default async function CreationLandingPageNicePage(
         </div>
       </section>
 
+      {/* Réalisations */}
+      {(() => {
+        const featured = projects.filter(p => ['lecourrierdesterritoires', 'justdubaiconciergerie', 'qovery'].includes(p.code));
+        return (
+          <section className="max-w-3xl mx-auto px-6 pb-12">
+            <h2 className="text-xl font-bold mb-6">{isFr ? 'Réalisations' : 'Portfolio'}</h2>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {featured.map(p => {
+                const firstImg = p.media.find((m: { type: string; src: string; alt: string }) => m.type === 'image');
+                return (
+                  <div key={p.code} className="rounded-sm border border-border bg-card overflow-hidden flex flex-col">
+                    {firstImg && (
+                      <div className="relative w-full aspect-video bg-muted">
+                        <Image
+                          src={`/${firstImg.src}`}
+                          alt={firstImg.alt}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      </div>
+                    )}
+                    <div className="p-4 flex flex-col gap-1">
+                      <p className="font-semibold text-sm">{p.title}</p>
+                      <p className="text-xs text-muted-foreground">{p.techno.join(', ')}</p>
+                      {p.link && (
+                        <Link href={p.link} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:opacity-80 transition-opacity mt-1 inline-flex items-center gap-1">
+                          {isFr ? 'Voir le site' : 'View site'} <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
+
       {/* CTA */}
       <section className="max-w-3xl mx-auto px-6 pb-24">
         <div className="relative overflow-hidden rounded-sm border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-violet-500/5 p-8">
@@ -584,6 +632,13 @@ export default async function CreationLandingPageNicePage(
                 <Calendar className="w-4 h-4" />
                 {isFr ? 'Réserver un appel' : 'Book a call'}
               </Link>
+              <a
+                href={BUSINESS_PHONE_HREF}
+                className="inline-flex items-center gap-2 border border-border px-6 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                {BUSINESS_PHONE_DISPLAY}
+              </a>
             </div>
           </div>
         </div>

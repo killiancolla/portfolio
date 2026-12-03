@@ -12,7 +12,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Turnstile } from '@marsidev/react-turnstile';
-import { ArrowUpRight, Clock, Github, Linkedin, MessageCircle, Twitter } from 'lucide-react';
+import { ArrowUpRight, Calendar, Clock, Github, Linkedin, MessageCircle, Phone, Twitter } from 'lucide-react';
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
 
 export default function ContactClient() {
 
@@ -89,7 +90,39 @@ export default function ContactClient() {
                 </div>
               </div>
 
-              <div className='flex flex-col gap-3'>
+              <div className='flex flex-col gap-4'>
+                <div className='flex flex-col gap-2 p-4 rounded-sm border border-primary/20 bg-primary/5'>
+                  <p className='font-semibold text-sm'>{pathName.startsWith('/fr') ? 'Vous préférez en parler ?' : 'Prefer to talk first?'}</p>
+                  <Link
+                    href={pathName.startsWith('/fr') ? '/fr/booking' : '/en/booking'}
+                    className='flex items-center gap-2 text-sm text-primary hover:opacity-80 transition-opacity'
+                  >
+                    <Calendar className='w-4 h-4' />
+                    {pathName.startsWith('/fr') ? 'Réservez un appel de 15 min' : 'Book a 15-min call'}
+                  </Link>
+                  <a
+                    href={BUSINESS_PHONE_HREF}
+                    className='flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors'
+                    onClick={() => {
+                      if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'phone_click', { page_location: window.location.href });
+                      }
+                    }}
+                  >
+                    <Phone className='w-4 h-4 text-primary' />
+                    {BUSINESS_PHONE_DISPLAY}
+                  </a>
+                  <Link
+                    href="https://wa.me/33695041166"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className='flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors'
+                  >
+                    <MessageCircle className='w-4 h-4 text-green-400' />
+                    WhatsApp
+                  </Link>
+                </div>
+
                 <p className='font-semibold text-sm uppercase tracking-widest text-primary'>{t('link')}</p>
                 <div className='flex flex-col gap-2'>
                   {socialLinks.map((link) => (

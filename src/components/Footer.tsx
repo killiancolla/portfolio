@@ -2,9 +2,10 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Github, Linkedin, MessageCircle, Twitter } from "lucide-react"
+import { Github, Linkedin, MessageCircle, Phone, Twitter } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/seo/business"
 
 export default function Footer({ className }: { className?: string }) {
     const pathName = usePathname();
@@ -24,6 +25,7 @@ export default function Footer({ className }: { className?: string }) {
     const blogLabel = tNav('blog');
 
     const socialLinks = [
+        { href: BUSINESS_PHONE_HREF, icon: <Phone className="w-4 h-4" />, label: BUSINESS_PHONE_DISPLAY, isPhone: true },
         { href: "https://wa.me/33695041166", icon: <MessageCircle className="w-4 h-4" />, label: "WhatsApp" },
         { href: "https://x.com/_killiandev", icon: <Twitter className="w-4 h-4" />, label: "X / Twitter" },
         { href: "https://www.linkedin.com/in/killian-colla-46b48b207/", icon: <Linkedin className="w-4 h-4" />, label: "LinkedIn" },
@@ -31,7 +33,7 @@ export default function Footer({ className }: { className?: string }) {
     ];
 
     return (
-        <footer className={`w-full bg-card border-t border-border mt-10 ${className ?? ''}`}>
+        <footer className={`w-full bg-card border-t border-border mt-10 pb-16 md:pb-0 ${className ?? ''}`}>
             <div className="max-w-screen-2xl mx-auto px-8 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
@@ -112,8 +114,7 @@ export default function Footer({ className }: { className?: string }) {
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
+                                    {...(!('isPhone' in link && link.isPhone) && { target: "_blank", rel: "noopener noreferrer" })}
                                     className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
                                 >
                                     {link.icon}

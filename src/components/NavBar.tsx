@@ -1,9 +1,10 @@
 "use client"
 
-import { BookOpen, Briefcase, CpuIcon, Flag, FolderOpenDot, House, Menu, Moon, ScanSearch, School, Sun, X } from 'lucide-react';
+import { BookOpen, Briefcase, CpuIcon, Flag, FolderOpenDot, House, Menu, Moon, Phone, ScanSearch, School, Sun, X } from 'lucide-react';
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import { useTranslations } from 'next-intl'
 import { handleMouseEnter } from '../../utils/handleMouseEnter';
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -107,6 +108,25 @@ export default function NavBar() {
                         <div className="w-px h-5 bg-border" />
                     </DockIcon>
 
+                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
+                        <div className="w-px h-5 bg-border" />
+                    </DockIcon>
+
+                    <DockIcon
+                        className="group relative transition-colors"
+                        onClick={() => {
+                            if (typeof window.gtag === 'function') {
+                                window.gtag('event', 'phone_click', { page_location: window.location.href });
+                            }
+                            window.location.href = BUSINESS_PHONE_HREF;
+                        }}
+                    >
+                        <Phone className="w-4 h-4" />
+                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
+                            {BUSINESS_PHONE_DISPLAY}
+                        </p>
+                    </DockIcon>
+
                     <DockIcon className="group relative">
                         <DropdownMenu>
                             <DropdownMenuTrigger className="flex items-center justify-center w-full h-full outline-none">
@@ -185,6 +205,20 @@ export default function NavBar() {
                                     <BookOpen className="w-4 h-4 shrink-0" />
                                     {t('blog')}
                                 </button>
+
+                                <a
+                                    href={BUSINESS_PHONE_HREF}
+                                    onClick={() => {
+                                        setMobileMenuOpen(false);
+                                        if (typeof window.gtag === 'function') {
+                                            window.gtag('event', 'phone_click', { page_location: window.location.href });
+                                        }
+                                    }}
+                                    className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-foreground hover:bg-card transition-colors text-left w-full"
+                                >
+                                    <Phone className="w-4 h-4 shrink-0 text-primary" />
+                                    {BUSINESS_PHONE_DISPLAY}
+                                </a>
 
                                 <div className="h-px bg-border my-2" />
 

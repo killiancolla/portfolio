@@ -1,6 +1,12 @@
 /** Shared business profile constants – keep in sync with Google Business Profile */
 
 export const BUSINESS_PHONE = '+33 6 95 04 11 66';
+export const BUSINESS_PHONE_DISPLAY = '06 95 04 11 66';
+export const BUSINESS_PHONE_HREF = 'tel:+33695041166';
+
+/** Google Business Profile reviews — update manually when ratings change */
+export const GOOGLE_REVIEWS_RATING = '5,0';
+export const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=9231679485473355594';
 
 export const BUSINESS_AREA_SERVED = [
   { '@type': 'City', name: 'Monaco' },

@@ -8,6 +8,7 @@ import NavBar from "@/components/NavBar";
 import { Poppins } from "next/font/google";
 import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
 import Footer from "@/components/Footer";
+import StickyMobileCTA from "@/components/StickyMobileCTA";
 import { Analytics } from "@vercel/analytics/next"
 import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from "@/lib/seo/business";
 
@@ -166,6 +167,7 @@ export default async function LocaleLayout(props: {
               <NavBar />
               {children}
               <Footer />
+              <StickyMobileCTA />
             </ClientLayout>
           </NextIntlClientProvider>
         </ThemeProvider>

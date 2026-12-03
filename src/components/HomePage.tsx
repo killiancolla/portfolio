@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Github, Linkedin } from "lucide-react";
+import GoogleReviews from "./GoogleReviews";
 
 export default function HomePage() {
 
@@ -42,14 +43,6 @@ export default function HomePage() {
 
         <p className="sm:w-1/2 max-sm:w-5/6 text-center text-muted-foreground leading-7">
           {t("intro")}
-        </p>
-        <p className="text-sm text-center mt-2 text-muted-foreground">
-          <Link
-            href={`${pathName}/creation-landing-page-nice`}
-            className="hover:underline transition-colors"
-          >
-            {t("landing_link")}
-          </Link>
         </p>
       </div>
 
@@ -93,6 +86,7 @@ export default function HomePage() {
             LinkedIn
           </Link>
         </div>
+        <GoogleReviews locale={pathName.split('/')[1] || 'fr'} />
       </div>
     </div>
   );
