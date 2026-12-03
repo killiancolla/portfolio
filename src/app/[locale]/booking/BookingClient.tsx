@@ -23,7 +23,24 @@ export default function BookingClient() {
             Cal("on", {
                 action: "bookingSuccessful",
                 callback: () => {
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'booking_confirmed', {
+                            method: 'cal.com',
+                            page_location: window.location.href,
+                        })
+                    }
                     router.push(`/${locale}/confirmation`)
+                },
+            })
+            Cal("on", {
+                action: "__iframeReady",
+                callback: () => {
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'booking_open', {
+                            method: 'cal.com',
+                            page_location: window.location.href,
+                        })
+                    }
                 },
             })
         }
