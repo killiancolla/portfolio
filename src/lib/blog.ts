@@ -2,6 +2,11 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -9,6 +14,7 @@ export interface BlogPost {
   date: string;
   dateModified?: string;
   readTime: string;
+  faq?: FaqItem[];
 }
 
 export interface BlogPostWithContent extends BlogPost {
@@ -35,6 +41,7 @@ export function getBlogPosts(locale: string): BlogPost[] {
         date: data.date as string,
         dateModified: data.dateModified as string | undefined,
         readTime: (data.readTime as string) ?? '5 min',
+        faq: data.faq as FaqItem[] | undefined,
       };
     })
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -54,6 +61,7 @@ export function getBlogPost(locale: string, slug: string): BlogPostWithContent |
     date: data.date as string,
     dateModified: data.dateModified as string | undefined,
     readTime: (data.readTime as string) ?? '5 min',
+    faq: data.faq as FaqItem[] | undefined,
     content,
   };
 }

@@ -81,12 +81,31 @@ export default async function BlogPostPage(
     "url": `${siteUrl}/${locale}/blog/${slug}`,
   };
 
+  const faqJsonLd = post.faq && post.faq.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": post.faq.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a,
+      },
+    })),
+  } : null;
+
   return (
     <main className="min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Header */}
       <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-border">
@@ -148,6 +167,23 @@ export default async function BlogPostPage(
       <section className="max-w-3xl mx-auto px-6 py-12">
         <div className="prose-blog" dangerouslySetInnerHTML={{ __html: htmlContent }} />
       </section>
+
+      {/* FAQ */}
+      {post.faq && post.faq.length > 0 && (
+        <section className="max-w-3xl mx-auto px-6 pb-12">
+          <h2 className="text-2xl font-bold mb-6">
+            {locale === 'fr' ? 'Questions fréquentes' : 'FAQ'}
+          </h2>
+          <dl className="space-y-4">
+            {post.faq.map((item, i) => (
+              <div key={i} className="border border-border rounded-sm p-5">
+                <dt className="font-semibold mb-2">{item.q}</dt>
+                <dd className="text-muted-foreground text-sm leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="max-w-3xl mx-auto px-6 pb-24">
