@@ -10,7 +10,7 @@ import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
 import Footer from "@/components/Footer";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import { Analytics } from "@vercel/analytics/next"
-import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS } from "@/lib/seo/business";
+import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS, SITE_DATE_MODIFIED } from "@/lib/seo/business";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -95,6 +95,15 @@ export default async function LocaleLayout(props: {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        "url": siteUrl,
+        "name": "Killian Colla",
+        "inLanguage": locale === 'fr' ? 'fr-FR' : 'en-US',
+        "publisher": { "@id": `${siteUrl}/#person` },
+        "dateModified": SITE_DATE_MODIFIED,
+      },
       {
         "@type": "Person",
         "@id": `${siteUrl}/#person`,

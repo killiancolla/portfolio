@@ -6,7 +6,7 @@ import Projects from "@/components/Projects";
 import Portfolio from "@/components/Portfolio";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/seo/business";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, SITE_DATE_MODIFIED } from "@/lib/seo/business";
 
 export default async function Home({
   params,
@@ -123,7 +123,8 @@ export default async function Home({
     "name": isFr
       ? "Killian Colla — Développeur web freelance à Nice"
       : "Killian Colla — Freelance web developer in Nice",
-    "dateModified": "2026-12-03",
+    "dateModified": SITE_DATE_MODIFIED,
+    "isPartOf": { "@id": `${siteUrl}/#website` },
     "author": { "@id": `${siteUrl}/#person` },
     "inLanguage": locale === 'fr' ? 'fr-FR' : 'en-US',
   };

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Github, Linkedin, MessageCircle, Phone, Twitter } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/seo/business"
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, SITE_DATE_MODIFIED } from "@/lib/seo/business"
 
 export default function Footer({ className }: { className?: string }) {
     const pathName = usePathname();
@@ -129,9 +129,20 @@ export default function Footer({ className }: { className?: string }) {
 
             <div className="border-t border-border">
                 <div className="max-w-screen-2xl mx-auto px-8 py-4 flex justify-between items-center max-sm:flex-col max-sm:gap-2 max-sm:text-center">
-                    <p className="text-xs text-muted-foreground">
-                        © {new Date().getFullYear()} Killian Colla — {t('rights')}
-                    </p>
+                    <div className="flex flex-col gap-0.5">
+                        <p className="text-xs text-muted-foreground">
+                            © {new Date().getFullYear()} Killian Colla — {t('rights')}
+                        </p>
+                        <p className="text-xs text-muted-foreground/60">
+                            {locale === 'fr' ? 'Mis à jour le ' : 'Updated '}
+                            <time dateTime={SITE_DATE_MODIFIED}>
+                                {new Date(SITE_DATE_MODIFIED).toLocaleDateString(
+                                    locale === 'fr' ? 'fr-FR' : 'en-GB',
+                                    { year: 'numeric', month: 'long', day: 'numeric' }
+                                )}
+                            </time>
+                        </p>
+                    </div>
                     <div className="flex items-center gap-4">
                         <Link href={`/${locale}/mentions-legales`} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                             {t('legal')}
