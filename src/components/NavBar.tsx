@@ -5,6 +5,7 @@ import { Dock, DockIcon } from "@/components/magicui/dock";
 import { useTranslations } from 'next-intl'
 import { handleMouseEnter } from '../../utils/handleMouseEnter';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
+import { getTranslatedBlogSlug } from '@/lib/blogTranslations';
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -29,7 +30,18 @@ export default function NavBar() {
     const [activeSection, setActiveSection] = useState('home');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+    const currentLocale = pathName.split('/')[1];
     const currentPath = pathName.split('/').slice(2).join('/');
+
+    // For blog post pages, map to the translated slug (or fall back to the blog index)
+    const getLocalizedPath = (targetLocale: string): string => {
+        const parts = currentPath.split('/');
+        if (parts[0] === 'blog' && parts.length > 1 && parts[1]) {
+            const translatedSlug = getTranslatedBlogSlug(currentLocale, targetLocale, parts[1]);
+            return translatedSlug ? `blog/${translatedSlug}` : 'blog';
+        }
+        return currentPath;
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -133,8 +145,8 @@ export default function NavBar() {
                                 <Flag className="w-4 h-4" />
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="center" className="mt-2">
-                                <DropdownMenuItem onClick={() => router.push('/fr/' + currentPath)}>🇫🇷 Français</DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => router.push('/en/' + currentPath)}>🇬🇧 English</DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => router.push('/fr/' + getLocalizedPath('fr'))}>🇫🇷 Français</DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => router.push('/en/' + getLocalizedPath('en'))}>🇬🇧 English</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </DockIcon>
@@ -230,7 +242,7 @@ export default function NavBar() {
                                     ].map(({ code, flag, label }) => (
                                         <button
                                             key={code}
-                                            onClick={() => { router.push('/' + code + '/' + currentPath); setMobileMenuOpen(false); }}
+                                            onClick={() => { router.push('/' + code + '/' + getLocalizedPath(code)); setMobileMenuOpen(false); }}
                                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs border transition-colors ${
                                                 pathName.startsWith('/' + code)
                                                     ? 'border-primary text-primary bg-primary/10'

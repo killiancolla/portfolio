@@ -7,6 +7,7 @@ import Portfolio from "@/components/Portfolio";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, SITE_DATE_MODIFIED } from "@/lib/seo/business";
+import { getBlogPosts } from "@/lib/blog";
 
 export default async function Home({
   params,
@@ -15,6 +16,8 @@ export default async function Home({
 }) {
   const { locale } = await params;
   const isFr = locale === 'fr';
+
+  const latestPosts = getBlogPosts(locale).slice(0, 3);
 
   const faqItems = isFr
     ? [
@@ -223,6 +226,43 @@ export default async function Home({
           ))}
         </div>
       </section>
+
+      {/* Derniers articles */}
+      {latestPosts.length > 0 && (
+        <section className="w-4/5 pt-20 flex flex-col items-center gap-8">
+          <div className="text-center mb-2">
+            <p className="mb-4 before:content-['\002605'] before:text-[#FB6423] before:mr-2.5 before:text-[15px] before:align-middle">
+              Blog
+            </p>
+            <h2 className="font-bold text-2xl after:content-[''] after:block after:w-10 after:h-0.5 after:bg-[#FB6423] after:relative after:-bottom-1.5 after:ml-auto after:mr-auto">
+              {isFr ? 'Derniers articles' : 'Latest articles'}
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+            {latestPosts.map(post => (
+              <a
+                key={post.slug}
+                href={`/${locale}/blog/${post.slug}`}
+                className="rounded-sm border border-border hover:border-primary/60 bg-card p-6 flex flex-col gap-3 transition-colors"
+              >
+                <p className="font-semibold text-sm leading-5">{post.title}</p>
+                <p className="text-xs text-muted-foreground leading-5 flex-1">{post.description}</p>
+                <span className="inline-flex items-center gap-1 text-xs text-primary mt-auto pt-2">
+                  {isFr ? "Lire l'article" : 'Read article'}
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </a>
+            ))}
+          </div>
+          <a
+            href={`/${locale}/blog`}
+            className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-sm text-sm font-semibold hover:border-primary/50 transition-colors"
+          >
+            {isFr ? 'Voir tous les articles' : 'View all articles'}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </section>
+      )}
 
       {/* Final CTA */}
       <section className="w-4/5 pt-20 pb-10 flex flex-col items-center">

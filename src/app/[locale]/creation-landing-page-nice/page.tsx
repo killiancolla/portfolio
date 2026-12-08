@@ -5,6 +5,8 @@ import { ArrowRight, ArrowLeft, Calendar, Phone } from 'lucide-react';
 import { BUSINESS_PHONE, BUSINESS_AREA_SERVED, BUSINESS_SAME_AS, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
 import GoogleReviews from '@/components/GoogleReviews';
 import { projects } from '../../../../data/projects';
+import { getBlogPosts } from '@/lib/blog';
+import { serviceRelatedSlugs } from '@/lib/relatedArticles';
 
 const siteUrl = 'https://www.killian-colla.com';
 const pageSlug = 'creation-landing-page-nice';
@@ -61,6 +63,11 @@ export default async function CreationLandingPageNicePage(
 ) {
   const { locale } = await params;
   const isFr = locale === 'fr';
+
+  const allPosts = getBlogPosts(locale);
+  const bySlug = new Map(allPosts.map(p => [p.slug, p]));
+  const relatedPosts = (serviceRelatedSlugs[pageSlug]?.[locale as 'fr' | 'en'] ?? [])
+    .map(s => bySlug.get(s)).filter(Boolean);
 
   const faqItems = isFr
     ? [
@@ -645,6 +652,25 @@ export default async function CreationLandingPageNicePage(
           </section>
         );
       })()}
+
+      {/* À lire aussi */}
+      {relatedPosts.length > 0 && (
+        <section className="max-w-3xl mx-auto px-6 pb-12">
+          <h2 className="text-xl font-bold mb-4">{isFr ? 'À lire aussi' : 'Further reading'}</h2>
+          <div className="flex flex-col gap-3">
+            {relatedPosts.map(post => (
+              <a
+                key={post!.slug}
+                href={`/${locale}/blog/${post!.slug}`}
+                className="rounded-sm border border-border bg-card hover:border-primary/50 transition-colors p-4 flex flex-col gap-1"
+              >
+                <span className="font-semibold text-sm">{post!.title}</span>
+                <span className="text-xs text-muted-foreground leading-5">{post!.description}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="max-w-3xl mx-auto px-6 pb-24">

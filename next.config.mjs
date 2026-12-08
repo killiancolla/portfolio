@@ -9,6 +9,9 @@ const isDev = process.env.NODE_ENV === 'development';
 const nextConfig = {
     async redirects() {
         return [
+            // 308 permanent redirect for root — always goes to French (default locale)
+            { source: '/', destination: '/fr', permanent: true },
+            { source: '/fr/blog/cout-site-vitrine-alpes-maritimes', destination: '/fr/blog/cout-site-internet-2026', permanent: true },
             { source: '/ja', destination: '/en', permanent: true },
             { source: '/ja/:path*', destination: '/en/:path*', permanent: true },
         ];

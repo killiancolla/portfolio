@@ -1,4 +1,6 @@
 import { getBlogPost, getBlogPosts } from '@/lib/blog';
+import { getBlogTranslationPair } from '@/lib/blogTranslations';
+import { articleRelatedSlugs } from '@/lib/relatedArticles';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { marked } from 'marked';
@@ -21,19 +23,32 @@ export async function generateMetadata(
   const post = getBlogPost(locale, slug);
   if (!post) return { title: 'Article introuvable - Killian Colla' };
 
+  // Drop " | Killian Colla" suffix when the full title would exceed 60 characters
+  const suffix = ' | Killian Colla';
+  const fullTitle = `${post.title}${suffix}`;
+  const metaTitle = fullTitle.length > 60 ? post.title : fullTitle;
+
+  // Build hreflang only for languages where the article actually exists
+  const pair = getBlogTranslationPair(slug);
+  const languages: Record<string, string> = {};
+  if (pair) {
+    languages['fr'] = `${siteUrl}/fr/blog/${pair.fr}`;
+    languages['en'] = `${siteUrl}/en/blog/${pair.en}`;
+    languages['x-default'] = `${siteUrl}/fr/blog/${pair.fr}`;
+  } else {
+    languages[locale] = `${siteUrl}/${locale}/blog/${slug}`;
+    languages['x-default'] = `${siteUrl}/${locale}/blog/${slug}`;
+  }
+
   return {
-    title: `${post.title} | Killian Colla`,
+    title: metaTitle,
     description: post.description,
     alternates: {
       canonical: `${siteUrl}/${locale}/blog/${slug}`,
-      languages: {
-        'x-default': `${siteUrl}/fr/blog/${slug}`,
-        'fr': `${siteUrl}/fr/blog/${slug}`,
-        'en': `${siteUrl}/en/blog/${slug}`,
-      },
+      languages,
     },
     openGraph: {
-      title: `${post.title} | Killian Colla`,
+      title: metaTitle,
       description: post.description,
       url: `${siteUrl}/${locale}/blog/${slug}`,
       siteName: 'Killian Colla',
@@ -44,7 +59,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | Killian Colla`,
+      title: metaTitle,
       description: post.description,
       creator: '@_killiandev',
       images: [`${siteUrl}/og-image.png`],
@@ -60,6 +75,11 @@ export default async function BlogPostPage(
   if (!post) notFound();
 
   const htmlContent = await marked(post.content);
+
+  const relatedSlugs = articleRelatedSlugs[locale]?.[slug] ?? [];
+  const allPosts = getBlogPosts(locale);
+  const bySlug = new Map(allPosts.map(p => [p.slug, p]));
+  const relatedPosts = relatedSlugs.map(s => bySlug.get(s)).filter(Boolean);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -182,6 +202,27 @@ export default async function BlogPostPage(
               </div>
             ))}
           </dl>
+        </section>
+      )}
+
+      {/* Articles liés */}
+      {relatedPosts.length > 0 && (
+        <section className="max-w-3xl mx-auto px-6 pb-12">
+          <h2 className="text-2xl font-bold mb-6">
+            {locale === 'fr' ? 'Articles liés' : 'Related articles'}
+          </h2>
+          <div className="flex flex-col gap-3">
+            {relatedPosts.map(related => (
+              <a
+                key={related!.slug}
+                href={`/${locale}/blog/${related!.slug}`}
+                className="rounded-sm border border-border bg-card hover:border-primary/50 transition-colors p-4 flex flex-col gap-1"
+              >
+                <span className="font-semibold text-sm">{related!.title}</span>
+                <span className="text-xs text-muted-foreground leading-5">{related!.description}</span>
+              </a>
+            ))}
+          </div>
         </section>
       )}
 
