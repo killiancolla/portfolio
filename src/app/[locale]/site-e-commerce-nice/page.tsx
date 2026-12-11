@@ -257,6 +257,7 @@ export default async function SiteECommerceNicePage(
                     <li>✓ SEO produits de base</li>
                     <li>✓ Tableau de bord commandes</li>
                   </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Livraison : 4 à 8 semaines</p>
                 </div>
 
                 <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
@@ -272,6 +273,7 @@ export default async function SiteECommerceNicePage(
                     <li>✓ Intégrations avancées</li>
                     <li>✓ GA4 e-commerce + suivi des conversions</li>
                   </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Livraison : 4 à 8 semaines</p>
                 </div>
               </div>
 
@@ -357,6 +359,7 @@ export default async function SiteECommerceNicePage(
                     <li>✓ Basic product SEO</li>
                     <li>✓ Order management dashboard</li>
                   </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Delivery: 4 to 8 weeks</p>
                 </div>
 
                 <div className="rounded-sm border border-primary/40 bg-primary/5 p-6 flex flex-col gap-3">
@@ -372,6 +375,7 @@ export default async function SiteECommerceNicePage(
                     <li>✓ Advanced integrations</li>
                     <li>✓ GA4 e-commerce + conversion tracking</li>
                   </ul>
+                  <p className="text-xs text-muted-foreground mt-2">Delivery: 4 to 8 weeks</p>
                 </div>
               </div>
 

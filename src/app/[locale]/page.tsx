@@ -27,11 +27,11 @@ export default async function Home({
         },
         {
           q: "Combien coûte un site web ?",
-          a: "Comptez à partir de 690 € pour une landing page, 1 200 € pour un site vitrine (jusqu'à 5 pages) et 2 000 € pour une boutique e-commerce. Devis gratuit sous 24h.",
+          a: "Comptez à partir de 490 € pour une landing page, 690 € pour un site vitrine (jusqu'à 5 pages) et 2 000 € pour une boutique e-commerce. Devis gratuit sous 24h.",
         },
         {
           q: "Quels sont les délais de réalisation ?",
-          a: "Une landing page est livrée en 3 à 7 jours ouvrés. Un site vitrine prend généralement 2 à 4 semaines selon le nombre de pages et la disponibilité des contenus.",
+          a: "Une landing page est livrée en 3 à 7 jours ouvrés. 1 semaine pour un site vitrine essentiel, 2 semaines pour un site vitrine complet, selon la disponibilité des contenus.",
         },
         {
           q: "Est-ce que mon site sera bien référencé sur Google ?",
@@ -49,11 +49,11 @@ export default async function Home({
         },
         {
           q: "How much does a website cost?",
-          a: "Prices start from €690 for a landing page, €1,200 for a showcase site (up to 5 pages) and €2,000 for an e-commerce store. Free quote within 24h.",
+          a: "Prices start from €490 for a landing page, €690 for a showcase site (up to 5 pages) and €2,000 for an e-commerce store. Free quote within 24h.",
         },
         {
           q: "How long does it take?",
-          a: "A landing page is delivered in 3 to 7 business days. A showcase site typically takes 2 to 4 weeks depending on the number of pages and content availability.",
+          a: "A landing page is delivered in 3 to 7 business days. 1 week for an essential showcase website, 2 weeks for a complete one, depending on content availability.",
         },
         {
           q: "Will my site rank well on Google?",
@@ -78,7 +78,7 @@ export default async function Home({
   const services = [
     {
       title: isFr ? 'Landing page' : 'Landing Page',
-      price: isFr ? 'À partir de 690 €' : 'From €690',
+      price: isFr ? 'À partir de 490 €' : 'From €490',
       desc: isFr
         ? 'Pages haute conversion pour vos campagnes Google Ads, Meta Ads et génération de leads.'
         : 'High-converting pages for Google Ads, Meta Ads and lead generation campaigns.',
@@ -86,7 +86,7 @@ export default async function Home({
     },
     {
       title: isFr ? 'Site vitrine' : 'Showcase site',
-      price: isFr ? 'À partir de 1 200 €' : 'From €1,200',
+      price: isFr ? 'À partir de 690 €' : 'From €690',
       desc: isFr
         ? 'Site professionnel, rapide et optimisé SEO pour présenter votre activité locale.'
         : 'Professional, fast and SEO-optimized site to showcase your local business.',

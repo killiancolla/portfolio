@@ -1,13 +1,13 @@
 # Killian Colla — Développeur web freelance à Nice
 
-> Killian Colla est développeur web freelance basé à Nice (Alpes-Maritimes, Côte d'Azur) : landing pages à partir de 690 €, sites vitrines à partir de 1 200 €, e-commerce à partir de 2 000 €, développement SaaS sur devis. Contact : +33 6 95 04 11 66 — https://www.killian-colla.com/fr/contact — Prise de rendez-vous : https://www.killian-colla.com/fr/booking
+> Killian Colla est développeur web freelance basé à Nice (Alpes-Maritimes, Côte d'Azur) : landing pages à partir de 490 €, sites vitrines à partir de 690 €, e-commerce à partir de 2 000 €, développement SaaS sur devis. Contact : +33 6 95 04 11 66 — https://www.killian-colla.com/fr/contact — Prise de rendez-vous : https://www.killian-colla.com/fr/booking
 
 ## Services
 
-- [Création de landing page à Nice (FR)](https://www.killian-colla.com/fr/creation-landing-page-nice) — Landing pages haute conversion pour Google Ads / Meta Ads, à partir de 690 €, livrées en 7 à 10 jours
-- [Landing Page Creation in Nice (EN)](https://www.killian-colla.com/en/creation-landing-page-nice) — High-converting landing pages for Google Ads / Meta Ads campaigns, from €690, delivered in 7 to 10 days
-- [Création de site vitrine à Nice (FR)](https://www.killian-colla.com/fr/creation-site-vitrine-nice) — Sites vitrines professionnels pour TPE et indépendants des Alpes-Maritimes, à partir de 1 200 €
-- [Showcase Website Creation in Nice (EN)](https://www.killian-colla.com/en/creation-site-vitrine-nice) — Professional showcase websites for local businesses on the French Riviera, from €1,200
+- [Création de landing page à Nice (FR)](https://www.killian-colla.com/fr/creation-landing-page-nice) — Landing pages haute conversion pour Google Ads / Meta Ads, à partir de 490 €, livrées en 3 à 7 jours ouvrés
+- [Landing Page Creation in Nice (EN)](https://www.killian-colla.com/en/creation-landing-page-nice) — High-converting landing pages for Google Ads / Meta Ads campaigns, from €490, delivered in 3 to 7 business days
+- [Création de site vitrine à Nice (FR)](https://www.killian-colla.com/fr/creation-site-vitrine-nice) — Sites vitrines professionnels pour TPE et indépendants des Alpes-Maritimes, à partir de 690 €
+- [Showcase Website Creation in Nice (EN)](https://www.killian-colla.com/en/creation-site-vitrine-nice) — Professional showcase websites for local businesses on the French Riviera, from €690
 - [Création de site e-commerce à Nice (FR)](https://www.killian-colla.com/fr/site-e-commerce-nice) — Boutiques en ligne sur mesure (Stripe, Shopify) pour commerçants des Alpes-Maritimes, à partir de 2 000 €
 - [E-commerce Website in Nice (EN)](https://www.killian-colla.com/en/site-e-commerce-nice) — Custom e-commerce stores with Stripe or Shopify for the French Riviera, from €2,000
 - [Développeur SaaS freelance à Nice (FR)](https://www.killian-colla.com/fr/developpement-saas) — Développement de plateformes SaaS sur mesure, MVPs B2B/B2C, à partir de 3 000 €
@@ -32,6 +32,7 @@
 
 - Flux RSS (FR) : https://www.killian-colla.com/fr/rss.xml
 - RSS feed (EN): https://www.killian-colla.com/en/rss.xml
+- [Site internet restaurant à Nice : ce qu'il doit contenir](https://www.killian-colla.com/fr/blog/site-internet-restaurant-nice)
 - [Créer un site internet à Nice en 2026 : étapes, délais et conseils pratiques](https://www.killian-colla.com/fr/blog/creation-site-internet-nice)
 - [Combien coûte vraiment un site internet en 2026 ?](https://www.killian-colla.com/fr/blog/cout-site-internet-2026)
 - [Développeur web dans les Alpes-Maritimes (06) : services, délais et comment choisir](https://www.killian-colla.com/fr/blog/developpeur-web-alpes-maritimes-06-tarifs-prestations)

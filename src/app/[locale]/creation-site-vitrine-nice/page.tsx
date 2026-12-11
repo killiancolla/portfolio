@@ -71,7 +71,7 @@ export default async function CreationSiteVitrineNicePage(
     ? [
         {
           q: "Quel est le prix d'un site vitrine à Nice ?",
-          a: "Un site vitrine essentiel (jusqu'à 5 pages) est à partir de 1 200 €. La formule complète (jusqu'à 10 pages, avec aide à la rédaction et blog intégré) est à partir de 2 000 €. TVA non applicable, art. 293 B du CGI.",
+          a: "Un site vitrine essentiel (jusqu'à 5 pages) est à partir de 690 €. La formule complète (jusqu'à 10 pages, avec aide à la rédaction et blog intégré) est à partir de 1 200 €. TVA non applicable, art. 293 B du CGI.",
         },
         {
           q: "Comment mon site vitrine sera-t-il référencé sur Google ?",
@@ -87,13 +87,13 @@ export default async function CreationSiteVitrineNicePage(
         },
         {
           q: "Peut-on ajouter un blog ou un système de réservation en ligne ?",
-          a: "Oui. Un blog intégré est inclus dans la formule complète (à partir de 2 000 €). La réservation en ligne, la galerie ou le multilingue sont disponibles sur devis selon les besoins.",
+          a: "Oui. Un blog intégré est inclus dans la formule complète (à partir de 1 200 €). La réservation en ligne, la galerie ou le multilingue sont disponibles sur devis selon les besoins.",
         },
       ]
     : [
         {
           q: "How much does a showcase website cost in Nice?",
-          a: "An essential showcase site (up to 5 pages) starts from €1,200. The complete package (up to 10 pages, with copywriting help and integrated blog) starts from €2,000. VAT not applicable (French micro-enterprise).",
+          a: "An essential showcase site (up to 5 pages) starts from €690. The complete package (up to 10 pages, with copywriting help and integrated blog) starts from €1,200. VAT not applicable (French micro-enterprise).",
         },
         {
           q: "How will my showcase website rank on Google?",
@@ -109,7 +109,7 @@ export default async function CreationSiteVitrineNicePage(
         },
         {
           q: "Can I add a blog or online booking system?",
-          a: "Yes. An integrated blog is included in the complete package (from €2,000). Online booking, gallery or multilingual features are available on request depending on your needs.",
+          a: "Yes. An integrated blog is included in the complete package (from €1,200). Online booking, gallery or multilingual features are available on request depending on your needs.",
         },
       ];
 
@@ -141,7 +141,7 @@ export default async function CreationSiteVitrineNicePage(
       "priceCurrency": "EUR",
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": 1200,
+        "minPrice": 690,
         "priceCurrency": "EUR",
       },
     },
@@ -192,8 +192,8 @@ export default async function CreationSiteVitrineNicePage(
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Killian Colla, développeur web freelance à Nice, conçoit des sites vitrines professionnels pour les TPE et indépendants des Alpes-Maritimes à partir de 1 200 €, avec design sur mesure, SEO local et hébergement inclus."
-              : "Killian Colla, freelance web developer in Nice, creates professional showcase websites for local businesses and freelancers on the French Riviera from €1,200, with custom design, local SEO and hosting included."}
+              ? "Killian Colla, développeur web freelance à Nice, conçoit des sites vitrines professionnels pour les TPE et indépendants des Alpes-Maritimes à partir de 690 €, avec design sur mesure, SEO local et hébergement inclus."
+              : "Killian Colla, freelance web developer in Nice, creates professional showcase websites for local businesses and freelancers on the French Riviera from €690, with custom design, local SEO and hosting included."}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -296,7 +296,7 @@ export default async function CreationSiteVitrineNicePage(
                 {/* Card 1 */}
                 <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Site vitrine essentiel</p>
-                  <p className="text-3xl font-bold">À partir de <span className="text-primary">1 200 €</span></p>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">690 €</span></p>
                   <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
                   <ul className="text-sm text-muted-foreground space-y-1 mt-2">
                     <li>✓ Jusqu&apos;à 5 pages</li>
@@ -304,6 +304,7 @@ export default async function CreationSiteVitrineNicePage(
                     <li>✓ SEO local de base</li>
                     <li>✓ Formulaire de contact</li>
                     <li>✓ Suivi GA4</li>
+                    <li>✓ Livré en 1 semaine</li>
                   </ul>
                 </div>
 
@@ -313,13 +314,14 @@ export default async function CreationSiteVitrineNicePage(
                     <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Site vitrine complet</p>
                     <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Le plus complet</span>
                   </div>
-                  <p className="text-3xl font-bold">À partir de <span className="text-primary">2 000 €</span></p>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">1 200 €</span></p>
                   <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
                   <ul className="text-sm text-muted-foreground space-y-1 mt-2">
                     <li>✓ Jusqu&apos;à 10 pages</li>
                     <li>✓ Aide à la rédaction des contenus</li>
                     <li>✓ Blog intégré</li>
                     <li>✓ SEO avancé</li>
+                    <li>✓ Livré en 2 semaines</li>
                   </ul>
                 </div>
               </div>
@@ -334,7 +336,7 @@ export default async function CreationSiteVitrineNicePage(
               <h2>Pour qui ?</h2>
               <p>Ce service s&apos;adresse aux :</p>
               <ul>
-                <li>Restaurateurs, hôteliers, cafés, bars dans le 06</li>
+                <li>Restaurateurs, hôteliers, cafés, bars dans le 06 — découvrez{' '}<Link href="/fr/blog/site-internet-restaurant-nice" className="text-primary underline hover:opacity-80">ce que doit contenir le site internet d&apos;un restaurant</Link></li>
                 <li>
                   Artisans (plombiers, électriciens, peintres…) dans les Alpes-Maritimes
                 </li>
@@ -450,7 +452,7 @@ export default async function CreationSiteVitrineNicePage(
                 {/* Card 1 */}
                 <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Essential showcase site</p>
-                  <p className="text-3xl font-bold">From <span className="text-primary">€1,200</span></p>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€690</span></p>
                   <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
                   <ul className="text-sm text-muted-foreground space-y-1 mt-2">
                     <li>✓ Up to 5 pages</li>
@@ -458,6 +460,7 @@ export default async function CreationSiteVitrineNicePage(
                     <li>✓ Local SEO basics</li>
                     <li>✓ Contact form</li>
                     <li>✓ GA4 tracking</li>
+                    <li>✓ Delivered in 1 week</li>
                   </ul>
                 </div>
 
@@ -467,13 +470,14 @@ export default async function CreationSiteVitrineNicePage(
                     <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Complete showcase site</p>
                     <span className="text-xs font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">Most complete</span>
                   </div>
-                  <p className="text-3xl font-bold">From <span className="text-primary">€2,000</span></p>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€1,200</span></p>
                   <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
                   <ul className="text-sm text-muted-foreground space-y-1 mt-2">
                     <li>✓ Up to 10 pages</li>
                     <li>✓ Copywriting help</li>
                     <li>✓ Integrated blog</li>
                     <li>✓ Advanced SEO</li>
+                    <li>✓ Delivered in 2 weeks</li>
                   </ul>
                 </div>
               </div>

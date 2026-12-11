@@ -115,7 +115,7 @@ export default async function CreationLandingPageNicePage(
       "priceCurrency": "EUR",
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": 690,
+        "minPrice": 490,
         "priceCurrency": "EUR",
       },
     },
@@ -166,8 +166,8 @@ export default async function CreationLandingPageNicePage(
           </h1>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">
             {isFr
-              ? "Killian Colla, développeur web freelance à Nice, crée des landing pages optimisées pour la conversion à partir de 690 €, livrées en 7 à 10 jours, pour les artisans, coaches et TPE des Alpes-Maritimes souhaitant convertir leurs campagnes Google Ads ou Meta Ads en leads qualifiés."
-              : "Killian Colla, freelance web developer in Nice, builds conversion-optimised landing pages from €690, delivered in 7 to 10 days, for local businesses and independent professionals across the Alpes-Maritimes looking to turn their Google Ads or Meta Ads campaigns into qualified leads."}
+              ? "Killian Colla, développeur web freelance à Nice, crée des landing pages optimisées pour la conversion à partir de 490 €, livrées en 3 à 7 jours ouvrés, pour les artisans, coaches et TPE des Alpes-Maritimes souhaitant convertir leurs campagnes Google Ads ou Meta Ads en leads qualifiés."
+              : "Killian Colla, freelance web developer in Nice, builds conversion-optimised landing pages from €490, delivered in 3 to 7 business days, for local businesses and independent professionals across the Alpes-Maritimes looking to turn their Google Ads or Meta Ads campaigns into qualified leads."}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -296,7 +296,7 @@ export default async function CreationLandingPageNicePage(
                 {/* Card 1 */}
                 <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Landing page essentielle</p>
-                  <p className="text-3xl font-bold">À partir de <span className="text-primary">690 €</span></p>
+                  <p className="text-3xl font-bold">À partir de <span className="text-primary">490 €</span></p>
                   <p className="text-xs text-muted-foreground">TVA non applicable, art. 293 B du CGI</p>
                   <ul className="text-sm text-muted-foreground space-y-1 mt-2">
                     <li>✓ Design sur mesure responsive</li>
@@ -305,7 +305,7 @@ export default async function CreationLandingPageNicePage(
                     <li>✓ Formulaire ou bouton de prise de contact</li>
                     <li>✓ Suivi GA4 des conversions</li>
                   </ul>
-                  <p className="text-xs text-muted-foreground mt-2">Livraison : 7 à 10 jours</p>
+                  <p className="text-xs text-muted-foreground mt-2">Livraison : 3 à 7 jours ouvrés</p>
                 </div>
 
                 {/* Card 2 */}
@@ -322,7 +322,7 @@ export default async function CreationLandingPageNicePage(
                     <li>✓ Pixels et événements Google Ads / Meta Ads</li>
                     <li>✓ 1 round d&apos;optimisation après 30 jours de campagne</li>
                   </ul>
-                  <p className="text-xs text-muted-foreground mt-2">Livraison : 7 à 10 jours</p>
+                  <p className="text-xs text-muted-foreground mt-2">Livraison : 3 à 7 jours ouvrés</p>
                 </div>
               </div>
 
@@ -503,7 +503,7 @@ export default async function CreationLandingPageNicePage(
                 {/* Card 1 */}
                 <div className="rounded-sm border border-border bg-card p-6 flex flex-col gap-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Essential landing page</p>
-                  <p className="text-3xl font-bold">From <span className="text-primary">€690</span></p>
+                  <p className="text-3xl font-bold">From <span className="text-primary">€490</span></p>
                   <p className="text-xs text-muted-foreground">VAT not applicable (French micro-enterprise)</p>
                   <ul className="text-sm text-muted-foreground space-y-1 mt-2">
                     <li>✓ Custom responsive design</li>
@@ -512,7 +512,7 @@ export default async function CreationLandingPageNicePage(
                     <li>✓ Contact form or action button</li>
                     <li>✓ GA4 conversion tracking</li>
                   </ul>
-                  <p className="text-xs text-muted-foreground mt-2">Delivery: 7 to 10 days</p>
+                  <p className="text-xs text-muted-foreground mt-2">Delivery: 3 to 7 business days</p>
                 </div>
 
                 {/* Card 2 */}
@@ -529,7 +529,7 @@ export default async function CreationLandingPageNicePage(
                     <li>✓ Google Ads / Meta Ads pixels and events</li>
                     <li>✓ 1 optimisation round after 30 days of campaign</li>
                   </ul>
-                  <p className="text-xs text-muted-foreground mt-2">Delivery: 7 to 10 days</p>
+                  <p className="text-xs text-muted-foreground mt-2">Delivery: 3 to 7 business days</p>
                 </div>
               </div>
 
