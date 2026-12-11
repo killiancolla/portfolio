@@ -2,7 +2,7 @@
 
 /** Site-wide last-modified date — update when making significant content changes.
  *  Used in: homepage WebPage JSON-LD dateModified + footer visible date. */
-export const SITE_DATE_MODIFIED = '2026-12-04';
+export const SITE_DATE_MODIFIED = '2026-12-11';
 
 export const BUSINESS_PHONE = '+33 6 95 04 11 66';
 export const BUSINESS_PHONE_DISPLAY = '06 95 04 11 66';
