@@ -81,13 +81,16 @@ export default async function BlogPostPage(
   const bySlug = new Map(allPosts.map(p => [p.slug, p]));
   const relatedPosts = relatedSlugs.map(s => bySlug.get(s)).filter(Boolean);
 
+  const effectiveDateModified =
+    post.dateModified && post.dateModified > post.date ? post.dateModified : undefined;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.description,
     "datePublished": post.date,
-    ...(post.dateModified ? { "dateModified": post.dateModified } : {}),
+    ...(effectiveDateModified ? { "dateModified": effectiveDateModified } : {}),
     "author": {
       "@type": "Person",
       "name": "Killian Colla",
@@ -159,11 +162,11 @@ export default async function BlogPostPage(
                 <time dateTime={post.date}>
                   {new Date(post.date).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
                 </time>
-                {post.dateModified && (
+                {effectiveDateModified && (
                   <>
                     {' · '}{locale === 'fr' ? 'Mis à jour le ' : 'Updated '}
-                    <time dateTime={post.dateModified}>
-                      {new Date(post.dateModified).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
+                    <time dateTime={effectiveDateModified}>
+                      {new Date(effectiveDateModified).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
                     </time>
                   </>
                 )}
