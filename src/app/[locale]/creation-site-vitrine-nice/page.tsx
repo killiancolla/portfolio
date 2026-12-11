@@ -410,6 +410,12 @@ export default async function CreationSiteVitrineNicePage(
                 in Cannes, or a craftsman in Antibes, having a modern, fast website makes
                 you visible to potential customers searching online.
               </p>
+              <p>
+                For restaurants, cafés and bars on the Côte d&apos;Azur, see{' '}
+                <Link href="/en/blog/restaurant-website-nice" className="text-primary underline hover:opacity-80">
+                  what a restaurant website needs
+                </Link>.
+              </p>
 
               <h2>What&apos;s included</h2>
               <ul>
