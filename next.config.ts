@@ -1,12 +1,34 @@
 import createNextIntlPlugin from 'next-intl/plugin';
+import fs from 'fs';
+import path from 'path';
+import type { NextConfig } from 'next';
+import { translationPairs } from './src/lib/blogTranslations';
 
-const withNextIntl = createNextIntlPlugin(
-    './i18n/request.ts'
-);
+const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 const isDev = process.env.NODE_ENV === 'development';
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+// /en/blog/<fr-slug> → /en/blog/<en-slug>  and  /fr/blog/<en-slug> → /fr/blog/<fr-slug>
+const crossLocaleRedirects = translationPairs.flatMap(([fr, en]) => [
+  { source: `/en/blog/${fr}`, destination: `/en/blog/${en}`, permanent: true },
+  { source: `/fr/blog/${en}`, destination: `/fr/blog/${fr}`, permanent: true },
+]);
+
+// FR-only articles (no EN translation) requested under /en/blog/ → /en/blog
+const frBlogDir = path.join(process.cwd(), 'content/blog/fr');
+const frOnlySlugs = fs.existsSync(frBlogDir)
+  ? fs.readdirSync(frBlogDir)
+      .filter(f => f.endsWith('.mdx'))
+      .map(f => f.replace('.mdx', ''))
+      .filter(slug => !translationPairs.some(([fr]) => fr === slug))
+  : [];
+
+const frOnlyRedirects = frOnlySlugs.map(slug => ({
+  source: `/en/blog/${slug}`,
+  destination: '/en/blog',
+  permanent: true,
+}));
+
+const nextConfig: NextConfig = {
     async redirects() {
         return [
             // 308 permanent redirect for root — always goes to French (default locale)
@@ -14,6 +36,10 @@ const nextConfig = {
             { source: '/fr/blog/cout-site-vitrine-alpes-maritimes', destination: '/fr/blog/cout-site-internet-2026', permanent: true },
             { source: '/ja', destination: '/en', permanent: true },
             { source: '/ja/:path*', destination: '/en/:path*', permanent: true },
+            // Cross-locale blog slug redirects (derived from translationPairs)
+            ...crossLocaleRedirects,
+            // FR-only slugs requested under /en/blog/ → listing page
+            ...frOnlyRedirects,
         ];
     },
     async headers() {
@@ -66,6 +92,5 @@ const nextConfig = {
         contentSecurityPolicy: "default-src 'self'; img-src * data: blob:;"
     }
 };
-
 
 export default withNextIntl(nextConfig);

@@ -2,7 +2,7 @@
  * Explicit translation pairs between FR and EN blog slugs.
  * Articles not listed here have no translation in the other language.
  */
-const translationPairs: [string, string][] = [
+export const translationPairs: [string, string][] = [
   ['creation-site-internet-nice', 'create-website-nice-france'],
   ['developpeur-web-freelance-nice-comment-choisir', 'hire-freelance-web-developer-nice-france'],
   ['site-internet-restaurant-nice', 'restaurant-website-nice'],
