@@ -11,7 +11,7 @@ const locales = ['fr', 'en'];
 // The homepage uses SITE_DATE_MODIFIED; the blog pages use the articles' own dates.
 const serviceLastModified = {
   'creation-landing-page-nice': '2026-12-11',
-  'creation-site-vitrine-nice': '2026-12-11',
+  'creation-site-vitrine-nice': '2026-12-26',
   'developpement-saas': '2026-12-08',
   'site-e-commerce-nice': '2026-12-11',
   'application-web-sur-mesure': '2026-12-03',

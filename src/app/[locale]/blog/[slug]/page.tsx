@@ -147,7 +147,7 @@ export default async function BlogPostPage(
           </Link>
 
           <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
-            {post.title}
+            {post.h1 ?? post.title}
           </h1>
 
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl">

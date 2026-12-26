@@ -5,6 +5,7 @@
 export const translationPairs: [string, string][] = [
   ['creation-site-internet-nice', 'create-website-nice-france'],
   ['developpeur-web-freelance-nice-comment-choisir', 'hire-freelance-web-developer-nice-france'],
+  ['mettre-a-jour-site-internet-commerce-nice', 'website-update-checklist-nice'],
   ['site-internet-restaurant-nice', 'restaurant-website-nice'],
 ];
 
