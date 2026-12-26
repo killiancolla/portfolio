@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <div
       id="home"
-      className="part min-h-screen w-full flex flex-col items-center justify-center gap-8"
+      className="part min-h-screen lg:pt-20 w-full flex flex-col items-center justify-center gap-8"
     >
       <div className="flex flex-col items-center gap-4">
         {/* Photo avec glow */}

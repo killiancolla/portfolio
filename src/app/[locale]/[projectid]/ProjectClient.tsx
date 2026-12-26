@@ -60,7 +60,7 @@ export default function ProjectClient() {
     }
 
     return (
-        <div className="min-h-screen py-12 px-4">
+        <div className="min-h-screen py-12 lg:pt-24 px-4">
             <div className="max-w-4xl mx-auto">
                 <div className="mb-8">
                     <Link href="/">

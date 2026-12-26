@@ -1,25 +1,33 @@
 "use client"
 
-import { BookOpen, Briefcase, CpuIcon, Flag, FolderOpenDot, House, Menu, Moon, Phone, ScanSearch, School, Sun, X } from 'lucide-react';
-import { Dock, DockIcon } from "@/components/magicui/dock";
+import { BookOpen, Briefcase, ChevronDown, CpuIcon, FolderOpenDot, House, Menu, Moon, Phone, ScanSearch, School, Sun, X } from 'lucide-react';
 import { useTranslations } from 'next-intl'
 import { handleMouseEnter } from '../../utils/handleMouseEnter';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
 import { getTranslatedBlogSlug } from '@/lib/blogTranslations';
 import { motion, AnimatePresence } from 'framer-motion'
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
+// Same order as the sections on the homepage
 const navItems = [
     { icon: House, section: 'home', labelKey: 'home' as const },
-    { icon: ScanSearch, section: 'about', labelKey: 'about' as const },
     { icon: Briefcase, section: 'services', labelKey: 'service' as const },
-    { icon: CpuIcon, section: 'skills', labelKey: 'skills' as const },
     { icon: FolderOpenDot, section: 'projects', labelKey: 'projects' as const },
+    { icon: ScanSearch, section: 'about', labelKey: 'about' as const },
+    { icon: CpuIcon, section: 'skills', labelKey: 'skills' as const },
     { icon: School, section: 'portfolio', labelKey: 'portfolio' as const },
 ];
+
+const iconButton = 'flex items-center justify-center h-9 min-w-9 px-2 gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-card transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary';
+const navLink = (active: boolean) =>
+    `px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        active ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+    }`;
 
 export default function NavBar() {
 
@@ -27,6 +35,7 @@ export default function NavBar() {
     const router = useRouter();
     const { setTheme, theme } = useTheme();
     const t = useTranslations('NavBar');
+    const tContact = useTranslations('Contact');
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     // Section to scroll to once the mobile menu has finished closing
@@ -50,8 +59,7 @@ export default function NavBar() {
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY + window.innerHeight * 0.35;
-            // Compare positions: the menu order differs from the order of the sections on the page.
-            // Pages without these sections have no active item.
+            // The active section is the lowest one already reached. Pages without these sections have no active item.
             let current: string | null = null;
             let currentTop = -1;
             for (const { section } of navItems) {
@@ -91,6 +99,19 @@ export default function NavBar() {
         }
     };
 
+    // On the homepage, scroll to the section instead of navigating (modified clicks keep the default)
+    const handleSectionLink = (event: MouseEvent<HTMLAnchorElement>, section: string) => {
+        if (!isHome || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        handleMouseEnter(section);
+    };
+
+    const trackPhoneClick = () => {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'phone_click', { page_location: window.location.href });
+        }
+    };
+
     const handleMenuClosed = () => {
         if (pendingSection.current) {
             handleMouseEnter(pendingSection.current);
@@ -100,92 +121,86 @@ export default function NavBar() {
 
     return (
         <>
-            {/* Desktop dock */}
-            <motion.div
-                className="hidden md:block"
-                initial={{ opacity: 0, y: -50 }}
+            {/* Desktop header */}
+            <motion.header
+                className="hidden lg:block fixed top-0 inset-x-0 z-50 bg-background/90 backdrop-blur-md border-b border-border"
+                initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
             >
-                <Dock className="fixed top-0 mt-4 left-4 lg:left-1/2 lg:-translate-x-1/2 z-10 border border-border bg-background/80 backdrop-blur-md">
-                    {navItems.map(({ icon: Icon, section, labelKey }) => (
-                        <DockIcon
-                            key={section}
-                            className={`group relative transition-colors ${activeSection === section ? 'text-primary' : ''}`}
-                            onClick={() => handleNav(section)}
-                            aria-current={activeSection === section ? 'true' : undefined}
-                        >
-                            <Icon />
-                            <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-xs text-foreground bg-background/90 border border-border rounded-md px-2 py-0.5'>
+                <div className="max-w-screen-xl mx-auto h-16 px-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                    <Link
+                        href={`/${currentLocale}`}
+                        onClick={(event) => handleSectionLink(event, 'home')}
+                        className="justify-self-start font-bold text-primary whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        Killian Colla
+                    </Link>
+
+                    <nav className="flex items-center">
+                        {navItems.filter(({ section }) => section !== 'home').map(({ section, labelKey }) => (
+                            <Link
+                                key={section}
+                                href={`/${currentLocale}#${section}`}
+                                onClick={(event) => handleSectionLink(event, section)}
+                                className={navLink(activeSection === section)}
+                                aria-current={activeSection === section ? 'true' : undefined}
+                            >
                                 {t(labelKey)}
-                            </p>
-                        </DockIcon>
-                    ))}
-
-                    <DockIcon className="w-px h-5 self-center bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
-                        <div className="w-px h-5 bg-border" />
-                    </DockIcon>
-
-                    <DockIcon
-                        className={`group relative transition-colors ${isBlog ? 'text-primary' : ''}`}
-                        onClick={() => router.push('/' + currentLocale + '/blog')}
-                        aria-current={isBlog ? 'true' : undefined}
-                    >
-                        <BookOpen className="w-4 h-4" />
-                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-xs text-foreground bg-background/90 border border-border rounded-md px-2 py-0.5'>
+                            </Link>
+                        ))}
+                        <Link
+                            href={`/${currentLocale}/blog`}
+                            className={navLink(isBlog)}
+                            aria-current={isBlog ? 'true' : undefined}
+                        >
                             {t('blog')}
-                        </p>
-                    </DockIcon>
+                        </Link>
+                    </nav>
 
-                    <DockIcon className="w-px h-5 self-center bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
-                        <div className="w-px h-5 bg-border" />
-                    </DockIcon>
+                    <div className="justify-self-end flex items-center gap-1">
+                        <a
+                            href={BUSINESS_PHONE_HREF}
+                            onClick={trackPhoneClick}
+                            className={iconButton}
+                            aria-label={BUSINESS_PHONE_DISPLAY}
+                            title={BUSINESS_PHONE_DISPLAY}
+                        >
+                            <Phone className="w-4 h-4" />
+                        </a>
 
-                    <DockIcon
-                        className="group relative transition-colors"
-                        onClick={() => {
-                            if (typeof window.gtag === 'function') {
-                                window.gtag('event', 'phone_click', { page_location: window.location.href });
-                            }
-                            window.location.href = BUSINESS_PHONE_HREF;
-                        }}
-                    >
-                        <Phone className="w-4 h-4" />
-                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-xs text-foreground bg-background/90 border border-border rounded-md px-2 py-0.5'>
-                            {BUSINESS_PHONE_DISPLAY}
-                        </p>
-                    </DockIcon>
-
-                    <DockIcon className="group relative">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger aria-label={t('language')} className="flex items-center justify-center w-full h-full outline-none rounded-full focus-visible:ring-2 focus-visible:ring-primary">
-                                <Flag className="w-4 h-4" />
+                        <DropdownMenu modal={false}>
+                            <DropdownMenuTrigger aria-label={t('language')} title={t('language')} className={iconButton}>
+                                {currentLocale.toUpperCase()}
+                                <ChevronDown className="w-3 h-3" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="center" className="mt-2">
+                            <DropdownMenuContent align="end" className="mt-2">
                                 <DropdownMenuItem onClick={() => router.push('/fr/' + getLocalizedPath('fr'))}>🇫🇷 Français</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => router.push('/en/' + getLocalizedPath('en'))}>🇬🇧 English</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                    </DockIcon>
 
-                    <DockIcon className="group relative">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger aria-label={t('toggle')} className="flex items-center justify-center w-full h-full outline-none rounded-full focus-visible:ring-2 focus-visible:ring-primary relative">
+                        <DropdownMenu modal={false}>
+                            <DropdownMenuTrigger aria-label={t('toggle')} title={t('toggle')} className={`${iconButton} relative`}>
                                 <Sun className="w-4 h-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                                 <Moon className="absolute w-4 h-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="center" className="mt-2">
+                            <DropdownMenuContent align="end" className="mt-2">
                                 <DropdownMenuItem onClick={() => setTheme("light")}>{t('light')}</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setTheme("dark")}>{t('dark')}</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setTheme("system")}>{t('system')}</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                    </DockIcon>
-                </Dock>
-            </motion.div>
+
+                        <Button asChild size="sm" className="ml-2">
+                            <Link href={`/${currentLocale}/contact`}>{tContact('contact-button')}</Link>
+                        </Button>
+                    </div>
+                </div>
+            </motion.header>
 
             {/* Mobile burger nav */}
-            <div className="md:hidden fixed top-0 left-0 right-0 z-50">
+            <div className="lg:hidden fixed top-0 left-0 right-0 z-50">
                 <motion.div
                     className="flex items-center justify-between px-4 py-3 bg-background/90 backdrop-blur-md border-b border-border"
                     initial={{ opacity: 0, y: -20 }}
@@ -245,9 +260,7 @@ export default function NavBar() {
                                     href={BUSINESS_PHONE_HREF}
                                     onClick={() => {
                                         setMobileMenuOpen(false);
-                                        if (typeof window.gtag === 'function') {
-                                            window.gtag('event', 'phone_click', { page_location: window.location.href });
-                                        }
+                                        trackPhoneClick();
                                     }}
                                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-foreground hover:bg-card transition-colors text-left w-full"
                                 >
