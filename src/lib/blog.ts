@@ -10,6 +10,8 @@ export interface FaqItem {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** On-page H1, when it differs from the title. */
+  h1?: string;
   description: string;
   date: string;
   dateModified?: string;
@@ -37,6 +39,7 @@ export function getBlogPosts(locale: string): BlogPost[] {
       return {
         slug,
         title: data.title as string,
+        h1: data.h1 as string | undefined,
         description: data.description as string,
         date: data.date as string,
         dateModified: data.dateModified as string | undefined,
@@ -57,6 +60,7 @@ export function getBlogPost(locale: string, slug: string): BlogPostWithContent |
   return {
     slug,
     title: data.title as string,
+    h1: data.h1 as string | undefined,
     description: data.description as string,
     date: data.date as string,
     dateModified: data.dateModified as string | undefined,

@@ -251,7 +251,10 @@ export default async function CreationSiteVitrineNicePage(
                 <strong>SEO local optimisé</strong> — J&apos;intègre vos mots-clés cibles
                 (votre métier + Nice, votre métier + 06, votre métier + Alpes-Maritimes)
                 dans la structure, les balises meta et les contenus. Votre site sera indexé
-                et positionné sur Google pour vos requêtes locales.
+                et positionné sur Google pour vos requêtes locales. Découvrez aussi comment{' '}
+                <Link href="/fr/blog/mode-ia-google-commerce-nice" className="text-primary underline hover:opacity-80">
+                  faire apparaître votre commerce dans le Mode IA de Google
+                </Link>.
               </p>
               <p>
                 <strong>Adapté aux mobiles</strong> — Plus de 60% des recherches locales se
@@ -414,6 +417,12 @@ export default async function CreationSiteVitrineNicePage(
                 For restaurants, cafés and bars on the Côte d&apos;Azur, see{' '}
                 <Link href="/en/blog/restaurant-website-nice" className="text-primary underline hover:opacity-80">
                   what a restaurant website needs
+                </Link>.
+              </p>
+              <p>
+                Customers also search by asking AI full questions: see how to{' '}
+                <Link href="/en/blog/google-ai-mode-business-nice" className="text-primary underline hover:opacity-80">
+                  get your business found in Google AI Mode
                 </Link>.
               </p>
 

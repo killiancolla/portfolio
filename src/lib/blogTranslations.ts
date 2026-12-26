@@ -6,6 +6,7 @@ export const translationPairs: [string, string][] = [
   ['creation-site-internet-nice', 'create-website-nice-france'],
   ['developpeur-web-freelance-nice-comment-choisir', 'hire-freelance-web-developer-nice-france'],
   ['site-internet-restaurant-nice', 'restaurant-website-nice'],
+  ['mode-ia-google-commerce-nice', 'google-ai-mode-business-nice'],
 ];
 
 // Build slug → { fr, en } lookup from the pairs above
