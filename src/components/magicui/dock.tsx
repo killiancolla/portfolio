@@ -95,18 +95,24 @@ const DockIcon = ({
         damping: 12,
     });
 
+    // Clickable icons are real buttons, so they can be reached and activated with the keyboard
+    const isButton = Boolean(props.onClick);
+    const Component = (isButton ? motion.button : motion.div) as typeof motion.div;
+
     return (
-        <motion.div
+        <Component
             ref={ref}
             style={{ width }}
+            {...(isButton ? { type: "button" } : {})}
             className={cn(
                 "flex aspect-square cursor-pointer items-center justify-center rounded-full bg-neutral-400/40",
+                isButton && "outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 className,
             )}
             {...props}
         >
             {children}
-        </motion.div>
+        </Component>
     );
 };
 

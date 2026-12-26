@@ -39,6 +39,7 @@
         "light": "Light",
         "dark": "Dark",
         "system": "System",
+        "language": "Change language",
         "toggle": "Toggle Theme",
         "service": "Service"
     },

@@ -9,7 +9,7 @@ import { getTranslatedBlogSlug } from '@/lib/blogTranslations';
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
 const navItems = [
@@ -27,11 +27,15 @@ export default function NavBar() {
     const router = useRouter();
     const { setTheme, theme } = useTheme();
     const t = useTranslations('NavBar');
-    const [activeSection, setActiveSection] = useState('home');
+    const [activeSection, setActiveSection] = useState<string | null>(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    // Section to scroll to once the mobile menu has finished closing
+    const pendingSection = useRef<string | null>(null);
 
     const currentLocale = pathName.split('/')[1];
     const currentPath = pathName.split('/').slice(2).join('/');
+    const isHome = currentPath === '';
+    const isBlog = currentPath.split('/')[0] === 'blog';
 
     // For blog post pages, map to the translated slug (or fall back to the blog index)
     const getLocalizedPath = (targetLocale: string): string => {
@@ -46,11 +50,15 @@ export default function NavBar() {
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY + window.innerHeight * 0.35;
-            let current = 'home';
+            // Compare positions: the menu order differs from the order of the sections on the page.
+            // Pages without these sections have no active item.
+            let current: string | null = null;
+            let currentTop = -1;
             for (const { section } of navItems) {
                 const el = document.getElementById(section);
-                if (el && el.offsetTop <= scrollY) {
+                if (el && el.offsetTop <= scrollY && el.offsetTop > currentTop) {
                     current = section;
+                    currentTop = el.offsetTop;
                 }
             }
             setActiveSection(current);
@@ -59,7 +67,7 @@ export default function NavBar() {
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [pathName]);
 
     // Close mobile menu on scroll
     useEffect(() => {
@@ -71,11 +79,22 @@ export default function NavBar() {
     }, [mobileMenuOpen]);
 
     const handleNav = (section: string) => {
-        setMobileMenuOpen(false);
-        if (pathName.split('/').length === 3) {
-            router.push('/' + pathName.split('/')[1] + '#' + section);
+        if (!isHome) {
+            setMobileMenuOpen(false);
+            router.push('/' + currentLocale + '#' + section);
+        } else if (mobileMenuOpen) {
+            // Closing the menu interrupts a smooth scroll, so wait for the exit animation
+            pendingSection.current = section;
+            setMobileMenuOpen(false);
         } else {
             handleMouseEnter(section);
+        }
+    };
+
+    const handleMenuClosed = () => {
+        if (pendingSection.current) {
+            handleMouseEnter(pendingSection.current);
+            pendingSection.current = null;
         }
     };
 
@@ -88,39 +107,37 @@ export default function NavBar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
             >
-                <Dock className="fixed top-0 h-10 left-1/2 -translate-x-1/2 z-10">
+                <Dock className="fixed top-0 mt-4 left-4 lg:left-1/2 lg:-translate-x-1/2 z-10 border border-border bg-background/80 backdrop-blur-md">
                     {navItems.map(({ icon: Icon, section, labelKey }) => (
                         <DockIcon
                             key={section}
                             className={`group relative transition-colors ${activeSection === section ? 'text-primary' : ''}`}
                             onClick={() => handleNav(section)}
+                            aria-current={activeSection === section ? 'true' : undefined}
                         >
                             <Icon />
-                            <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
+                            <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-xs text-foreground bg-background/90 border border-border rounded-md px-2 py-0.5'>
                                 {t(labelKey)}
                             </p>
                         </DockIcon>
                     ))}
 
-                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
+                    <DockIcon className="w-px h-5 self-center bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
                         <div className="w-px h-5 bg-border" />
                     </DockIcon>
 
                     <DockIcon
-                        className="group relative transition-colors"
-                        onClick={() => router.push('/' + pathName.split('/')[1] + '/blog')}
+                        className={`group relative transition-colors ${isBlog ? 'text-primary' : ''}`}
+                        onClick={() => router.push('/' + currentLocale + '/blog')}
+                        aria-current={isBlog ? 'true' : undefined}
                     >
                         <BookOpen className="w-4 h-4" />
-                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
+                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-xs text-foreground bg-background/90 border border-border rounded-md px-2 py-0.5'>
                             {t('blog')}
                         </p>
                     </DockIcon>
 
-                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
-                        <div className="w-px h-5 bg-border" />
-                    </DockIcon>
-
-                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
+                    <DockIcon className="w-px h-5 self-center bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
                         <div className="w-px h-5 bg-border" />
                     </DockIcon>
 
@@ -134,14 +151,14 @@ export default function NavBar() {
                         }}
                     >
                         <Phone className="w-4 h-4" />
-                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
+                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 opacity-0 pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-xs text-foreground bg-background/90 border border-border rounded-md px-2 py-0.5'>
                             {BUSINESS_PHONE_DISPLAY}
                         </p>
                     </DockIcon>
 
                     <DockIcon className="group relative">
                         <DropdownMenu>
-                            <DropdownMenuTrigger className="flex items-center justify-center w-full h-full outline-none">
+                            <DropdownMenuTrigger aria-label={t('language')} className="flex items-center justify-center w-full h-full outline-none rounded-full focus-visible:ring-2 focus-visible:ring-primary">
                                 <Flag className="w-4 h-4" />
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="center" className="mt-2">
@@ -153,7 +170,7 @@ export default function NavBar() {
 
                     <DockIcon className="group relative">
                         <DropdownMenu>
-                            <DropdownMenuTrigger className="flex items-center justify-center w-full h-full outline-none relative">
+                            <DropdownMenuTrigger aria-label={t('toggle')} className="flex items-center justify-center w-full h-full outline-none rounded-full focus-visible:ring-2 focus-visible:ring-primary relative">
                                 <Sun className="w-4 h-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                                 <Moon className="absolute w-4 h-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                             </DropdownMenuTrigger>
@@ -177,7 +194,11 @@ export default function NavBar() {
                 >
                     <span className="font-bold text-sm text-primary">Killian Colla</span>
                     <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        onClick={() => {
+                            pendingSection.current = null;
+                            setMobileMenuOpen(!mobileMenuOpen);
+                        }}
+                        aria-expanded={mobileMenuOpen}
                         className="p-2 rounded-md hover:bg-card transition-colors"
                         aria-label="Toggle menu"
                     >
@@ -185,7 +206,7 @@ export default function NavBar() {
                     </button>
                 </motion.div>
 
-                <AnimatePresence>
+                <AnimatePresence onExitComplete={handleMenuClosed}>
                     {mobileMenuOpen && (
                         <motion.div
                             initial={{ opacity: 0, height: 0 }}
@@ -211,8 +232,10 @@ export default function NavBar() {
                                 ))}
 
                                 <button
-                                    onClick={() => { router.push('/' + pathName.split('/')[1] + '/blog'); setMobileMenuOpen(false); }}
-                                    className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-foreground hover:bg-card transition-colors text-left w-full"
+                                    onClick={() => { router.push('/' + currentLocale + '/blog'); setMobileMenuOpen(false); }}
+                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-colors text-left w-full ${
+                                        isBlog ? 'text-primary bg-primary/10' : 'text-foreground hover:bg-card'
+                                    }`}
                                 >
                                     <BookOpen className="w-4 h-4 shrink-0" />
                                     {t('blog')}
