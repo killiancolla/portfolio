@@ -33,7 +33,7 @@ export default function Footer({ className }: { className?: string }) {
     ];
 
     return (
-        <footer className={`w-full bg-card border-t border-border mt-10 pb-16 md:pb-0 ${className ?? ''}`}>
+        <footer className={`w-full bg-card border-t border-border mt-10 pb-16 lg:pb-0 ${className ?? ''}`}>
             <div className="max-w-screen-2xl mx-auto px-8 py-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 

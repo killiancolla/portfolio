@@ -32,11 +32,13 @@ export const articleRelatedSlugs: Record<string, Record<string, string[]>> = {
     'developpeur-web-alpes-maritimes-06-tarifs-prestations': ['developpeur-web-freelance-nice-comment-choisir', 'cout-site-internet-2026'],
     'developpeur-web-freelance-nice-comment-choisir': ['developpeur-web-alpes-maritimes-06-tarifs-prestations', 'creation-site-internet-nice'],
     'wordpress-ou-site-sur-mesure-nice': ['cout-site-internet-2026', 'creation-site-internet-nice'],
+    'mettre-a-jour-site-internet-commerce-nice': ['site-internet-restaurant-nice', 'creation-site-internet-nice'],
     'site-internet-restaurant-nice': ['cout-site-internet-2026', 'creation-site-internet-nice'],
     'mode-ia-google-commerce-nice': ['site-internet-restaurant-nice', 'creation-site-internet-nice'],
   },
   en: {
     'create-website-nice-france': ['hire-freelance-web-developer-nice-france'],
+    'website-update-checklist-nice': ['restaurant-website-nice', 'create-website-nice-france'],
     'hire-freelance-web-developer-nice-france': ['create-website-nice-france'],
     'google-ai-mode-business-nice': ['restaurant-website-nice', 'create-website-nice-france'],
   },

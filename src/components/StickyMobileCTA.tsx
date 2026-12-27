@@ -25,7 +25,7 @@ export default function StickyMobileCTA() {
   };
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 safe-bottom">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 safe-bottom">
       <div className="flex border-t border-border bg-background/95 backdrop-blur-md">
         <a
           href={BUSINESS_PHONE_HREF}

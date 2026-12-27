@@ -137,10 +137,10 @@ html, body {
   @apply w-full border-collapse mb-6 text-sm;
 }
 .prose-blog th {
-  @apply border border-border px-4 py-2 text-left font-semibold bg-card;
+  @apply border border-border px-2 sm:px-4 py-2 text-left font-semibold bg-card;
 }
 .prose-blog td {
-  @apply border border-border px-4 py-2 text-muted-foreground;
+  @apply border border-border px-2 sm:px-4 py-2 text-muted-foreground;
 }
 .prose-blog blockquote {
   @apply border-l-4 border-primary pl-4 italic text-muted-foreground my-6;

@@ -1,25 +1,33 @@
 "use client"
 
-import { BookOpen, Briefcase, CpuIcon, Flag, FolderOpenDot, House, Menu, Moon, Phone, ScanSearch, School, Sun, X } from 'lucide-react';
-import { Dock, DockIcon } from "@/components/magicui/dock";
+import { BookOpen, Briefcase, ChevronDown, CpuIcon, FolderOpenDot, House, Menu, Moon, Phone, ScanSearch, School, Sun, X } from 'lucide-react';
 import { useTranslations } from 'next-intl'
 import { handleMouseEnter } from '../../utils/handleMouseEnter';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from '@/lib/seo/business';
 import { getTranslatedBlogSlug } from '@/lib/blogTranslations';
 import { motion, AnimatePresence } from 'framer-motion'
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
+// Same order as the sections on the homepage
 const navItems = [
     { icon: House, section: 'home', labelKey: 'home' as const },
-    { icon: ScanSearch, section: 'about', labelKey: 'about' as const },
     { icon: Briefcase, section: 'services', labelKey: 'service' as const },
-    { icon: CpuIcon, section: 'skills', labelKey: 'skills' as const },
     { icon: FolderOpenDot, section: 'projects', labelKey: 'projects' as const },
+    { icon: ScanSearch, section: 'about', labelKey: 'about' as const },
+    { icon: CpuIcon, section: 'skills', labelKey: 'skills' as const },
     { icon: School, section: 'portfolio', labelKey: 'portfolio' as const },
 ];
+
+const iconButton = 'flex items-center justify-center h-9 min-w-9 px-2 gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-card transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary';
+const navLink = (active: boolean) =>
+    `px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        active ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+    }`;
 
 export default function NavBar() {
 
@@ -27,11 +35,16 @@ export default function NavBar() {
     const router = useRouter();
     const { setTheme, theme } = useTheme();
     const t = useTranslations('NavBar');
-    const [activeSection, setActiveSection] = useState('home');
+    const tContact = useTranslations('Contact');
+    const [activeSection, setActiveSection] = useState<string | null>(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    // Section to scroll to once the mobile menu has finished closing
+    const pendingSection = useRef<string | null>(null);
 
     const currentLocale = pathName.split('/')[1];
     const currentPath = pathName.split('/').slice(2).join('/');
+    const isHome = currentPath === '';
+    const isBlog = currentPath.split('/')[0] === 'blog';
 
     // For blog post pages, map to the translated slug (or fall back to the blog index)
     const getLocalizedPath = (targetLocale: string): string => {
@@ -46,11 +59,14 @@ export default function NavBar() {
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY + window.innerHeight * 0.35;
-            let current = 'home';
+            // The active section is the lowest one already reached. Pages without these sections have no active item.
+            let current: string | null = null;
+            let currentTop = -1;
             for (const { section } of navItems) {
                 const el = document.getElementById(section);
-                if (el && el.offsetTop <= scrollY) {
+                if (el && el.offsetTop <= scrollY && el.offsetTop > currentTop) {
                     current = section;
+                    currentTop = el.offsetTop;
                 }
             }
             setActiveSection(current);
@@ -59,7 +75,7 @@ export default function NavBar() {
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [pathName]);
 
     // Close mobile menu on scroll
     useEffect(() => {
@@ -71,104 +87,120 @@ export default function NavBar() {
     }, [mobileMenuOpen]);
 
     const handleNav = (section: string) => {
-        setMobileMenuOpen(false);
-        if (pathName.split('/').length === 3) {
-            router.push('/' + pathName.split('/')[1] + '#' + section);
+        if (!isHome) {
+            setMobileMenuOpen(false);
+            router.push('/' + currentLocale + '#' + section);
+        } else if (mobileMenuOpen) {
+            // Closing the menu interrupts a smooth scroll, so wait for the exit animation
+            pendingSection.current = section;
+            setMobileMenuOpen(false);
         } else {
             handleMouseEnter(section);
         }
     };
 
+    // On the homepage, scroll to the section instead of navigating (modified clicks keep the default)
+    const handleSectionLink = (event: MouseEvent<HTMLAnchorElement>, section: string) => {
+        if (!isHome || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        handleMouseEnter(section);
+    };
+
+    const trackPhoneClick = () => {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'phone_click', { page_location: window.location.href });
+        }
+    };
+
+    const handleMenuClosed = () => {
+        if (pendingSection.current) {
+            handleMouseEnter(pendingSection.current);
+            pendingSection.current = null;
+        }
+    };
+
     return (
         <>
-            {/* Desktop dock */}
-            <motion.div
-                className="hidden md:block"
-                initial={{ opacity: 0, y: -50 }}
+            {/* Desktop header */}
+            <motion.header
+                className="hidden lg:block fixed top-0 inset-x-0 z-50 bg-background/90 backdrop-blur-md border-b border-border"
+                initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
             >
-                <Dock className="fixed top-0 h-10 left-1/2 -translate-x-1/2 z-10">
-                    {navItems.map(({ icon: Icon, section, labelKey }) => (
-                        <DockIcon
-                            key={section}
-                            className={`group relative transition-colors ${activeSection === section ? 'text-primary' : ''}`}
-                            onClick={() => handleNav(section)}
-                        >
-                            <Icon />
-                            <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
+                <div className="max-w-screen-xl mx-auto h-16 px-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                    <Link
+                        href={`/${currentLocale}`}
+                        onClick={(event) => handleSectionLink(event, 'home')}
+                        className="justify-self-start font-bold text-primary whitespace-nowrap rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        Killian Colla
+                    </Link>
+
+                    <nav className="flex items-center">
+                        {navItems.filter(({ section }) => section !== 'home').map(({ section, labelKey }) => (
+                            <Link
+                                key={section}
+                                href={`/${currentLocale}#${section}`}
+                                onClick={(event) => handleSectionLink(event, section)}
+                                className={navLink(activeSection === section)}
+                                aria-current={activeSection === section ? 'true' : undefined}
+                            >
                                 {t(labelKey)}
-                            </p>
-                        </DockIcon>
-                    ))}
-
-                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
-                        <div className="w-px h-5 bg-border" />
-                    </DockIcon>
-
-                    <DockIcon
-                        className="group relative transition-colors"
-                        onClick={() => router.push('/' + pathName.split('/')[1] + '/blog')}
-                    >
-                        <BookOpen className="w-4 h-4" />
-                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
+                            </Link>
+                        ))}
+                        <Link
+                            href={`/${currentLocale}/blog`}
+                            className={navLink(isBlog)}
+                            aria-current={isBlog ? 'true' : undefined}
+                        >
                             {t('blog')}
-                        </p>
-                    </DockIcon>
+                        </Link>
+                    </nav>
 
-                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
-                        <div className="w-px h-5 bg-border" />
-                    </DockIcon>
+                    <div className="justify-self-end flex items-center gap-1">
+                        <a
+                            href={BUSINESS_PHONE_HREF}
+                            onClick={trackPhoneClick}
+                            className={iconButton}
+                            aria-label={BUSINESS_PHONE_DISPLAY}
+                            title={BUSINESS_PHONE_DISPLAY}
+                        >
+                            <Phone className="w-4 h-4" />
+                        </a>
 
-                    <DockIcon className="w-px h-5 bg-border pointer-events-none rounded-none bg-transparent" style={{ width: '1px' }}>
-                        <div className="w-px h-5 bg-border" />
-                    </DockIcon>
-
-                    <DockIcon
-                        className="group relative transition-colors"
-                        onClick={() => {
-                            if (typeof window.gtag === 'function') {
-                                window.gtag('event', 'phone_click', { page_location: window.location.href });
-                            }
-                            window.location.href = BUSINESS_PHONE_HREF;
-                        }}
-                    >
-                        <Phone className="w-4 h-4" />
-                        <p className='whitespace-nowrap transition-all duration-300 group-hover:opacity-100 opacity-0 absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs'>
-                            {BUSINESS_PHONE_DISPLAY}
-                        </p>
-                    </DockIcon>
-
-                    <DockIcon className="group relative">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger className="flex items-center justify-center w-full h-full outline-none">
-                                <Flag className="w-4 h-4" />
+                        <DropdownMenu modal={false}>
+                            <DropdownMenuTrigger aria-label={t('language')} title={t('language')} className={iconButton}>
+                                {currentLocale.toUpperCase()}
+                                <ChevronDown className="w-3 h-3" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="center" className="mt-2">
+                            <DropdownMenuContent align="end" className="mt-2">
                                 <DropdownMenuItem onClick={() => router.push('/fr/' + getLocalizedPath('fr'))}>🇫🇷 Français</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => router.push('/en/' + getLocalizedPath('en'))}>🇬🇧 English</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                    </DockIcon>
 
-                    <DockIcon className="group relative">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger className="flex items-center justify-center w-full h-full outline-none relative">
+                        <DropdownMenu modal={false}>
+                            <DropdownMenuTrigger aria-label={t('toggle')} title={t('toggle')} className={`${iconButton} relative`}>
                                 <Sun className="w-4 h-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                                 <Moon className="absolute w-4 h-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="center" className="mt-2">
+                            <DropdownMenuContent align="end" className="mt-2">
                                 <DropdownMenuItem onClick={() => setTheme("light")}>{t('light')}</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setTheme("dark")}>{t('dark')}</DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setTheme("system")}>{t('system')}</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                    </DockIcon>
-                </Dock>
-            </motion.div>
+
+                        <Button asChild size="sm" className="ml-2">
+                            <Link href={`/${currentLocale}/contact`}>{tContact('contact-button')}</Link>
+                        </Button>
+                    </div>
+                </div>
+            </motion.header>
 
             {/* Mobile burger nav */}
-            <div className="md:hidden fixed top-0 left-0 right-0 z-50">
+            <div className="lg:hidden fixed top-0 left-0 right-0 z-50">
                 <motion.div
                     className="flex items-center justify-between px-4 py-3 bg-background/90 backdrop-blur-md border-b border-border"
                     initial={{ opacity: 0, y: -20 }}
@@ -177,7 +209,11 @@ export default function NavBar() {
                 >
                     <span className="font-bold text-sm text-primary">Killian Colla</span>
                     <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        onClick={() => {
+                            pendingSection.current = null;
+                            setMobileMenuOpen(!mobileMenuOpen);
+                        }}
+                        aria-expanded={mobileMenuOpen}
                         className="p-2 rounded-md hover:bg-card transition-colors"
                         aria-label="Toggle menu"
                     >
@@ -185,7 +221,7 @@ export default function NavBar() {
                     </button>
                 </motion.div>
 
-                <AnimatePresence>
+                <AnimatePresence onExitComplete={handleMenuClosed}>
                     {mobileMenuOpen && (
                         <motion.div
                             initial={{ opacity: 0, height: 0 }}
@@ -211,8 +247,10 @@ export default function NavBar() {
                                 ))}
 
                                 <button
-                                    onClick={() => { router.push('/' + pathName.split('/')[1] + '/blog'); setMobileMenuOpen(false); }}
-                                    className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-foreground hover:bg-card transition-colors text-left w-full"
+                                    onClick={() => { router.push('/' + currentLocale + '/blog'); setMobileMenuOpen(false); }}
+                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-colors text-left w-full ${
+                                        isBlog ? 'text-primary bg-primary/10' : 'text-foreground hover:bg-card'
+                                    }`}
                                 >
                                     <BookOpen className="w-4 h-4 shrink-0" />
                                     {t('blog')}
@@ -222,9 +260,7 @@ export default function NavBar() {
                                     href={BUSINESS_PHONE_HREF}
                                     onClick={() => {
                                         setMobileMenuOpen(false);
-                                        if (typeof window.gtag === 'function') {
-                                            window.gtag('event', 'phone_click', { page_location: window.location.href });
-                                        }
+                                        trackPhoneClick();
                                     }}
                                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-foreground hover:bg-card transition-colors text-left w-full"
                                 >

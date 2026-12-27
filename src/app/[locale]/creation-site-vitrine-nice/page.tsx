@@ -270,6 +270,12 @@ export default async function CreationSiteVitrineNicePage(
                 <strong>Hébergement et mise en ligne inclus</strong> — Je m&apos;occupe de
                 tout : domaine, hébergement performant, certificat SSL.
               </p>
+              <p>
+                Une fois votre site en ligne, gardez-le à jour avec ma{' '}
+                <Link href="/fr/blog/mettre-a-jour-site-internet-commerce-nice" className="text-primary underline hover:opacity-80">
+                  checklist pour mettre à jour son site internet
+                </Link>.
+              </p>
 
               <h2>Technologies utilisées</h2>
               <p>
@@ -446,6 +452,12 @@ export default async function CreationSiteVitrineNicePage(
                   <strong>Hosting and deployment</strong> handled end-to-end
                 </li>
               </ul>
+              <p>
+                Once your site is live, keep it accurate with this{' '}
+                <Link href="/en/blog/website-update-checklist-nice" className="text-primary underline hover:opacity-80">
+                  website update checklist
+                </Link>.
+              </p>
 
               <h2>Technologies</h2>
               <p>

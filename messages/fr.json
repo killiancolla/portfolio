@@ -74,6 +74,7 @@
         "light": "Clair",
         "dark": "Sombre",
         "system": "Système",
+        "language": "Changer de langue",
         "toggle": "Changer de thème"
     },
     "Blog": {
