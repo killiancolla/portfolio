@@ -32,6 +32,8 @@
 
 - Flux RSS (FR) : https://www.killian-colla.com/fr/rss.xml
 - RSS feed (EN): https://www.killian-colla.com/en/rss.xml
+- [Création de site internet pour mairie (Alpes-Maritimes)](https://www.killian-colla.com/fr/blog/site-internet-mairie-alpes-maritimes)
+- [Website for a Town Hall or Association (French Riviera)](https://www.killian-colla.com/en/blog/website-town-hall-association-french-riviera)
 - [Site internet restaurant à Nice : ce qu'il doit contenir](https://www.killian-colla.com/fr/blog/site-internet-restaurant-nice)
 - [Restaurant Website in Nice: What It Needs](https://www.killian-colla.com/en/blog/restaurant-website-nice)
 - [Mettre à jour son site internet : checklist de janvier](https://www.killian-colla.com/fr/blog/mettre-a-jour-site-internet-commerce-nice)
