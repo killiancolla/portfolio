@@ -461,7 +461,7 @@ export default async function DeveloppementSaasPage(
                   </Link>
                 </strong>{' '}
                 — Platform connecting content creators and sponsors through a recommendation
-                algorithm inspired by social media "For You" feeds. The algorithm analyzes
+                algorithm inspired by social media &quot;For You&quot; feeds. The algorithm analyzes
                 profiles, audiences and niches to suggest optimal creator–brand matches.
                 Built with Python, machine learning, and a React interface.
               </p>
